@@ -1,0 +1,2102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星軌｜黑金古典視覺預覽</title>
+  <meta name="description" content="星軌 Orbit Study 黑金古典破碎感視覺預覽頁：可即時切換黑金古典、極夜暗金與原本紙感藍，並體驗互動星盤首頁、細線題庫列表與學測實戰作答卡。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    @font-face {
+      font-family: "Bodoni Moda";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("fonts/bodoni-moda-latin-700-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Bodoni Moda";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/bodoni-moda-latin-400-italic.woff2") format("woff2");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 0; background: #0b0b10; }
+
+    /* Scoped palettes (never on :root) */
+    .preview-root[data-palette="blackgold"] {
+      --bg: #0b0b10;
+      --bg-bar: rgba(11, 11, 16, 0.92);
+      --card: #14141c;
+      --slab: #1a1923;
+      --niche: #07070b;
+      --txt: #f2e8d5;
+      --mut: #a79c86;
+      --paper: #f7eedb;
+      --primary: #d9b452;
+      --gold-hi: #f6de98;
+      --gold-lo: #846219;
+      --blue: #c89f3c;
+      --line: rgba(217, 180, 82, 0.28);
+      --line-soft: rgba(217, 180, 82, 0.16);
+      --line-strong: rgba(217, 180, 82, 0.56);
+      --tint: rgba(217, 180, 82, 0.13);
+      --good: #66c99b;
+      --bad: #e0706e;
+      --btn-txt: #0b0b10;
+      --btn-bg: linear-gradient(135deg, #f6de98 0%, #d9b452 58%, #b3892c 100%);
+      --dial-core-bg: #14141c;
+      --dial-core-ring: #d9b452;
+      --dial-core-ink: #f6de98;
+      --dial-play-bg: #0b0b10;
+      --dial-play-fg: #f6de98;
+      --gold-stop-1: #f7e2a0;
+      --gold-stop-2: #d9b452;
+      --gold-stop-3: #8a661b;
+      --shard-fill: #ebe0c9;
+      --shard-stroke: rgba(217, 180, 82, 0.55);
+      --glow-1: rgba(217, 180, 82, 0.085);
+      --glow-2: rgba(217, 180, 82, 0.045);
+      --frame-inset: rgba(217, 180, 82, 0.12);
+      color-scheme: dark;
+    }
+
+    .preview-root[data-palette="abyss"] {
+      --bg: #07070a;
+      --bg-bar: rgba(7, 7, 10, 0.94);
+      --card: #101017;
+      --slab: #16151f;
+      --niche: #040407;
+      --txt: #f5ecdc;
+      --mut: #9e937d;
+      --paper: #faf2e2;
+      --primary: #e6c465;
+      --gold-hi: #fae5a8;
+      --gold-lo: #926d1c;
+      --blue: #d9b452;
+      --line: rgba(230, 196, 101, 0.26);
+      --line-soft: rgba(230, 196, 101, 0.14);
+      --line-strong: rgba(230, 196, 101, 0.58);
+      --tint: rgba(230, 196, 101, 0.14);
+      --good: #6ed6a6;
+      --bad: #ea7d7b;
+      --btn-txt: #07070a;
+      --btn-bg: linear-gradient(135deg, #fae5a8 0%, #e6c465 55%, #b88f2d 100%);
+      --dial-core-bg: #101017;
+      --dial-core-ring: #e6c465;
+      --dial-core-ink: #fae5a8;
+      --dial-play-bg: #07070a;
+      --dial-play-fg: #fae5a8;
+      --gold-stop-1: #fae5a8;
+      --gold-stop-2: #e6c465;
+      --gold-stop-3: #926d1c;
+      --shard-fill: #e8dcc3;
+      --shard-stroke: rgba(230, 196, 101, 0.58);
+      --glow-1: rgba(230, 196, 101, 0.065);
+      --glow-2: rgba(230, 196, 101, 0.032);
+      --frame-inset: rgba(230, 196, 101, 0.13);
+      color-scheme: dark;
+    }
+
+    .preview-root[data-palette="paper"] {
+      --bg: #eee9e2;
+      --bg-bar: rgba(238, 233, 226, 0.94);
+      --card: #f5f1eb;
+      --slab: #e6dfd5;
+      --niche: #e4ddd3;
+      --txt: #191820;
+      --mut: #655f5e;
+      --paper: #f6f1e9;
+      --primary: #2133aa;
+      --gold-hi: #3047d6;
+      --gold-lo: #182580;
+      --blue: #1f2eaa;
+      --line: #c9c3bc;
+      --line-soft: rgba(25, 24, 32, 0.12);
+      --line-strong: #191820;
+      --tint: #e2e3f1;
+      --good: #117457;
+      --bad: #bd3b49;
+      --btn-txt: #ffffff;
+      --btn-bg: #2133aa;
+      --dial-core-bg: #1f2eaa;
+      --dial-core-ring: #f6f1e9;
+      --dial-core-ink: #f6f1e9;
+      --dial-play-bg: #f6f1e9;
+      --dial-play-fg: #1f2eaa;
+      --gold-stop-1: #3047d6;
+      --gold-stop-2: #2133aa;
+      --gold-stop-3: #182580;
+      --shard-fill: #ded6ca;
+      --shard-stroke: rgba(33, 51, 170, 0.35);
+      --glow-1: rgba(33, 51, 170, 0.045);
+      --glow-2: rgba(33, 51, 170, 0.025);
+      --frame-inset: rgba(25, 24, 32, 0.05);
+      color-scheme: light;
+    }
+
+    .preview-root {
+      --serif: "Bodoni Moda", "Bodoni 72", "Bodoni MT", "Didot", "Songti TC", "Noto Serif CJK TC", "Noto Serif TC", "PMingLiU", serif;
+      --sans: "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--txt);
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.6;
+      letter-spacing: 0.03em;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: clip;
+    }
+
+    .preview-root button,
+    .preview-root a {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+    }
+    .preview-root button {
+      border: 0;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .preview-root button:focus-visible,
+    .preview-root a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .preview-root button:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    .preview-root svg {
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .preview-root sup,
+    .preview-root sub {
+      line-height: 0;
+    }
+
+    /* Fracture visibility states */
+    .preview-root .kintsugi-layer,
+    .preview-root .shard-layer,
+    .preview-root .card-crack {
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .preview-root[data-fracture="none"] .kintsugi-layer,
+    .preview-root[data-fracture="none"] .shard-layer,
+    .preview-root[data-fracture="none"] .card-crack {
+      opacity: 0;
+    }
+    .preview-root[data-fracture="subtle"] .kintsugi-layer { opacity: 0.72; }
+    .preview-root[data-fracture="subtle"] .shard-layer { opacity: 0.65; }
+    .preview-root[data-fracture="subtle"] .card-crack { opacity: 0; }
+    .preview-root[data-fracture="rich"] .kintsugi-layer { opacity: 1; }
+    .preview-root[data-fracture="rich"] .shard-layer { opacity: 1; }
+    .preview-root[data-fracture="rich"] .card-crack { opacity: 0.86; }
+
+    /* Sticky control bar */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-bar);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+    .bar-inner {
+      width: min(1240px, 94%);
+      margin: 0 auto;
+      min-height: 60px;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+    .brand-mark em {
+      font-style: italic;
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--txt);
+    }
+    .brand-sep {
+      width: 1px;
+      height: 15px;
+      background: var(--line);
+    }
+    .brand-sub {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--mut);
+      letter-spacing: 0.08em;
+    }
+    .bar-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+    .bar-nav a {
+      color: var(--mut);
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .bar-nav a:hover {
+      color: var(--gold-hi);
+      border-bottom-color: var(--primary);
+    }
+    .preview-root[data-palette="paper"] .bar-nav a:hover {
+      color: var(--primary);
+    }
+
+    .bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-label {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--mut);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .seg-group button {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 6px 11px;
+      min-height: 32px;
+      color: var(--mut);
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .seg-group button + button {
+      border-left: 1px solid var(--line-soft);
+    }
+    .seg-group button:hover {
+      color: var(--txt);
+      background: var(--tint);
+    }
+    .seg-group button.on {
+      background: var(--btn-bg);
+      color: var(--btn-txt);
+      font-weight: 600;
+    }
+
+    /* Section wrapper */
+    .band {
+      width: min(1240px, 92%);
+      margin: 0 auto;
+      padding: 68px 0;
+      position: relative;
+    }
+    .band + .band {
+      border-top: 1px solid var(--line);
+    }
+    .kintsugi-divider {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 18px;
+      overflow: visible;
+    }
+    .kintsugi-divider svg {
+      display: block;
+      width: 100%;
+      height: 18px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      display: block;
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      line-height: 1.25;
+      color: var(--txt);
+    }
+    .sec-note {
+      margin: 10px 0 0;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--mut);
+      border-left: 1px solid var(--primary);
+      padding-left: 13px;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* Section 1: Hero Star Dial Stage */
+    .hero-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: clamp(540px, calc(100svh - 62px), 780px);
+      background:
+        radial-gradient(ellipse 64% 58% at 44% 54%, var(--glow-1), transparent 72%),
+        radial-gradient(ellipse 46% 42% at 88% 82%, var(--glow-2), transparent 70%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.3s ease;
+    }
+    #previewSky {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .hero-deco {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .kintsugi-stroke {
+      fill: none;
+      stroke: url(#pvGoldGrad);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .float-shard {
+      animation: shardFloat var(--fd, 8s) ease-in-out var(--fdelay, 0s) infinite alternate;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes shardFloat {
+      from { transform: translateY(-4px) translateX(-2px) rotate(-1.5deg); }
+      to { transform: translateY(5px) translateX(2px) rotate(1.5deg); }
+    }
+
+    .orbit-mark {
+      position: absolute;
+      margin: 0;
+      left: 3.6%;
+      top: 7.5%;
+      width: clamp(112px, 12vw, 190px);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .orbit-mark svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+    .orbit-mark text {
+      fill: var(--txt);
+      font: 700 32px var(--serif);
+      letter-spacing: 0.04em;
+      paint-order: stroke;
+      stroke: var(--bg);
+      stroke-width: 3px;
+    }
+
+    #previewNow {
+      position: absolute;
+      right: 3.6%;
+      top: 34px;
+      text-align: right;
+      line-height: 1.08;
+      font-size: clamp(28px, 3vw, 56px);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--txt);
+      z-index: 2;
+      pointer-events: none;
+    }
+    #previewNow span {
+      display: block;
+      color: var(--mut);
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      margin-top: 7px;
+      font-weight: 400;
+    }
+
+    #previewWheel {
+      position: absolute;
+      left: 44%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: min(86vw, 96svh, 760px);
+      aspect-ratio: 1200 / 1056;
+      z-index: 1;
+    }
+    #previewWheel > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .pv-paths, .pv-trace, .pv-mesh, .pv-hit {
+      fill: none;
+      stroke: currentColor;
+    }
+    .pv-dashed {
+      stroke-dasharray: 1.3 5.5;
+      opacity: 0.46;
+      stroke-width: 1.25;
+    }
+    .pv-segment { stroke-width: 1.1; opacity: 0.72; }
+    .pv-axis { stroke-width: 1.15; opacity: 0.48; }
+    .pv-rail { cursor: pointer; outline: none; color: var(--txt); }
+    .pv-rail path.pv-label-arc { fill: none; stroke: none; pointer-events: none; }
+    .pv-rail text {
+      fill: currentColor;
+      font-family: var(--serif);
+      paint-order: stroke;
+      stroke: var(--bg);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+    .pv-rail .zh { font-size: 21px; letter-spacing: 5px; font-weight: 600; }
+    .pv-rail .en { font-size: 15px; letter-spacing: 2.6px; fill: var(--mut); }
+    .pv-rail .hit { fill: none; stroke-width: 68; stroke: transparent; pointer-events: stroke; }
+    .pv-trace, .pv-mesh, .pv-paths { fill: none; pointer-events: none; }
+    .pv-trace {
+      stroke: var(--primary);
+      opacity: 0;
+      stroke-width: 2;
+      stroke-dasharray: 2200;
+      stroke-dashoffset: 2200;
+      transition: opacity 0.22s ease, stroke-dashoffset 0.72s ease;
+    }
+    .pv-mesh { opacity: 0; stroke: var(--primary); transition: opacity 0.35s ease; stroke-width: 0.8; }
+    #previewWheel.lit .pv-mesh { opacity: 0.22; }
+    .pv-rail:hover, .pv-rail:focus-visible { color: var(--gold-hi); }
+    .preview-root[data-palette="paper"] .pv-rail:hover,
+    .preview-root[data-palette="paper"] .pv-rail:focus-visible { color: var(--primary); }
+    .pv-rail:hover .en, .pv-rail:focus-visible .en { fill: var(--primary); }
+    .pv-rail:hover .pv-trace, .pv-rail:focus-visible .pv-trace {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+    .start-disk { transition: transform 0.3s ease; }
+    #previewWheel:has(.pv-ignite:hover, .pv-caption:hover, .pv-ignite:focus-visible) .start-disk {
+      transform: scale(1.045);
+    }
+    .pv-drift { animation: pvTurn var(--duration, 60s) linear infinite; }
+    @keyframes pvTurn { to { transform: rotate(360deg); } }
+
+    .pv-ignite, .pv-caption {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .pv-ignite {
+      top: 50%;
+      border-radius: 50%;
+      width: 24.4%;
+      height: 24.4%;
+    }
+    .preview-root button.pv-caption {
+      top: 71.5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      line-height: 1.15;
+      font-weight: 600;
+      font-size: clamp(16px, 1.3vw, 20px);
+      letter-spacing: 0.22em;
+      background: var(--bg);
+      color: var(--txt);
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s, background-color 0.28s;
+    }
+    .preview-root button.pv-caption small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      margin-top: 0;
+    }
+    .preview-root button.pv-caption:hover {
+      color: var(--gold-hi);
+      border-bottom-color: var(--primary);
+    }
+    .preview-root[data-palette="paper"] button.pv-caption:hover { color: var(--primary); }
+
+    .pv-shortcuts {
+      position: absolute;
+      left: 3.6%;
+      bottom: 30px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .pv-shortcuts button {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--mut);
+      padding: 5px 0 5px 12px;
+      border-left: 1px solid var(--line);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .pv-shortcuts button:hover {
+      color: var(--gold-hi);
+      border-left-color: var(--primary);
+    }
+    .preview-root[data-palette="paper"] .pv-shortcuts button:hover { color: var(--primary); }
+
+    #previewReadout {
+      position: absolute;
+      right: 3.6%;
+      bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      text-align: right;
+      z-index: 2;
+      line-height: 1.08;
+      font-size: clamp(30px, 3vw, 56px);
+      font-variant-numeric: tabular-nums;
+      color: var(--txt);
+      padding: 8px 14px 6px;
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-right: 2px solid var(--primary);
+    }
+    #previewReadout strong {
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+    #previewReadout i {
+      font-style: italic;
+      font-size: 0.72em;
+      color: var(--primary);
+    }
+    #previewReadout small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--mut);
+      margin-top: 0;
+      font-weight: 400;
+    }
+
+    /* Section 2: Inner Pages (Question Bank + Live Quiz Card) */
+    .mini-dial-wrap {
+      width: 118px;
+      flex-shrink: 0;
+      color: var(--primary);
+      opacity: 0.92;
+    }
+    .mini-dial-wrap svg {
+      display: block;
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+    .mini-dial-wrap:hover svg { transform: rotate(15deg); }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .panel-frame {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 0 0 1px var(--frame-inset);
+      padding: 24px 26px;
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+    .card-crack {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 78px;
+      height: 78px;
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 14px;
+    }
+    .panel-top h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+    .panel-top span {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--primary);
+      letter-spacing: 0.12em;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .preview-root button.chip {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 34px;
+      padding: 5px 13px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--mut);
+      border-radius: 0;
+      transition: border-color 0.18s, color 0.18s, background-color 0.18s;
+    }
+    .preview-root button.chip:hover {
+      border-color: var(--primary);
+      color: var(--txt);
+    }
+    .preview-root button.chip.on {
+      background: var(--btn-bg);
+      color: var(--btn-txt);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .bank-list {
+      border-top: 1px solid var(--line);
+    }
+    .bank-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 6px;
+      border-bottom: 1px solid var(--line-soft);
+      transition: background-color 0.18s ease;
+    }
+    .bank-item:hover,
+    .bank-item.active {
+      background: var(--tint);
+    }
+    .bank-item.active {
+      box-shadow: inset 2px 0 0 var(--primary);
+    }
+    .preview-root button.bank-main {
+      flex: 1;
+      min-width: 0;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 12px;
+    }
+    .tag {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      padding: 2px 10px 2px 0;
+      border-right: 1px solid var(--line);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .bank-text {
+      flex: 1;
+      min-width: 0;
+      display: block;
+    }
+    .bank-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--txt);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bank-title .qid {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+    }
+    .bank-sub {
+      display: block;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--mut);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .bank-status {
+      font-family: var(--sans);
+      font-size: 12px;
+      white-space: nowrap;
+      color: var(--mut);
+      flex-shrink: 0;
+    }
+    .bank-status.is-bad { color: var(--bad); }
+    .bank-status.is-ok { color: var(--good); }
+    .bank-status.is-due { color: var(--primary); }
+
+    .preview-root button.bm-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      color: var(--mut);
+      border: 1px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .preview-root button.bm-btn:hover { color: var(--primary); border-color: var(--line); }
+    .preview-root button.bm-btn.saved { color: var(--primary); }
+    .bank-hint {
+      margin: 12px 0 0;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--mut);
+    }
+
+    /* Quiz Card */
+    .quiz-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0 6px;
+    }
+    .quiz-badges {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border: 1px solid var(--line);
+      color: var(--primary);
+      background: var(--tint);
+      letter-spacing: 0.06em;
+    }
+    .quiz-timer {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--mut);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .track {
+      height: 3px;
+      width: 100%;
+      background: var(--line-soft);
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .track > div {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .quiz-stem {
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--txt);
+      margin: 12px 0 16px;
+    }
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+    .preview-root button.ans-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 11px 13px;
+      gap: 12px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--slab) 65%, transparent);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--txt);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .preview-root button.ans-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--tint);
+    }
+    .ans-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+    .ans-text { flex: 1; min-width: 0; }
+    .preview-root button.ans-btn.chosen {
+      border-color: var(--primary);
+      background: var(--tint);
+    }
+    .preview-root button.ans-btn.chosen .ans-letter {
+      background: var(--btn-bg);
+      color: var(--btn-txt);
+      border-color: var(--primary);
+    }
+    .preview-root button.ans-btn.ok {
+      border-color: var(--good);
+      background: color-mix(in srgb, var(--good) 12%, var(--card));
+      color: var(--txt);
+    }
+    .preview-root button.ans-btn.ok .ans-letter {
+      background: var(--good);
+      color: #0b0b10;
+      border-color: var(--good);
+    }
+    .preview-root button.ans-btn.bad {
+      border-color: var(--bad);
+      background: color-mix(in srgb, var(--bad) 12%, var(--card));
+      color: var(--txt);
+    }
+    .preview-root button.ans-btn.bad .ans-letter {
+      background: var(--bad);
+      color: #0b0b10;
+      border-color: var(--bad);
+    }
+    .preview-root button.ans-btn:disabled { opacity: 1; }
+
+    .quiz-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .conf-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .conf-group small {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--mut);
+      margin-right: 2px;
+    }
+    .preview-root button.outline-btn {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      min-height: 36px;
+      border: 1px solid var(--line);
+      color: var(--txt);
+      background: transparent;
+      transition: border-color 0.18s, color 0.18s, background-color 0.18s;
+    }
+    .preview-root button.outline-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .preview-root button.outline-btn.on {
+      border-color: var(--primary);
+      background: var(--tint);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .preview-root button.primary-btn {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 8px 18px;
+      min-height: 38px;
+      background: var(--btn-bg);
+      color: var(--btn-txt);
+      border: 1px solid var(--primary);
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+    .preview-root button.primary-btn:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 15px 17px;
+      background: var(--slab);
+      border-left: 2px solid var(--primary);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .feedback-head b.is-ok { color: var(--good); }
+    .feedback-head b.is-bad { color: var(--bad); }
+    .feedback-head span {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--mut);
+    }
+    .feedback-box p { margin: 4px 0 0; color: var(--txt); }
+    .reason-row {
+      margin-top: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .reason-row small {
+      color: var(--mut);
+      font-size: 12px;
+      margin-right: 4px;
+    }
+    .quiz-subnote {
+      margin: 10px 0 0;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--mut);
+    }
+
+    /* Section 3: Swatches, Typography & UI Specimens */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .preview-root button.swatch {
+      display: block;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .preview-root button.swatch:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .swatch-chip {
+      display: block;
+      height: 62px;
+      width: 100%;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .swatch-info {
+      display: block;
+      padding: 10px 12px;
+    }
+    .swatch-name {
+      display: block;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--txt);
+    }
+    .swatch-hex {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+    .swatch-role {
+      display: block;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--mut);
+      margin-top: 3px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .specimen-serif {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      margin: 8px 0;
+    }
+    .specimen-serif em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .specimen-body {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--txt);
+      margin: 12px 0 0;
+    }
+    .ui-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+    }
+    .progress-demo {
+      margin-top: 16px;
+    }
+    .progress-demo-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--mut);
+      margin-bottom: 5px;
+    }
+    .progress-demo-row b {
+      font-family: var(--mono);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Section 4: Next-Step Comparison */
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .opt-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--primary);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-card .opt-code {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--primary);
+    }
+    .opt-card h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      color: var(--txt);
+    }
+    .opt-card p {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--mut);
+    }
+    .opt-card ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--txt);
+    }
+
+    /* Footer */
+    .preview-foot {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 42px;
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--mut);
+      width: min(1240px, 92%);
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+    .preview-foot code {
+      font-family: var(--mono);
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    /* Toast */
+    #previewToast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--card);
+      color: var(--txt);
+      border: 1px solid var(--primary);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+      padding: 9px 18px;
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 40;
+      white-space: nowrap;
+      max-width: 92vw;
+    }
+    #previewToast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .study-grid,
+      .spec-grid,
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+      .mini-dial-wrap { display: none; }
+      #previewWheel { left: 50%; width: min(92vw, 600px); }
+    }
+    @media (max-width: 680px) {
+      .band { padding: 48px 0; }
+      .bar-inner { gap: 8px 12px; }
+      .brand-sep, .brand-sub { display: none; }
+      .bar-controls { width: 100%; justify-content: space-between; gap: 8px; }
+      .ctrl-group { gap: 4px; }
+      .ctrl-label { display: none; }
+      .seg-group button { padding: 5px 8px; font-size: 12px; }
+      .hero-stage { min-height: 620px; }
+      .orbit-mark { top: 20px; left: 4%; width: 96px; }
+      #previewNow { top: 20px; right: 4%; font-size: 24px; }
+      #previewNow span { font-size: 12px; letter-spacing: 0.14em; }
+      #previewWheel { left: 50%; top: 43%; width: 108vw; }
+      .pv-rail .zh { font-size: 30px; letter-spacing: 6px; }
+      .pv-rail .hit { stroke-width: 76; }
+      .preview-root button.pv-caption { top: 106%; font-size: 15px; padding: 6px 14px; }
+      .preview-root button.pv-caption small { font-size: 12px; }
+      .pv-shortcuts { left: 4%; bottom: 18px; }
+      .pv-shortcuts button { font-size: 12px; padding: 3px 0 3px 8px; }
+      #previewReadout { right: 4%; bottom: 18px; font-size: 26px; padding: 6px 10px 4px; }
+      #previewReadout small { font-size: 12px; letter-spacing: 0.08em; }
+      .panel-frame { padding: 18px 16px; }
+      .bank-status { display: none; }
+      .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pv-drift, .float-shard { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="preview-root" id="previewRoot" data-palette="blackgold" data-fracture="subtle">
+
+  <!-- Sticky Control Bar -->
+  <header class="preview-bar">
+    <div class="bar-inner">
+      <div class="bar-left">
+        <div class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <em>Orbit</em>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-sub">黑金古典視覺預覽</span>
+        </div>
+        <nav class="bar-nav" aria-label="預覽連結">
+          <a href="./">回到原站</a>
+          <a href="./#library">開啟圖書館</a>
+        </nav>
+      </div>
+
+      <div class="bar-controls">
+        <div class="ctrl-group" role="group" aria-label="色調切換">
+          <span class="ctrl-label">色調</span>
+          <div class="seg-group">
+            <button type="button" class="on" data-set-palette="blackgold" aria-pressed="true">黑金古典</button>
+            <button type="button" data-set-palette="abyss" aria-pressed="false">極夜暗金</button>
+            <button type="button" data-set-palette="paper" aria-pressed="false">原本紙感藍</button>
+          </div>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="破碎感強度">
+          <span class="ctrl-label">破碎感</span>
+          <div class="seg-group">
+            <button type="button" data-set-fracture="none" aria-pressed="false">純古典</button>
+            <button type="button" class="on" data-set-fracture="subtle" aria-pressed="true">微破碎</button>
+            <button type="button" data-set-fracture="rich" aria-pressed="false">濃破碎</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero Star Dial Stage -->
+  <section class="hero-stage" id="sec-hero" aria-label="星盤首頁預覽">
+    <canvas id="previewSky" aria-hidden="true"></canvas>
+
+    <!-- Classical kintsugi crack lines & drifting fractured shards -->
+    <svg class="hero-deco" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="pvGoldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="var(--gold-stop-1)"/>
+          <stop offset="52%" stop-color="var(--gold-stop-2)"/>
+          <stop offset="100%" stop-color="var(--gold-stop-3)"/>
+        </linearGradient>
+      </defs>
+      <g class="kintsugi-layer">
+        <!-- Left edge masonry corner cracks -->
+        <path class="kintsugi-stroke" stroke-width="1.2" d="M0 190 L52 214 L88 262 L134 282 L152 326"/>
+        <path class="kintsugi-stroke" stroke-width="0.9" d="M88 262 L76 308 L98 342"/>
+        <path class="kintsugi-stroke" stroke-width="1.1" d="M0 548 L48 526 L108 544 L148 518 L194 532"/>
+        <path class="kintsugi-stroke" stroke-width="0.85" d="M108 544 L126 588 L112 622"/>
+        <!-- Right fractured boundary cracks -->
+        <path class="kintsugi-stroke" stroke-width="1.3" d="M1440 162 L1362 198 L1318 248 L1284 236 L1242 292"/>
+        <path class="kintsugi-stroke" stroke-width="0.85" d="M1318 248 L1338 308 L1304 352"/>
+        <path class="kintsugi-stroke" stroke-width="1.2" d="M1440 520 L1374 494 L1328 516 L1288 476 L1244 492"/>
+        <path class="kintsugi-stroke" stroke-width="0.8" d="M1328 516 L1306 566 L1268 584"/>
+        <!-- Faint classical constellation lines -->
+        <path class="kintsugi-stroke" stroke-width="0.65" opacity="0.45" stroke-dasharray="3 6" d="M118 118 L178 168 L156 226"/>
+        <path class="kintsugi-stroke" stroke-width="0.65" opacity="0.45" stroke-dasharray="3 6" d="M1268 388 L1332 418 L1388 372"/>
+      </g>
+      <g class="shard-layer">
+        <polygon class="float-shard" style="--fd:7.4s;--fdelay:-1.2s" points="1220,214 1244,206 1252,226 1228,236" fill="var(--shard-fill)" opacity="0.22" stroke="var(--shard-stroke)" stroke-width="0.8"/>
+        <polygon class="float-shard" style="--fd:9.2s;--fdelay:-3.1s" points="1282,282 1304,272 1314,296 1290,300" fill="url(#pvGoldGrad)" opacity="0.58"/>
+        <polygon class="float-shard" style="--fd:8.6s;--fdelay:-0.5s" points="1342,326 1368,318 1362,344 1336,348" fill="var(--card)" stroke="var(--shard-stroke)" stroke-width="0.9"/>
+        <polygon class="float-shard" style="--fd:6.8s;--fdelay:-2.4s" points="1248,412 1266,404 1272,422 1254,428" fill="url(#pvGoldGrad)" opacity="0.45"/>
+        <polygon class="float-shard" style="--fd:10.4s;--fdelay:-4.2s" points="1312,446 1334,436 1348,454 1320,466" fill="var(--shard-fill)" opacity="0.18" stroke="var(--shard-stroke)" stroke-width="0.75"/>
+        <polygon class="float-shard" style="--fd:8.1s;--fdelay:-1.8s" points="1186,522 1202,512 1212,530 1192,536" fill="url(#pvGoldGrad)" opacity="0.52"/>
+        <polygon class="float-shard" style="--fd:9.5s;--fdelay:-2.8s" points="138,386 154,378 162,396 144,402" fill="url(#pvGoldGrad)" opacity="0.38"/>
+        <polygon class="float-shard" style="--fd:7.9s;--fdelay:-0.9s" points="92,438 112,432 106,454 88,450" fill="var(--card)" stroke="var(--shard-stroke)" stroke-width="0.8"/>
+      </g>
+    </svg>
+
+    <h1 class="orbit-mark" aria-label="Orbit 星軌">
+      <svg viewBox="0 0 168 124" aria-hidden="true">
+        <path id="pvTitleArc" d="M8 121 Q75 53 164 15" fill="none"/>
+        <text text-anchor="middle"><textPath href="#pvTitleArc" startOffset="50%">ORBIT</textPath></text>
+      </svg>
+    </h1>
+
+    <div id="previewNow" aria-live="off">23:06<span>TUE · 22 DEC</span></div>
+
+    <div id="previewWheel"></div>
+
+    <div class="pv-shortcuts" aria-label="錯題本捷徑預覽">
+      <button type="button" onclick="scrollToSection('sec-study')">天然災害錯題本</button>
+      <button type="button" onclick="scrollToSection('sec-study')">海洋錯題本 ↗</button>
+      <button type="button" onclick="scrollToSection('sec-study')">113 自然錯題本 ↗</button>
+    </div>
+
+    <button type="button" id="previewReadout" onclick="scrollToSection('sec-study')">
+      <strong>24 <i>/</i> 81</strong>
+      <small>學習進度 · 已練習</small>
+    </button>
+  </section>
+
+  <!-- Section 2: Question Bank + Live Quiz Card -->
+  <section class="band" id="sec-study">
+    <div class="kintsugi-divider kintsugi-layer" aria-hidden="true">
+      <svg viewBox="0 0 1200 18" preserveAspectRatio="none">
+        <path class="kintsugi-stroke" stroke-width="1.1" d="M0 1 L190 1 L204 8 L222 1 L540 1 L554 10 L568 1 L910 1 L924 7 L938 1 L1200 1"/>
+      </svg>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">II · ARCHIVE &amp; PRACTICA</span>
+        <h2>題庫細線列表與作答卡</h2>
+        <p class="sec-note">收錄原站真實題目（物理 <code>P01</code>、化學 <code>C04</code>、地科 <code>E07</code> 等），可直接篩選科目、收藏星號，並點選右方選項與把握度實測黑金底下的閱讀對比。</p>
+      </div>
+      <div class="mini-dial-wrap" aria-hidden="true" id="miniDialBox"></div>
+    </div>
+
+    <div class="study-grid">
+      <!-- Left: Question Bank List -->
+      <div class="panel-frame">
+        <svg class="card-crack" viewBox="0 0 80 80" aria-hidden="true">
+          <path class="kintsugi-stroke" stroke-width="1.05" d="M80 18 L56 26 L44 42 L26 48"/>
+          <path class="kintsugi-stroke" stroke-width="0.7" d="M44 42 L48 60"/>
+        </svg>
+        <div class="panel-top">
+          <h3>精選題庫列表</h3>
+          <span id="bankCount">06 題</span>
+        </div>
+        <div class="chip-row" id="subjectFilters" role="tablist" aria-label="科目篩選">
+          <button type="button" class="chip on" data-subj="">全科</button>
+          <button type="button" class="chip" data-subj="P">物理</button>
+          <button type="button" class="chip" data-subj="C">化學</button>
+          <button type="button" class="chip" data-subj="B">生物</button>
+          <button type="button" class="chip" data-subj="E">地科</button>
+        </div>
+        <div class="bank-list" id="bankList"></div>
+        <p class="bank-hint">※ 點擊列位可載入該題至右側作答卡（目前預覽載入 <code>E07</code>、<code>P01</code>、<code>C04</code> 三題完整互動）。</p>
+      </div>
+
+      <!-- Right: Playable Quiz Card -->
+      <div class="panel-frame">
+        <svg class="card-crack" viewBox="0 0 80 80" aria-hidden="true">
+          <path class="kintsugi-stroke" stroke-width="1.05" d="M80 12 L52 24 L36 16 L18 32"/>
+          <path class="kintsugi-stroke" stroke-width="0.7" d="M52 24 L62 46"/>
+        </svg>
+        <div class="panel-top">
+          <h3>實戰作答卡</h3>
+          <span>PRACTICA</span>
+        </div>
+        <div class="chip-row" id="quizSwitcher" aria-label="切換示範題">
+          <button type="button" class="chip on" data-qid="E07">E07 地科單選</button>
+          <button type="button" class="chip" data-qid="P01">P01 物理多選</button>
+          <button type="button" class="chip" data-qid="C04">C04 化學多選</button>
+        </div>
+        <div id="quizBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Palette Swatches, Typography & UI Specimens -->
+  <section class="band" id="sec-tokens">
+    <div class="kintsugi-divider kintsugi-layer" aria-hidden="true">
+      <svg viewBox="0 0 1200 18" preserveAspectRatio="none">
+        <path class="kintsugi-stroke" stroke-width="1.1" d="M0 1 L310 1 L322 9 L336 1 L760 1 L774 11 L790 1 L1200 1"/>
+      </svg>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">III · CHROMATICA &amp; TYPOGRAPHIA</span>
+        <h2>黑金色票與字體元件規範</h2>
+        <p class="sec-note">以曜石黑與古典燙金搭配羊皮象牙色；點擊任一張色卡即可複製 HEX 色碼。題幹與解析改用高易讀黑體，避免襯線筆畫過細造成長時間刷題疲勞。</p>
+      </div>
+    </div>
+
+    <div class="swatch-grid" id="swatchGrid"></div>
+
+    <div class="spec-grid">
+      <div class="panel-frame">
+        <div class="panel-top">
+          <h3>字體層次示範</h3>
+          <span>BODONI MODA + TC</span>
+        </div>
+        <span class="eyebrow">ORBITA · BIBLIOTHECA</span>
+        <div class="specimen-serif">星軌 <em>Orbit</em> 練習室</div>
+        <p class="specimen-body">
+          表層海水平均 pH 由約 8.2 降至 8.1，氫離子濃度 [H<sup>+</sup>] 升為原來的 1.26 倍。CaCO<sub>3</sub>(s) ＋ CO<sub>2</sub>(aq) ＋ H<sub>2</sub>O(l) 反應中，電子電量大小為 1.6 × 10<sup>−19</sup> C。
+        </p>
+        <p class="bank-hint">標題與羅馬數字使用 <code>Bodoni Moda</code> 襯線斜體；題幹與詳解維持繁體中文黑體與 <code>1.85</code> 行高。</p>
+      </div>
+
+      <div class="panel-frame">
+        <div class="panel-top">
+          <h3>按鈕、標籤與進度條</h3>
+          <span>ELEMENTA</span>
+        </div>
+        <div class="ui-row">
+          <button type="button" class="primary-btn" onclick="showToast('主要按鈕：送出答案／開始練習')">開始練習</button>
+          <button type="button" class="outline-btn on" onclick="showToast('已選取把握度：確定')">確定</button>
+          <button type="button" class="outline-btn" onclick="showToast('次要線框按鈕：暫停離開')">暫停離開</button>
+          <span class="pill">選 3 項</span>
+          <span class="tag">地科</span>
+        </div>
+        <div class="ui-row">
+          <span style="font-family:var(--sans);font-size:13px;color:var(--good);">● 玉青 · 答對狀態</span>
+          <span style="font-family:var(--sans);font-size:13px;color:var(--bad);">● 硃砂 · 答錯狀態</span>
+          <span style="font-family:var(--sans);font-size:13px;color:var(--primary);">● 燙金 · 重點與待複習</span>
+        </div>
+        <div class="progress-demo">
+          <div class="progress-demo-row">
+            <span>物理科完成度</span>
+            <b>09 / 23 · 39%</b>
+          </div>
+          <div class="track"><div style="width:39%"></div></div>
+        </div>
+        <div class="progress-demo">
+          <div class="progress-demo-row">
+            <span>地科筆記閱讀進度</span>
+            <b>21 / 28 · 75%</b>
+          </div>
+          <div class="track"><div style="width:75%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Next-Step Comparison -->
+  <section class="band" id="sec-options">
+    <div class="kintsugi-divider kintsugi-layer" aria-hidden="true">
+      <svg viewBox="0 0 1200 18" preserveAspectRatio="none">
+        <path class="kintsugi-stroke" stroke-width="1.1" d="M0 1 L260 1 L276 8 L292 1 L840 1 L856 10 L870 1 L1200 1"/>
+      </svg>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">IV · PROPOSITUM</span>
+        <h2>接下來可以怎麼套用？</h2>
+        <p class="sec-note">這三個方案都不會改動既有 <code>localStorage</code> 紀錄結構，也不需要後端或打包工具。</p>
+      </div>
+    </div>
+
+    <div class="option-grid">
+      <article class="opt-card">
+        <span class="opt-code">OPTION A</span>
+        <h3>全站黑金統一</h3>
+        <p>首頁星盤、題庫、複習清單、分析與三大錯題本全部改成這套黑金古典配色。</p>
+        <ul>
+          <li>星盤、內頁與圖書館全站視覺一致</li>
+          <li>內頁保留高易讀黑體與低干擾細線</li>
+          <li>破碎感只放在頁首、邊角與分隔線</li>
+        </ul>
+      </article>
+      <article class="opt-card">
+        <span class="opt-code">OPTION B</span>
+        <h3>淺紙感 × 深黑金雙主題</h3>
+        <p>右上角月亮按鈕在「原本紙感米白藍」與「黑金古典」之間切換，白天晚上都順眼。</p>
+        <ul>
+          <li>讀書久了眼睛累時可切回紙感淺色</li>
+          <li>夜晚刷題切黑金古典，白天維持米白鈷藍</li>
+          <li>沿用既有 <code>db.dark</code> 切換開關</li>
+        </ul>
+      </article>
+      <article class="opt-card">
+        <span class="opt-code">OPTION C</span>
+        <h3>黑金 ＋ Oblivaria 排版升級</h3>
+        <p>在配色之外，順便把內頁版型升級得更像 Oblivaria。</p>
+        <ul>
+          <li>內頁右側固定迷你進度星盤</li>
+          <li>兩欄細線題庫列表，資訊密度更舒服</li>
+          <li><code>#earth</code> 地科筆記加上 VOLUMEN 側欄目錄</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="preview-foot">
+    此頁為獨立視覺預覽檔 <code>preview-blackgold.html</code>，原網站頁面與所有瀏覽器作答紀錄（<code>localStorage</code>）皆未被修改。<br>
+    喜歡的話直接告訴我要採哪個方案，以及想要「純古典 / 微破碎 / 濃破碎」哪一種強度即可。
+  </footer>
+
+  <div id="previewToast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+  const PV_SUBJECTS = { P: '物理', C: '化學', B: '生物', E: '地科' };
+  const PV_LETTERS = 'ABCDE';
+  const PV_COURSES = ['PHYSICS', 'CHEMISTRY', 'BIOLOGY', 'EARTH SCIENCE'];
+  const PV_SECTIONS = ['ARCHIVE', 'REVIEW', 'ANALYSIS', 'LIBRARY'];
+  const PV_NAMES = ['物理', '化學', '生物', '地科', '全部題庫', '複習清單', '學習分析', '圖書館'];
+  const PV_STATS = [
+    ['09', '23', '物理 · 已練習'],
+    ['07', '22', '化學 · 已練習'],
+    ['06', '28', '生物 · 已練習'],
+    ['02', '08', '地科 · 已練習'],
+    ['24', '81', '全部題庫 · 已練習'],
+    ['11 題', '', '複習清單 · 待複習'],
+    ['82%', '', '學習分析 · 正確率'],
+    ['34 頁', '', '圖書館 · 原始筆記']
+  ];
+
+  const PV_SWATCHES = [
+    { name: '曜石底黑', hex: '#0b0b10', role: '全站主背景 (--bg)' },
+    { name: '墨石卡片', hex: '#14141c', role: '作答卡與列表 (--card)' },
+    { name: '古石牆階', hex: '#1a1923', role: '次階面與解析底 (--slab)' },
+    { name: '羊皮象牙', hex: '#f2e8d5', role: '主文字高對比 (--txt)' },
+    { name: '舊卷霧金', hex: '#a79c86', role: '副標題與次要文字 (--mut)' },
+    { name: '古典燙金', hex: '#d9b452', role: '主強調與星軌 (--primary)' },
+    { name: '亮金高光', hex: '#f6de98', role: '懸停與羅馬字 (--gold-hi)' },
+    { name: '古銅暗金', hex: '#846219', role: '金繼裂紋漸層尾 (--gold-lo)' },
+    { name: '玉青對答', hex: '#66c99b', role: '答對提示 (--good)' },
+    { name: '硃砂錯題', hex: '#e0706e', role: '答錯提示 (--bad)' }
+  ];
+
+  const PV_BANK = [
+    { id: 'P01', s: 'P', t: '都卜勒效應', p: 1, snippet: 'F1 賽車在直線跑道維持極速（等速率），經過看臺第一排靜止的小明。', status: '答錯', cls: 'is-bad', interactive: true },
+    { id: 'P07', s: 'P', t: '光子與光電流', p: 3, snippet: '以發光功率相同的紅光（700 nm）與紫光（400 nm）光源分別照射金屬板。', status: '答對', cls: 'is-ok', interactive: false },
+    { id: 'C04', s: 'C', t: '濃度與酸鹼', p: 5, snippet: '表層海水平均 pH 由約 8.2 降至 8.1，將 CO₂ 通入 CaCO₃ 飽和水溶液。', status: '待複習', cls: 'is-due', interactive: true },
+    { id: 'B07', s: 'B', t: '核酸與胞器功能', p: 10, snippet: '細胞分裂前會先進行 DNA 複製。關於真核細胞 DNA 複製，哪些敘述正確？', status: '答對', cls: 'is-ok', interactive: false },
+    { id: 'E01', s: 'E', t: '定年與地球內部', p: 11, snippet: '鋯石結晶時將鈾納入晶格並排除鉛，半衰期為 44.7 億年，求岩石年代。', status: '未作答', cls: '', interactive: false },
+    { id: 'E07', s: 'E', t: '氣流、海溫與日照', p: 20, snippet: '接近地面的空氣流動受氣壓梯度力、科氏力與地面摩擦力影響。', status: '待複習', cls: 'is-due', interactive: true }
+  ];
+
+  const PV_QUIZ = {
+    E07: {
+      id: 'E07', s: 'E', t: '氣流、海溫與日照', p: 20, q: 35, m: 1, key: 'C',
+      stem: '接近地面的空氣流動受氣壓梯度力、科氏力與地面摩擦力影響。北半球某處有一南北向海岸線，正吹著東風風向的海風。假設從海面到陸地的等壓線分布相同，只考慮上述三力。當空氣流動到陸地上並再次達到作用力平衡時，風向會如何變化？',
+      opts: ['維持東風不變', '轉為東南風', '轉為東北風', '轉為南風', '轉為北風'],
+      why: '東風向西吹，科氏力向北，摩擦力向東，氣壓梯度力垂直等壓線向西南。上陸後風速下降，科氏力減弱，風更斜穿等壓線向西南吹，故稱東北風。'
+    },
+    P01: {
+      id: 'P01', s: 'P', t: '都卜勒效應', p: 1, q: 3, m: 2, key: 'BD',
+      stem: 'F1 賽車在直線跑道維持極速（等速率），經過看臺第一排靜止的小明。已知空氣中聲速為 340 m/s，下列敘述哪些正確？',
+      opts: [
+        '在直線跑道上，賽車距離小明愈近時，小明聽到的聲音頻率會愈來愈高',
+        '賽車遠離小明時，小明測到的聲波波長比原始波長（賽車靜止時引擎的波長）長',
+        '若引擎原始頻率為 340 Hz，賽車向小明接近時的聲波波長大於 1 m',
+        '賽車駛近與駛離時，小明聽到的聲音頻率會改變外，音量也會改變',
+        '小明聽到的聲音頻率變化，是因為聲速隨賽車的速度改變所造成'
+      ],
+      why: '聲源遠離，波長拉長。賽車經過時，聽到的頻率與音量都會改變。靠近時音調偏高，不代表愈近就愈高。'
+    },
+    C04: {
+      id: 'C04', s: 'C', t: '濃度與酸鹼', p: 5, q: 12, m: 3, key: 'ABD',
+      stem: '表層海水平均 pH 由約 8.2 降至 8.1。模擬實驗於 25°C 將 CO<sub>2</sub> 通入含少量未溶固體的 CaCO<sub>3</sub> 飽和水溶液，杯底固體逐漸減少。反應式 CaCO<sub>3</sub>(s) ＋ CO<sub>2</sub>(aq) ＋ H<sub>2</sub>O(l) → Ca<sup>2+</sup>(aq) ＋ HCO<sub>3</sub><sup>−</sup>(aq)（未平衡）。已知 10<sup>0.1</sup> ≈ 1.26，哪些正確？',
+      opts: [
+        '近代表層海水的平均 pH 約為 8.1，因此仍呈鹼性',
+        'pH 由 8.2 降至 8.1 時，[H<sup>+</sup>] 約變為原來的 1.26 倍',
+        '上述反應涉及多種含氧物質間的轉換，因此屬於氧化還原反應',
+        '通入 CO<sub>2</sub> 前，溫度不變且杯底仍有固體，移除部分未溶解的 CaCO<sub>3</sub> 不會改變飽和溶液的濃度',
+        '將上述反應式平衡後，1 莫耳 CaCO<sub>3</sub> 會消耗 2 莫耳 CO<sub>2</sub>'
+      ],
+      why: 'pH 8.1 仍呈鹼性，氫離子濃度升為 10 的 0.1 次方倍。溫度不變且仍有固體，飽和濃度不變。反應中 CaCO₃ 和 CO₂ 消耗比為 1 比 1。'
+    }
+  };
+
+  const root = document.getElementById('previewRoot');
+  const state = {
+    palette: 'blackgold',
+    fracture: 'subtle',
+    filter: '',
+    stars: new Set(['C04']),
+    qid: 'E07',
+    ans: '',
+    conf: '',
+    submitted: false,
+    reason: '',
+    sec: 0
+  };
+
+  const pad = n => String(n).padStart(2, '0');
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById('previewToast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function scrollToSection(id) {
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateClock() {
+    const el = document.getElementById('previewNow');
+    if (!el) return;
+    const d = new Date();
+    const wk = d.toLocaleDateString('en-GB', { weekday: 'short' }).toUpperCase();
+    const mo = d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase();
+    el.innerHTML = `${pad(d.getHours())}:${pad(d.getMinutes())}<span>${wk} · ${pad(d.getDate())} ${mo}</span>`;
+  }
+
+  /* Procedural Milky Way starfield synced to current scoped CSS variables */
+  function drawSky() {
+    const sky = document.getElementById('previewSky');
+    if (!sky) return;
+    const w = sky.clientWidth;
+    const h = sky.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    sky.width = w * dpr;
+    sky.height = h * dpr;
+    const c = sky.getContext('2d');
+    c.scale(dpr, dpr);
+    const styles = getComputedStyle(root);
+    const ink = styles.getPropertyValue('--txt').trim() || '#f2e8d5';
+    const accent = styles.getPropertyValue('--primary').trim() || '#d9b452';
+    const isDark = state.palette !== 'paper';
+    let s = 617;
+    const rand = () => { s = (48271 * s) % 2147483647; return s / 2147483647; };
+    const scatter = () => rand() + rand() + rand() + rand() - 2;
+    const dot = (x, y, r, alpha, col) => {
+      c.fillStyle = col;
+      c.globalAlpha = alpha;
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.fill();
+    };
+    const count = Math.floor((w * h) / (isDark ? 920 : 720));
+    for (let i = 0; i < count; i++) {
+      dot(rand() * w, rand() * h, 0.28 + Math.pow(rand(), 5) * 1.35, 0.14 + rand() * (isDark ? 0.52 : 0.62), rand() < 0.88 ? ink : accent);
+    }
+    const small = w < 720 || h > w;
+    const bandCount = small ? 2200 : 4400;
+    for (let j = 0; j < bandCount; j++) {
+      const t = rand();
+      const u = t - 0.43;
+      const belt = rand() < 0.25 ? 1 : 0;
+      const z = (h * 0.115 * (1 - t) + 10) * (belt ? 0.39 : 1) * scatter();
+      const x = w * (0.42 + 0.78 * t - 0.18 * u * u) + z + (belt ? 24 : 0);
+      const y = h * (-0.06 + 0.72 * t + 0.76 * t * t) - z * 0.42 + (small ? -0.05 * h : 0);
+      dot(x, y, 0.24 + rand() * rand() * 0.9, 0.16 + rand() * (isDark ? 0.5 : 0.62), rand() < 0.86 ? ink : accent);
+    }
+  }
+
+  /* Polar helpers matching orbit.js */
+  const polar = (r, a) => [r * Math.cos(a), 0.88 * r * Math.sin(a)];
+  const arcPath = (r, a, b) => {
+    const p1 = polar(r, a);
+    const p2 = polar(r, b);
+    const large = Math.abs(a - b) > Math.PI ? 1 : 0;
+    const sweep = a < b ? 1 : 0;
+    return `M${p1[0].toFixed(2)} ${p1[1].toFixed(2)} A${r} ${(0.88 * r).toFixed(2)} 0 ${large} ${sweep} ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
+  };
+  const planetDot = (r, a, size) => {
+    const [x, y] = polar(r, a);
+    return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${size}"/>`;
+  };
+
+  function dialCoreSvg() {
+    let lines = '';
+    for (let j = 0; j < 6; j++) {
+      const r = 72 + j * 13;
+      let particles = '';
+      const total = 19 + j * 2;
+      for (let k = 0; k < total; k++) {
+        particles += planetDot(r, (k * 2 * Math.PI) / total + j * 0.7, k % 7 === 1 ? 2.8 : k % 4 === 0 ? 2 : 1.15);
+      }
+      lines += `<ellipse rx="${r}" ry="${(r * 0.88).toFixed(2)}" stroke="var(--dial-core-ink)" opacity="0.58" stroke-width="0.7" fill="none"/>`
+        + `<g transform="scale(1 .88)"><g class="pv-drift" style="--duration:${48 + j * 10}s;animation-direction:${j % 2 ? 'reverse' : 'normal'}"><g transform="scale(1 1.13636)">${particles}</g></g></g>`;
+    }
+    return `<ellipse rx="146" ry="128.5" fill="var(--dial-core-bg)" stroke="var(--dial-core-ring)" stroke-width="1.6"/>`
+      + `<ellipse rx="138" ry="121.4" fill="none" stroke="var(--dial-core-ring)" stroke-width="0.6" opacity="0.55"/>`
+      + `<g fill="var(--dial-core-ink)">${lines}<ellipse rx="57" ry="50" fill="var(--dial-play-bg)" stroke="var(--dial-core-ring)" stroke-width="1.1"/></g>`
+      + `<g fill="var(--dial-play-fg)"><path d="M-11 -17 Q-15 -19 -15 -13V13 Q-15 19 -10 16 L16 3 Q22 0 16 -3Z"/><path d="M24 -27l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></g>`;
+  }
+
+  function buildMiniDial() {
+    const box = document.getElementById('miniDialBox');
+    if (!box) return;
+    let mesh = '';
+    for (let j = 0; j < 40; j++) {
+      const a = polar(292, 0.157 * j);
+      const b = polar(292, 0.157 * (j + 12));
+      mesh += `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}"/>`;
+    }
+    const rings = [180, 220, 250, 294, 320].map(r => `<ellipse rx="${r}" ry="${(0.88 * r).toFixed(1)}"/>`).join('');
+    const p = polar(320, -0.707);
+    box.innerHTML = `<svg viewBox="-360 -305 775 615" aria-hidden="true">`
+      + `<g stroke="currentColor" fill="none" stroke-width="2.2"><g opacity="0.34">${mesh}</g>${rings}</g>`
+      + `<path d="M0 0L${p[0].toFixed(1)} ${p[1].toFixed(1)}" stroke="var(--primary)" stroke-width="4.5"/>`
+      + `<g fill="var(--primary)">${planetDot(320, -0.707, 11)}</g>`
+      + dialCoreSvg()
+      + `</svg>`;
+  }
+
+  function spotRing(idx) {
+    const wheel = document.getElementById('previewWheel');
+    const out = document.getElementById('previewReadout');
+    if (!wheel || !out) return;
+    const active = idx != null;
+    wheel.classList.toggle('lit', active);
+    if (!active) {
+      out.innerHTML = `<strong>24 <i>/</i> 81</strong><small>學習進度 · 已練習</small>`;
+      return;
+    }
+    const [a, b, label] = PV_STATS[idx];
+    out.innerHTML = b
+      ? `<strong>${a} <i>/</i> ${b}</strong><small>${label}</small>`
+      : `<strong>${a}</strong><small>${label}</small>`;
+  }
+
+  function buildWheel() {
+    const wheel = document.getElementById('previewWheel');
+    if (!wheel) return;
+    const small = wheel.clientWidth < 680;
+    const english = [...PV_COURSES, ...PV_SECTIONS];
+    const theta = -0.748;
+    let orbits = '';
+    let beads = '';
+    let labels = '';
+    let net = '';
+    for (let i = 0; i < 8; i++) {
+      const lower = i >= 4;
+      const r = 540 - 42 * ((i % 4) * 2 + (lower ? 1 : 0));
+      const a = lower ? Math.PI - 0.43 : Math.PI + 0.66;
+      const b = small ? (lower ? Math.PI - 0.88 : Math.PI + 0.97) : a;
+      const letterR = r + (lower ? -1 : 1) * (small ? 14 : 10);
+      const from = b + (lower ? 0.68 : -0.68);
+      const to = b + (lower ? -0.68 : 0.68);
+      orbits += `<ellipse class="pv-dashed" rx="${r}" ry="${(r * 0.88).toFixed(2)}"/>`
+        + `<path d="${arcPath(r, theta, 0.024)}" class="pv-segment"/>`;
+      beads += planetDot(r, theta, i % 2 ? 3.2 : 4.4);
+      const enText = small ? '' : `<tspan class="en">${pad(i + 1)}　${english[i]}　</tspan>`;
+      labels += `<g class="pv-rail" tabindex="0" role="button" aria-label="${PV_NAMES[i]}" data-idx="${i}">`
+        + `<path class="hit" d="${arcPath(r + (lower ? -1 : 1) * (small ? 24 : 13), b - 135 / r, b + 135 / r)}"/>`
+        + `<path class="pv-trace" d="${arcPath(r, Math.PI, lower ? 0 : Math.PI * 2)}"/>`
+        + `<path id="pvLine${i}" fill="none" d="${arcPath(letterR, from, to)}"/>`
+        + `<text text-anchor="middle"><textPath href="#pvLine${i}" startOffset="50%">${enText}<tspan class="zh">${PV_NAMES[i]}</tspan></textPath></text>`
+        + `</g>`;
+    }
+    for (let i = 0; i < 27; i++) {
+      const p1 = polar(235, (i * 2 * Math.PI) / 27);
+      const p2 = polar(235, ((i + 7) * 2 * Math.PI) / 27);
+      net += `<path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}L${p2[0].toFixed(1)} ${p2[1].toFixed(1)}"/>`;
+    }
+    const rayEnd = polar(2000, theta);
+    const rayHi = polar(560, theta);
+    wheel.innerHTML = `<svg role="group" aria-label="黑金星軌選單預覽" viewBox="-600 -528 1200 1056">`
+      + `<g class="pv-paths">${orbits}<path class="pv-axis" d="M0 0L${rayEnd[0].toFixed(1)} ${rayEnd[1].toFixed(1)}"/><path d="M0 0L${rayHi[0].toFixed(1)} ${rayHi[1].toFixed(1)}" stroke="var(--primary)" stroke-width="1.8"/></g>`
+      + `<g fill="var(--primary)">${beads}</g>`
+      + `<g class="pv-mesh">${net}</g>`
+      + labels
+      + `<g class="start-disk" aria-hidden="true">${dialCoreSvg()}</g>`
+      + `</svg>`
+      + `<button type="button" class="pv-ignite" aria-label="捲動到實戰作答卡" onclick="scrollToSection('sec-study')"></button>`
+      + `<button type="button" class="pv-caption" onclick="scrollToSection('sec-study')">開始練習<small>四科混合 · 10 題</small></button>`;
+
+    wheel.querySelectorAll('.pv-rail').forEach(el => {
+      const idx = Number(el.dataset.idx);
+      el.addEventListener('pointerenter', () => spotRing(idx));
+      el.addEventListener('pointerleave', () => spotRing(null));
+      el.addEventListener('focus', () => spotRing(idx));
+      el.addEventListener('blur', () => spotRing(null));
+      el.addEventListener('click', () => {
+        spotRing(idx);
+        showToast(`星軌預覽：${PV_NAMES[idx]}（${PV_STATS[idx][2]}）`);
+        if (idx <= 5) scrollToSection('sec-study');
+      });
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.dispatchEvent(new MouseEvent('click'));
+        }
+      });
+    });
+    drawSky();
+  }
+
+  /* Section 2: Bank List */
+  function bookmarkIcon(saved) {
+    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>`;
+  }
+
+  function renderBank() {
+    const items = PV_BANK.filter(q => !state.filter || q.s === state.filter);
+    document.getElementById('bankCount').textContent = `${pad(items.length)} 題`;
+    document.getElementById('bankList').innerHTML = items.map(q => {
+      const saved = state.stars.has(q.id);
+      const isActive = state.qid === q.id;
+      return `<div class="bank-item ${isActive ? 'active' : ''}">`
+        + `<button type="button" class="bank-main" data-open-qid="${q.id}">`
+        + `<span class="tag">${PV_SUBJECTS[q.s]}</span>`
+        + `<span class="bank-text">`
+        + `<span class="bank-title"><span class="qid">${q.id}</span><b>${q.t}</b></span>`
+        + `<span class="bank-sub">${q.snippet}</span>`
+        + `</span>`
+        + `<span class="bank-status ${q.cls}">${q.status}</span>`
+        + `</button>`
+        + `<button type="button" class="bm-btn ${saved ? 'saved' : ''}" data-bm="${q.id}" aria-label="${saved ? '取消收藏' : '收藏'} ${q.id}" aria-pressed="${saved}">${bookmarkIcon(saved)}</button>`
+        + `</div>`;
+    }).join('');
+
+    document.querySelectorAll('[data-open-qid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.openQid;
+        if (PV_QUIZ[id]) {
+          loadQuiz(id);
+        } else {
+          showToast(`預覽頁收錄 E07、P01、C04 完整作答；${id} 為列表樣式展示`);
+        }
+      });
+    });
+    document.querySelectorAll('[data-bm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.bm;
+        if (state.stars.has(id)) {
+          state.stars.delete(id);
+          showToast(`已取消收藏 ${id}`);
+        } else {
+          state.stars.add(id);
+          showToast(`已收藏 ${id}`);
+        }
+        renderBank();
+      });
+    });
+  }
+
+  /* Section 2: Interactive Quiz Card */
+  function loadQuiz(id) {
+    state.qid = id;
+    state.ans = '';
+    state.conf = '';
+    state.submitted = false;
+    state.reason = '';
+    state.sec = 0;
+    document.querySelectorAll('#quizSwitcher button').forEach(b => {
+      b.classList.toggle('on', b.dataset.qid === id);
+    });
+    renderBank();
+    renderQuiz();
+  }
+
+  function formatSec(s) {
+    return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+  }
+
+  function renderQuiz() {
+    const q = PV_QUIZ[state.qid];
+    const ok = state.submitted && state.ans === q.key;
+    const pct = state.submitted ? 100 : Math.round((state.ans.length / q.m) * 70);
+    const body = document.getElementById('quizBody');
+    body.innerHTML = `<div class="quiz-meta-row">`
+      + `<div class="quiz-badges">`
+      + `<span class="tag">${PV_SUBJECTS[q.s]}</span>`
+      + `<b style="font-family:var(--mono);font-size:13.5px;letter-spacing:0.06em;">${q.id}</b>`
+      + `<span class="pill">${q.m === 1 ? '單選' : '選 ' + q.m + ' 項'}</span>`
+      + `<span style="font-family:var(--sans);font-size:12px;color:var(--mut);">原頁 ${q.p} · 第 ${q.q} 題</span>`
+      + `</div>`
+      + `<span class="quiz-timer" id="pvQuizClock">⏱ ${formatSec(state.sec)}</span>`
+      + `</div>`
+      + `<div class="track"><div style="width:${pct}%"></div></div>`
+      + `<div class="quiz-stem">${q.stem}</div>`
+      + `<div class="opt-list">${q.opts.map((opt, i) => {
+          const c = PV_LETTERS[i];
+          const chosen = state.ans.includes(c);
+          const right = q.key.includes(c);
+          const cls = state.submitted ? (right ? 'ok' : chosen ? 'bad' : '') : (chosen ? 'chosen' : '');
+          const mark = state.submitted && (right || chosen) ? (right ? '✓' : '✕') : '';
+          return `<button type="button" class="ans-btn ${cls}" data-opt="${c}" aria-pressed="${chosen}" ${state.submitted ? 'disabled' : ''}>`
+            + `<span class="ans-letter">${c}</span>`
+            + `<span class="ans-text">${opt}</span>`
+            + (mark ? `<span style="font-weight:700;color:${right ? 'var(--good)' : 'var(--bad)'};">${mark}</span>` : '')
+            + `</button>`;
+        }).join('')}</div>`
+      + (state.submitted
+        ? `<div class="feedback-box">`
+          + `<div class="feedback-head"><b class="${ok ? 'is-ok' : 'is-bad'}">${ok ? '答對了' : '再看一下這題'}</b><span>作答 ${state.ans}　參考 ${q.key}</span></div>`
+          + `<p><b>${q.t}</b>　${q.why}</p>`
+          + (!ok ? `<div class="reason-row"><small>錯因標記：</small>${['觀念不熟', '讀錯題意', '計算粗心'].map(r => `<button type="button" class="chip ${state.reason === r ? 'on' : ''}" data-reason="${r}">${r}</button>`).join('')}</div>` : '')
+          + `</div>`
+          + `<div class="quiz-foot">`
+          + `<button type="button" class="outline-btn" id="pvRetryBtn">重新作答</button>`
+          + `<button type="button" class="primary-btn" id="pvNextBtn">換下一題</button>`
+          + `</div>`
+        : `<div class="quiz-foot">`
+          + `<div class="conf-group"><small>把握度</small>${['確定', '不確定', '猜'].map(c => `<button type="button" class="outline-btn ${state.conf === c ? 'on' : ''}" data-conf="${c}">${c}</button>`).join('')}</div>`
+          + `<button type="button" class="primary-btn" id="pvSubmitBtn" ${!state.conf || state.ans.length !== q.m ? 'disabled' : ''}>送出答案</button>`
+          + `</div>`
+          + `<p class="quiz-subnote">已選 ${state.ans.length} / ${q.m} 項${state.conf ? '' : '　·　選好答案及把握度後送出'}</p>`);
+
+    body.querySelectorAll('[data-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.submitted) return;
+        const c = btn.dataset.opt;
+        if (state.ans.includes(c)) state.ans = state.ans.replace(c, '');
+        else if (q.m === 1) state.ans = c;
+        else if (state.ans.length < q.m) state.ans = (state.ans + c).split('').sort().join('');
+        else return showToast(`已選滿 ${q.m} 項，先點選已選項目取消`);
+        renderQuiz();
+      });
+    });
+    body.querySelectorAll('[data-conf]').forEach(btn => {
+      btn.addEventListener('click', () => { state.conf = btn.dataset.conf; renderQuiz(); });
+    });
+    body.querySelectorAll('[data-reason]').forEach(btn => {
+      btn.addEventListener('click', () => { state.reason = btn.dataset.reason; renderQuiz(); });
+    });
+    const subBtn = document.getElementById('pvSubmitBtn');
+    if (subBtn) subBtn.addEventListener('click', () => { state.submitted = true; renderQuiz(); });
+    const retryBtn = document.getElementById('pvRetryBtn');
+    if (retryBtn) retryBtn.addEventListener('click', () => loadQuiz(state.qid));
+    const nextBtn = document.getElementById('pvNextBtn');
+    if (nextBtn) nextBtn.addEventListener('click', () => {
+      const order = ['E07', 'P01', 'C04'];
+      loadQuiz(order[(order.indexOf(state.qid) + 1) % order.length]);
+    });
+  }
+
+  /* Section 3: Swatches */
+  function renderSwatches() {
+    document.getElementById('swatchGrid').innerHTML = PV_SWATCHES.map(sw =>
+      `<button type="button" class="swatch" data-hex="${sw.hex}">`
+      + `<span class="swatch-chip" style="background:${sw.hex};"></span>`
+      + `<span class="swatch-info">`
+      + `<span class="swatch-name">${sw.name}</span>`
+      + `<span class="swatch-hex">${sw.hex}</span>`
+      + `<span class="swatch-role">${sw.role}</span>`
+      + `</span></button>`
+    ).join('');
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const hex = btn.dataset.hex;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hex).then(() => showToast(`已複製色碼 ${hex}`)).catch(() => showToast(`色碼：${hex}`));
+        } else {
+          showToast(`色碼：${hex}`);
+        }
+      });
+    });
+  }
+
+  /* Palette & Fracture toggles */
+  document.querySelectorAll('[data-set-palette]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.palette = btn.dataset.setPalette;
+      root.dataset.palette = state.palette;
+      document.querySelectorAll('[data-set-palette]').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      requestAnimationFrame(drawSky);
+      const label = state.palette === 'blackgold' ? '黑金古典' : state.palette === 'abyss' ? '極夜暗金' : '原本紙感藍';
+      showToast(`已切換色調：${label}`);
+    });
+  });
+
+  document.querySelectorAll('[data-set-fracture]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.fracture = btn.dataset.setFracture;
+      root.dataset.fracture = state.fracture;
+      document.querySelectorAll('[data-set-fracture]').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      const label = state.fracture === 'none' ? '純古典（無破碎）' : state.fracture === 'subtle' ? '微破碎' : '濃破碎';
+      showToast(`已切換強度：${label}`);
+    });
+  });
+
+  document.querySelectorAll('#subjectFilters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.filter = btn.dataset.subj;
+      document.querySelectorAll('#subjectFilters button').forEach(b => b.classList.toggle('on', b === btn));
+      renderBank();
+    });
+  });
+
+  document.querySelectorAll('#quizSwitcher button').forEach(btn => {
+    btn.addEventListener('click', () => loadQuiz(btn.dataset.qid));
+  });
+
+  /* Timers & Resize */
+  setInterval(updateClock, 5000);
+  setInterval(() => {
+    if (!state.submitted && !document.hidden) {
+      state.sec += 1;
+      const el = document.getElementById('pvQuizClock');
+      if (el) el.textContent = `⏱ ${formatSec(state.sec)}`;
+    }
+  }, 1000);
+
+  let resizeJob;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(resizeJob);
+    resizeJob = requestAnimationFrame(buildWheel);
+  });
+
+  /* Init */
+  updateClock();
+  buildWheel();
+  buildMiniDial();
+  renderBank();
+  renderQuiz();
+  renderSwatches();
+</script>
+</body>
+</html>
