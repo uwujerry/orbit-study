@@ -9,7 +9,7 @@ function topics(p, s = '') {
   return [...new Set(list.map(q => q.t))].join('、') || '都卜勒效應補充'
 }
 
-const LIB_CX = 620
+const LIB_CX = 630
 
 function libTiers() {
   const atlasChapters = (typeof atlasData !== 'undefined' && Array.isArray(atlasData.items))
@@ -89,28 +89,23 @@ function libPerson(x, y, s = 1, flip = false) {
 }
 
 function telescope() {
-  return `<g class="libDais" role="button" tabindex="0" transform="translate(${LIB_CX} 568)"><title></title><ellipse rx="97" ry="100" cy="-90" fill="transparent"/>
-    <ellipse rx="238" ry="118" cy="6" fill="url(#lib-stageGlow)" pointer-events="none"/>
-    <ellipse rx="164" ry="75" cy="30" fill="#060609" stroke="var(--lib-gold-lo)" stroke-width=".9"/>
-    <path d="M-162 0V28 A162 74 0 0 0 162 28 V0Z" fill="#111018" stroke="url(#lib-goldRim)" stroke-width="1.4"/>
-    <path id="lib-daisArc" fill="none" d="M-158 17 A158 72 0 0 0 158 17"/>
+  return `<g class="libDais" role="button" tabindex="0" transform="translate(${LIB_CX} 577) scale(1.1)"><title></title><ellipse rx="97" ry="100" cy="-90" fill="transparent"/>
+    <path d="M-168 0V22 A168 74 0 0 0 168 22 V0Z" fill="#2936b9" stroke="#5362e7"/>
+    <path id="lib-daisArc" fill="none" d="M-168 15 A168 74 0 0 0 168 15"/>
     <text class="daisInscription" text-anchor="middle"><textPath href="#lib-daisArc" startOffset="50%">ORBIT · BIBLIOTHECA</textPath></text>
-    <ellipse rx="162" ry="74" fill="url(#lib-daisTop)" stroke="url(#lib-goldRim)" stroke-width="2.1"/>
-    <ellipse rx="154" ry="70" fill="none" stroke="var(--lib-gold)" stroke-width=".6" opacity=".45"/>
-    <ellipse rx="116" ry="53" fill="none" stroke="var(--lib-gold)" stroke-width=".7" opacity=".42"/>
-    <g stroke="none">
-      <circle cx="82" cy="24" r="3.4" fill="url(#lib-goldGrad)"/>
-      <circle cx="-54" cy="48" r="2.7" fill="var(--paper)"/>
-      <circle cx="-74" cy="-16" r="2.2" fill="url(#lib-goldGrad)"/>
-      <circle cx="104" cy="-26" r="2.1" fill="var(--paper)" opacity=".85"/>
-      <circle cx="-18" cy="-42" r="2.6" fill="url(#lib-goldGrad)"/>
-    </g>
+    <ellipse rx="168" ry="74" fill="#303ed0" stroke="#6372ed"/>
+    ${[61,93,115,139,156].map((r,i)=>`<ellipse rx="${r}" ry="${r*.44}" fill="none" stroke="#f6f2e9" stroke-width=".6" opacity=".55"/>`).join('')}
+    <g transform="scale(1 .44)" fill="#f5f2ec">${Array.from({length:108},(_,i)=>{
+      const a=i*2.4, r=[93,115,139,156][i%4]
+      return `<circle cx="${r*Math.cos(a)}" cy="${r*Math.sin(a)}" r="${i%3+1}"/>`
+    }).join('')}</g>
+    <ellipse rx="43" ry="19" fill="#efede5"/>
     <g pointer-events="none">
       <ellipse rx="42" ry="16" fill="#16151f" stroke="url(#lib-goldRim)" stroke-width="1.4"/>
       <path d="M-32 0Q-4 -10 -4 -31H4Q4 -10 32 0Q0 14 -32 0Z" fill="#121118" stroke="var(--lib-gold)" stroke-width="1.1"/>
-      <g class="armillary" transform="translate(0 -92)">
+      <g class="armillary" transform="translate(0 -82)">
         <g transform="rotate(-22)">
-          <circle r="69" fill="rgba(12,12,17,.45)" stroke="url(#lib-goldRim)" stroke-width="1.8"/>
+          <circle r="69" fill=" #19191f" stroke="url(#lib-goldRim)" stroke-width="1.8"/>
           <circle r="63" fill="none" stroke="var(--lib-gold)" stroke-width=".85" opacity=".7"/>
           <g class="armillaryRing" fill="none" stroke="var(--lib-gold)">
             <ellipse rx="28" ry="63" stroke-width=".95" opacity=".82"/>
@@ -120,7 +115,7 @@ function telescope() {
             <path d="M0 -84V84M-78 0H78" stroke-width=".85" opacity=".65"/>
             <ellipse rx="86" ry="24" transform="rotate(-15)" stroke="url(#lib-goldGrad)" stroke-width="2.7"/>
           </g>
-          <circle r="8.2" fill="url(#lib-goldGrad)" stroke="#0c0c11" stroke-width="1"/>
+          <circle r="6" fill="#3447e2" stroke="#0c0c11" stroke-width="1"/>
           <circle cx="71" cy="-30" r="4.6" fill="url(#lib-goldGrad)"/>
           <circle cx="-57" cy="24" r="3" fill="var(--paper)"/>
           <circle cy="-84" r="3.6" fill="var(--lib-gold-hi)"/>
@@ -139,19 +134,18 @@ function dome() {
   const tierGeom = tiers.map((t, i) => ({
     t,
     i,
-    rx: 670 - i * 76,
-    ry: Math.round((670 - i * 76) * 0.47),
-    cy: 408 + i * 32,
-    aL: Math.PI - 0.06 - i * 0.025,
-    aR: 2 * Math.PI - 0.32
+    rx: 760 - i * 96,
+    ry: 340 - i * 44,
+    cy: 384 + i * 42,
+    aL: Math.PI,
+    aR: 2 * Math.PI - 0.46 + i * 0.012
   }))
 
-  let outerEchoes = `<g class="libEchoes" pointer-events="none" aria-hidden="true">
-    <path d="${libArc(724, 342, 396, Math.PI * 1.12, Math.PI * 1.48)}" fill="none" stroke="var(--lib-gold)" stroke-width=".65" stroke-dasharray="14 9 3 9" opacity=".32"/>
-    <path d="${libArc(752, 355, 390, Math.PI * 1.62, Math.PI * 1.88)}" fill="none" stroke="var(--lib-gold)" stroke-width=".7" stroke-dasharray="4 10" opacity=".28"/>
-    <path d="${libArc(718, 340, 412, Math.PI * 0.28, Math.PI * 0.56)}" fill="none" stroke="var(--txt)" stroke-width=".55" stroke-dasharray="2 8" opacity=".22"/>
-  </g>`
-
+  const wall = tierGeom.map(({rx,cy},i) => {
+    const x = LIB_CX - rx
+    const w = i === 4 ? 0 : 96
+    return `<rect x="${x}" y="${cy}" width="${w}" height="${640-cy}" fill="url(#orbitBrick)" mask="url(#wallFade)"/>`
+  }).join('')
   let fgOrbits = ''
   let rows = ''
 
@@ -182,12 +176,15 @@ function dome() {
 
     // Built gallery ribbons
     const niche = libRibbon(rx, ry, cy, aL, aR, -38, 0)
-    const slab = libRibbon(rx, ry, cy, aL, aR, -64, -38)
-    const floor = libRibbon(rx, ry, cy, aL, aR, 0, 5)
+    const prev = tierGeom[i - 1]
+    const slab = prev
+      ? libArc(prev.rx,prev.ry,prev.cy,prev.aL,prev.aR) + libArc(rx,ry,cy,aR,aL,-38).replace('M','L') + 'Z'
+      : libRibbon(rx,ry,cy,aL,aR,-56,-38)
+    const floor = libRibbon(rx, ry, cy, aL, aR, 0, 0.6)
 
     // Dense rhythmic woodcut filler spines + interactive clickable spines
     const itemList = t.items
-    const spanStart = aL + 0.13
+    const spanStart = Math.max(aL + 0.16, 2 * Math.PI - Math.acos((16 - LIB_CX) / rx > -1 ? (16 - LIB_CX) / rx : -1))
     const spanEnd = aR - 0.09
     const slotStep = itemList.length > 1 ? (spanEnd - spanStart) / itemList.length : 0
 
@@ -198,8 +195,7 @@ function dome() {
       const [fx, fy] = libPt(rx, ry, cy, fa)
       const fw = Math.max(3.2, 6.2 * Math.max(0.55, Math.abs(Math.sin(fa))))
       const fh = 19 + rnd() * 14
-      const light = rnd() < 0.44
-      filler += `<rect x="${(fx - fw / 2).toFixed(1)}" y="${(fy - fh).toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="${light ? '#dcd0b8' : '#1b1a24'}" stroke="${light ? 'rgba(13,13,19,.85)' : 'rgba(217,180,82,.3)'}" stroke-width=".55" opacity=".78"/>`
+      filler += `<rect x="${(fx-fw/2).toFixed(1)}" y="${(fy-fh).toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="#19191e" stroke="#aaa9b0" stroke-width=".55" opacity=".8"/>`
     }
 
     let interactive = ''
@@ -220,7 +216,7 @@ function dome() {
 
       interactive += `<g class="volume${ivory ? ' ivory' : ''}" transform="translate(${bx.toFixed(1)} ${by.toFixed(1)})" role="button" tabindex="0" aria-label="${escAttr(aria)}"
         onclick="${action}" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();${action}}"
-        onpointerenter="if(event.pointerType!=='touch')peek(this,'${key}')" onpointerleave="unpeek()" onfocus="peek(this,'${key}')" onblur="unpeek()">
+        onpointerenter="if(event.pointerType!=='touch')peek(this,'${key}')" onpointerleave="leaveBook()" onfocus="peek(this,'${key}')" onblur="leaveBook()">
         <g class="spine">
           <rect x="${(-w / 2).toFixed(1)}" y="${(-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>
           <path d="M${(-w / 2 + 1).toFixed(1)} ${(-h + 4.5).toFixed(1)}H${(w / 2 - 1).toFixed(1)}M${(-w / 2 + 1).toFixed(1)} ${(-4.5).toFixed(1)}H${(w / 2 - 1).toFixed(1)}" fill="none" stroke-width=".7"/>
@@ -247,43 +243,29 @@ function dome() {
 
 
     rows += `<g class="tier${isGoldTier ? ' tierGold' : ''}" style="--i:${i}" data-rx="${rx}" data-ry="${ry}" data-cy="${cy}" data-start="${spanStart}" data-end="${spanEnd}">
-      <path d="${niche}" fill="var(--lib-niche)" stroke="rgba(217,180,82,.35)" stroke-width=".8"/>
-      <path class="slabClick" role="button" tabindex="0" aria-label="開啟${t.name}書目" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();openCatalog('${t.id}')}" d="${slab}" fill="${isGoldTier ? 'url(#lib-goldGrad)' : 'var(--lib-slab)'}" stroke="${isGoldTier ? '#0c0c11' : 'rgba(217,180,82,.55)'}" stroke-width="1" onclick="openCatalog('${t.id}')"/>
-      ${i === 0 ? `<path d="${libArc(rx, ry, cy, aL, aR, -64)}" fill="none" stroke="url(#lib-goldGrad)" stroke-width="3.6" pointer-events="none"/>` : ''}
-      ${isGoldTier ? `<path d="${libArc(rx, ry, cy, aL, aR, -61)}" fill="none" stroke="rgba(255,244,210,.55)" stroke-width=".85" pointer-events="none"/>` : ''}
-      <path d="${floor}" fill="${isGoldTier ? '#8a661b' : '#111018'}" stroke="rgba(217,180,82,.42)" stroke-width=".65" pointer-events="none"/>
+      <path class="shelfGap" d="${niche}" fill="var(--lib-niche)" stroke="none" stroke-width=".8"/>
+      <path class="slabClick" role="button" tabindex="0" aria-label="開啟${t.name}書目" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();openCatalog('${t.id}')}" d="${slab}" fill="${isGoldTier ? 'url(#lib-goldGrad)' : 'var(--lib-slab)'}" stroke="${isGoldTier ? '#0c0c11' : 'none'}" stroke-width="1" onclick="openCatalog('${t.id}')"/>
+      <path d="${floor}" fill="${'#19191e'}" stroke="none" stroke-width=".65" pointer-events="none"/>
       <g pointer-events="none">${filler}</g>
       ${interactive}
       ${people}
     </g>`
   }
 
-  return `<svg class="hall" viewBox="-185 0 1610 770" role="group" aria-label="黑金古典環形圖書館">
+  return `<svg class="hall" viewBox="0 0 1440 770" preserveAspectRatio="none" role="group" aria-label="環形圖書館">
     <defs>
-      <linearGradient id="lib-goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#f7e2a0"/>
-        <stop offset="52%" stop-color="#d9b452"/>
-        <stop offset="100%" stop-color="#8a661b"/>
+      <pattern id="orbitBrick" width="22" height="10" patternUnits="userSpaceOnUse">
+        <rect width="22" height="10" fill="#17171c"/>
+        <path d="M0 0H22M0 5H22M0 0V5M11 5V10" stroke="#454550" stroke-width=".58"/>
+      </pattern>
+      <linearGradient id="wallLight" x2="0" y2="1">
+        <stop stop-color="white"/><stop offset="1" stop-color="black"/>
       </linearGradient>
-      <linearGradient id="lib-goldRim" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#755615"/>
-        <stop offset="28%" stop-color="#f5dc93"/>
-        <stop offset="54%" stop-color="#c49937"/>
-        <stop offset="78%" stop-color="#faeaaf"/>
-        <stop offset="100%" stop-color="#755615"/>
-      </linearGradient>
-      <radialGradient id="lib-daisTop" cx="50%" cy="42%" r="62%">
-        <stop offset="0%" stop-color="#262333"/>
-        <stop offset="65%" stop-color="#121119"/>
-        <stop offset="100%" stop-color="#09090d"/>
-      </radialGradient>
-      <radialGradient id="lib-stageGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#d9b452" stop-opacity=".14"/>
-        <stop offset="65%" stop-color="#d9b452" stop-opacity=".035"/>
-        <stop offset="100%" stop-color="#d9b452" stop-opacity="0"/>
-      </radialGradient>
+      <mask id="wallFade"><rect x="-150" y="375" width="450" height="265" fill="url(#wallLight)"/></mask>
+      <linearGradient id="lib-goldGrad"><stop stop-color="#2839c9"/><stop offset="1" stop-color="#3544d7"/></linearGradient>
+      <linearGradient id="lib-goldRim"><stop stop-color="#efebe4"/><stop offset="1" stop-color="#cccad3"/></linearGradient>
     </defs>
-    ${outerEchoes}
+    ${wall}
     ${fgOrbits}
     ${rows}
     ${telescope()}
@@ -294,19 +276,44 @@ function escAttr(str) {
   return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 }
 
+let shelfCloseTimer
+function leaveBook() {
+  clearTimeout(shelfCloseTimer)
+  shelfCloseTimer = setTimeout(unpeek, 260)
+}
 function peek(el, key) {
   const lab = $('#bookLabel')
   const item = libMetaMap.get(key)
-  if (!lab || !item) return
-  const box = el.querySelector('.spine').getBoundingClientRect()
+  if (!lab || !item || el.closest('.turning')) return
+  clearTimeout(shelfCloseTimer)
+  const tier = libTiers().find(t => t.id === item.tierId)
+  const entries = tier.items.filter(it => !item.unit || it.unit === item.unit)
+  const active = entries.findIndex(it => it.code === item.code)
+  lab.dataset.book = key
+  const box = el.querySelector('.volHit').getBoundingClientRect()
   const parent = lab.parentElement.getBoundingClientRect()
-  lab.innerHTML = `<div class="tipTitle">${esc(item.title)}</div><div class="tipMeta">${item.roman} · ${esc(item.sub)}</div>`
+  lab.innerHTML = `<div class="tipTitle">${esc(item.unit || tier.name)}<button aria-label="關閉單元" onclick="unpeek()">×</button></div>
+    <div class="tipList">${entries.map((it,i)=>`<button aria-current="${active===i}" type="button"><small>${it.badge}</small>${esc(it.title)}</button>`).join('')}</div>`
+  lab.querySelectorAll('.tipList button').forEach((button,i)=>{
+    const it = entries[i]
+    button.onclick = () => {
+      unpeek()
+      openCatalogItem(it.kind, it.idx ?? it.p, it.s)
+    }
+  })
   lab.hidden = false
-  lab.style.left = Math.min(parent.width - lab.offsetWidth - 8, Math.max(8, box.x - parent.x + box.width / 2 - lab.offsetWidth / 2)) + 'px'
-  lab.style.top = Math.max(6, box.y - parent.y - lab.offsetHeight - 14) + 'px'
+  const list = lab.querySelector('.tipList')
+  const down = innerHeight - box.bottom - 8
+  const up = box.top - 68
+  const above = down < lab.offsetHeight && up > down
+  list.style.maxHeight = Math.min(270,Math.max(50,(above ? up : down) - lab.querySelector('.tipTitle').offsetHeight - 4))+'px'
+  list.scrollTop = list.children[active].offsetTop - list.offsetTop - list.clientHeight / 3
+  lab.style.left = Math.min(parent.width - lab.offsetWidth - 8, Math.max(8, box.left-parent.left+box.width/2-lab.offsetWidth/2))+'px'
+  const below = box.bottom - parent.top
+  lab.style.top = (above ? box.top-parent.top-lab.offsetHeight : below)+'px'
 }
-
 function unpeek() {
+  clearTimeout(shelfCloseTimer)
   const lab = $('#bookLabel')
   if (lab) lab.hidden = true
 }
@@ -396,6 +403,30 @@ function positionBooks(hall) {
 }
 
 function setupShelf(hall) {
+  // Dark book outlines between the selectable spines share the nearest unit.
+  hall.querySelectorAll('.shelfGap').forEach((gap, row) => {
+    const books = [...gap.parentNode.querySelectorAll('.volume')]
+    gap.addEventListener('pointermove', e => {
+      if (drag || e.pointerType === 'touch') return
+      const lab = $('#bookLabel')
+      const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(hall.getScreenCTM().inverse())
+      let nearest = 0, distance = Infinity
+      books.forEach((book, i) => {
+        const {e:x, f:y} = book.transform.baseVal.getItem(0).matrix
+        const d = Math.hypot(x-point.x, y-16-point.y)
+        if (d < distance) { nearest = i; distance = d }
+      })
+      const key = 'APCBE'[row] + ':' + nearest
+      if (lab.hidden || lab.dataset.book !== key) peek(books[nearest], key)
+      clearTimeout(shelfCloseTimer)
+      const rect = lab.getBoundingClientRect()
+      if (e.clientX < rect.left + 10 || e.clientX > rect.right - 10) {
+        const parent = lab.parentElement.getBoundingClientRect()
+        lab.style.left = Math.max(6,Math.min(parent.width-rect.width-6,e.clientX-parent.left-rect.width/2))+'px'
+      }
+    })
+    gap.addEventListener('pointerleave', leaveBook)
+  })
   const draw = positionBooks(hall)
   let phase = 0, drag = null, moved = false
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -421,7 +452,7 @@ function setupShelf(hall) {
     if (now - last < 30) return
     const dt = Math.min(50, now - last)
     last = now
-    if (paused || drag || now < holdUntil || !hall.clientWidth ||
+    if (!$("#bookLabel")?.hidden || paused || drag || now < holdUntil || !hall.clientWidth ||
         document.querySelector('dialog[open]') ||
         hall.querySelector('.tier:hover, .tier:focus-within')) return
     phase = (phase + dt / 125000) % 1
@@ -478,12 +509,13 @@ function notes() {
   app.innerHTML = `<section class="library">
     <canvas id="sky" aria-hidden="true"></canvas>
     <div class="libTools" role="group" aria-label="圖書館工具">
-      <button onclick="location.hash='#earth'">學測地科筆記</button>
-      <button onclick="openCatalog('ALL')">${icon('book')} 書目總覽</button>
-      <button onclick="noteGrid();scrollTo(0,0)">${icon('grid')} 全部縮圖</button>
-      <button id="continuePage" onclick="resumeBook()" ${last ? '' : 'hidden'}>${icon('bookmark')} 續讀第 <span>${last?.p || 1}</span> 頁</button>
+      <button class="libNav" title="導覽選單" aria-label="導覽選單" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><svg viewBox="0 0 20 20" stroke="currentColor"><path d="M2 5H18 M2 10H14 M2 15H18"/></svg></button>
+      <button title="學測地科筆記" aria-label="學測地科筆記" onclick="location.hash='#earth'">${icon("target")} 學測地科筆記</button>
+      <button title="書目總覽" aria-label="書目總覽" onclick="openCatalog('ALL')">${icon('book')} 書目總覽</button>
+      <button title="全部縮圖" aria-label="全部縮圖" onclick="noteGrid();scrollTo(0,0)">${icon('grid')} 全部縮圖</button>
+      <button id="continuePage" title="續讀" aria-label="續讀" onclick="resumeBook()" ${last ? '' : 'hidden'}>${icon('bookmark')} 續讀第 <span>${last?.p || 1}</span> 頁</button>
     </div>
-    <div class="bookcase">${dome()}<div id="bookLabel" hidden></div></div>
+    <div class="bookcase">${dome()}<div id="bookLabel" hidden onpointerenter="clearTimeout(shelfCloseTimer)" onpointerleave="leaveBook()" onfocusin="clearTimeout(shelfCloseTimer)" onfocusout="leaveBook()"></div></div>
     <div class="smallShelf">
       ${[...'PCBE'].map((s, i) => `
         <section>
@@ -493,6 +525,13 @@ function notes() {
       `).join('')}
     </div>
   </section>`
+  app.querySelector('.bookcase').onkeydown = e => {
+    if (e.key === 'Escape') unpeek()
+    if (e.key === 'ArrowDown' && e.target.closest('.volume')) {
+      e.preventDefault()
+      $('#bookLabel [aria-current=true]')?.focus()
+    }
+  }
   setupShelf(app.querySelector(".hall"))
   paperSky()
 }

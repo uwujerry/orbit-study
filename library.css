@@ -205,7 +205,7 @@ body[data-page=notes]:has(.library) main {
   background: rgba(12, 12, 17, 0.96);
   box-shadow: inset 0 0 0 1px rgba(217, 180, 82, 0.16);
   line-height: 1.5;
-  pointer-events: none;
+  pointer-events: auto;
 }
 #bookLabel .tipTitle {
   font-size: 15.5px;
@@ -583,3 +583,70 @@ body:has(.reader[open]) { overflow: hidden; }
 .hall.turning, .hall.turning * { cursor: grabbing; }
 .hall .libDais { cursor: pointer; }
 .hall.paused .armillaryRing { animation-play-state: paused; }
+
+/* Full-window reading hall. Keep the reader and thumbnail pages independent. */
+@media (min-width:761px) {
+  body[data-page=notes]:has(.library) {
+    --bg:#18181d; --txt:#efebe4; --lib-gold:#e9e6df; --lib-gold-hi:#fff;
+    --lib-slab:#edeae4; --lib-niche:#19191e; --lib-gold-lo:#3444da;
+  }
+  body[data-page=notes]:has(.library) header {
+    position:absolute; inset:0 0 auto; z-index:5; background:none; border:0; pointer-events:none;
+  }
+  body[data-page=notes]:has(.library) .bar {
+    width:97%; min-height:0; height:64px; gap:10px;
+  }
+  body[data-page=notes]:has(.library) header button {pointer-events:auto}
+  body[data-page=notes]:has(.library) .brand::before {background:#3041cc}
+  body[data-page=notes]:has(.library) nav {
+    display:none;
+  }
+  body[data-page=notes]:has(.library) .utilities {margin-left:auto;gap:2px}
+  body[data-page=notes]:has(.library) header .utilities button,
+  .library .libTools button {
+    background:transparent; border:0; width:36px; height:36px; min-height:36px;
+    padding:0; border-radius:50%; justify-content:center; color:#f1eee7;
+  }
+  .library .libTools {position:absolute;z-index:4;top:14px;right:calc(1.5% + 122px);margin:0;gap:2px;}
+  .library .libTools button {font-size:0;gap:0;letter-spacing:0}
+  .library .libTools svg, body[data-page=notes]:has(.library) .utilities svg {width:16px;height:16px;color:inherit}
+  .library .libTools button:hover,body[data-page=notes]:has(.library) header .utilities button:hover {background:#eeebe3;color:#18181d}
+  .library {height:100svh; min-height:0; background:#18181d;}
+  .library #sky {opacity:.8}
+  .library .bookcase {width:100%;height:100%;margin:0}
+  .hall {height:100%;overflow:hidden}
+  .volume .spine rect {fill:#f7f5ec;stroke:#19191e;stroke-width:1.1}
+  .volume .spine text {fill:#22232b}
+  .volume .spine path {stroke:#b3b2b8}
+  .volume:is(:hover,:focus-visible) .spine rect {fill:#3446dc}
+  .volume:is(:hover,:focus-visible) .spine text {fill:white}
+  .slabClick:focus-visible {stroke:#596aff}
+  .library #bookLabel {pointer-events:auto;max-width:none;width:min(304px,45vw);padding:0;background:#1c1c24;
+    border:1px solid #777780;box-shadow:0 14px 40px #09091166;overflow:hidden}
+  #bookLabel .tipTitle {display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:#edeae4;color:#17171e}
+  #bookLabel .tipList {max-height:min(35svh,270px);overflow:auto;overscroll-behavior:contain}
+  #bookLabel .tipList button {display:flex;text-align:left;gap:12px;align-items:baseline;width:100%;padding:10px 14px;font-size:14px;border-bottom:1px solid #ffffff19}
+  #bookLabel .tipList small {font:italic 13px "Bodoni Moda",serif;opacity:.8}
+  #bookLabel .tipList button:is(:hover,:focus-visible,[aria-current=true]) {background:#303fcb;color:white}
+}
+
+@media(min-width:761px){
+ body[data-page=notes]:has(.libNav[aria-expanded=true]) nav {
+  position:absolute;top:56px;right:2%;display:grid;gap:0;background:#19191f;
+  border:1px solid #75757c;padding:8px 16px;pointer-events:auto;
+ }
+ body[data-page=notes]:has(.libNav[aria-expanded=true]) nav button {height:40px;}
+ .libTools {background:#18181deb;border-radius:22px}
+}
+@media(max-width:760px){.libTools .libNav,.libTools button[title="學測地科筆記"] svg{display:none}}
+
+@media (min-width:761px) {
+  .library .bookcase {height:min(100svh,63vw);width:min(100%,214svh)}
+  .libDais:focus:not(:focus-visible) {outline:none}
+  .libDais:focus-visible {outline:none;filter:drop-shadow(0 0 5px #abb5ff)}
+  .library .libTools {background:transparent}
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .library .bookcase {max-height:calc(100svh - 70px);margin-top:auto;margin-bottom:auto}
+  .library {padding-top:62px;box-sizing:border-box}
+}
