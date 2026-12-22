@@ -10,7 +10,6 @@ function topics(p, s = '') {
 }
 
 const LIB_CX = 620
-const LIB_BREAKS = [0.22, 0.29, 0.33, 0.40, 0.45]
 
 function libTiers() {
   const atlasChapters = (typeof atlasData !== 'undefined' && Array.isArray(atlasData.items))
@@ -54,7 +53,6 @@ function libTiers() {
 }
 
 let libMetaMap = new Map()
-let libTierMap = new Map()
 
 function libPt(rx, ry, cy, a, dy = 0) {
   return [LIB_CX + rx * Math.cos(a), cy + ry * Math.sin(a) + dy]
@@ -91,16 +89,6 @@ function libPerson(x, y, s = 1, flip = false) {
 }
 
 function telescope() {
-  const ticks = Array.from({ length: 90 }, (_, i) => {
-    const a = i * Math.PI / 45
-    const r0 = i % 5 ? 143 : 134
-    return `<path d="M${(r0 * Math.cos(a)).toFixed(1)} ${(0.456 * r0 * Math.sin(a)).toFixed(1)}L${(151 * Math.cos(a)).toFixed(1)} ${(0.456 * 151 * Math.sin(a)).toFixed(1)}"/>`
-  }).join('')
-  const comb = Array.from({ length: 14 }, (_, i) => {
-    const t = 0.25 + i * 0.052
-    const x = t * 152, y = -t * 27.5
-    return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l-1.5 -5.8"/>`
-  }).join('')
   return `<g class="libDais" transform="translate(${LIB_CX} 568)">
     <ellipse rx="238" ry="118" cy="6" fill="url(#lib-stageGlow)" pointer-events="none"/>
     <ellipse rx="164" ry="75" cy="30" fill="#060609" stroke="var(--lib-gold-lo)" stroke-width=".9"/>
@@ -109,11 +97,7 @@ function telescope() {
     <text class="daisInscription" text-anchor="middle"><textPath href="#lib-daisArc" startOffset="50%">ORBIT · BIBLIOTHECA</textPath></text>
     <ellipse rx="162" ry="74" fill="url(#lib-daisTop)" stroke="url(#lib-goldRim)" stroke-width="2.1"/>
     <ellipse rx="154" ry="70" fill="none" stroke="var(--lib-gold)" stroke-width=".6" opacity=".45"/>
-    <g stroke="var(--lib-gold)" fill="none" opacity=".78" stroke-width=".65">${ticks}
-      ${[34, 62, 92, 118, 129, 152].map((r, idx) => `<ellipse rx="${r}" ry="${(r * 0.456).toFixed(1)}" ${idx % 2 ? 'stroke-dasharray="1.3 5.2" opacity=".7"' : 'opacity=".58"'}/>`).join('')}
-      <path d="M-130 0H130M0 59V-59" opacity=".32"/>
-    </g>
-    <g stroke="var(--lib-gold-hi)" stroke-width=".9" opacity=".7">${comb}</g>
+    <ellipse rx="116" ry="53" fill="none" stroke="var(--lib-gold)" stroke-width=".7" opacity=".42"/>
     <g stroke="none">
       <circle cx="82" cy="24" r="3.4" fill="url(#lib-goldGrad)"/>
       <circle cx="-54" cy="48" r="2.7" fill="var(--paper)"/>
@@ -121,7 +105,6 @@ function telescope() {
       <circle cx="104" cy="-26" r="2.1" fill="var(--paper)" opacity=".85"/>
       <circle cx="-18" cy="-42" r="2.6" fill="url(#lib-goldGrad)"/>
     </g>
-    <path d="M0 0L625 -113" stroke="url(#lib-goldGrad)" stroke-width="1.8" stroke-linecap="round"/>
     <g pointer-events="none">
       <ellipse rx="42" ry="16" fill="#16151f" stroke="url(#lib-goldRim)" stroke-width="1.4"/>
       <path d="M-32 0Q-4 -10 -4 -31H4Q4 -10 32 0Q0 14 -32 0Z" fill="#121118" stroke="var(--lib-gold)" stroke-width="1.1"/>
@@ -148,104 +131,9 @@ function telescope() {
   </g>`
 }
 
-function libMasonry(tierGeom) {
-  const rnd = libSeed(4049)
-  let out = '<g class="libMasonry" pointer-events="none" aria-hidden="true">'
-  const steps = tierGeom.map((g, i) => {
-    const [x, y] = libPt(g.rx, g.ry, g.cy, g.aL)
-    return { x, y, i, g }
-  })
-  // Render stepped obsidian ashlar wall descending down-left to foreground edge
-  for (let i = 0; i < steps.length; i++) {
-    const st = steps[i]
-    const nextX = i < steps.length - 1 ? steps[i + 1].x : st.x + 82
-    const topY = st.y - 62 + i * 2
-    const botY = 668 + i * 6
-    const w = Math.max(46, nextX - st.x + 14)
-    const x0 = Math.max(-10, st.x - 16)
-    const poly = `M${x0.toFixed(1)} ${topY.toFixed(1)} L${(x0 + w).toFixed(1)} ${(topY + 14).toFixed(1)} L${(x0 + w).toFixed(1)} ${botY} L${x0.toFixed(1)} ${(botY - 8).toFixed(1)}Z`
-    out += `<path d="${poly}" fill="#14141c" stroke="rgba(217,180,82,.5)" stroke-width=".95"/>`
-    // Classical pilaster fluting lines
-    out += `<path d="M${(x0 + 8).toFixed(1)} ${(topY + 12).toFixed(1)}V${(botY - 12)} M${(x0 + 13).toFixed(1)} ${(topY + 14).toFixed(1)}V${(botY - 11)}" stroke="rgba(217,180,82,.18)" stroke-width=".65"/>`
-    // Ashlar stone mortar courses
-    const rows = 8
-    for (let r = 1; r < rows; r++) {
-      const yy = topY + 16 + r * ((botY - topY - 22) / rows)
-      out += `<path d="M${x0.toFixed(1)} ${yy.toFixed(1)}L${(x0 + w).toFixed(1)} ${(yy + 5).toFixed(1)}" stroke="rgba(217,180,82,.22)" stroke-width=".65"/>`
-      const splits = r % 2 ? [0.35, 0.72] : [0.22, 0.56, 0.85]
-      for (const sp of splits) {
-        const sx = x0 + w * sp
-        const nextYy = yy + (botY - topY - 22) / rows
-        out += `<path d="M${sx.toFixed(1)} ${(yy + sp * 5).toFixed(1)}V${(nextYy + sp * 5).toFixed(1)}" stroke="rgba(217,180,82,.17)" stroke-width=".6"/>`
-      }
-    }
-    // Tier 3 burnished gold bevel where gold balcony meets masonry
-    if (i === 3) {
-      out += `<path d="M${x0.toFixed(1)} ${(topY + 26).toFixed(1)}L${(x0 + w).toFixed(1)} ${(topY + 38).toFixed(1)}" stroke="url(#lib-goldGrad)" stroke-width="3.2"/>`
-    }
-    // Kintsugi gold cracks branching across masonry
-    if (i === 0 || i === 2 || i === 4) {
-      const cx0 = x0 + w * (0.28 + rnd() * 0.25)
-      const cy0 = topY + 38 + rnd() * 34
-      out += `<path class="kintsugi" d="M${cx0.toFixed(1)} ${cy0.toFixed(1)} l11 16 l-6 18 l14 21 l-5 15 M${(cx0 + 11).toFixed(1)} ${(cy0 + 16).toFixed(1)} l14 8 l9 -5"/>`
-    }
-  }
-  out += '</g>'
-  return out
-}
-
-function libFracture(tierGeom) {
-  const rnd = libSeed(9917)
-  let out = '<g class="libFracture" pointer-events="none" aria-hidden="true">'
-  // Subtle jagged gold break edge & flying masonry/parchment shards down-right
-  for (const g of tierGeom) {
-    const [ex, ey] = libPt(g.rx, g.ry, g.cy, g.aR)
-    const jag = `M${(ex - 4).toFixed(1)} ${(ey - 64).toFixed(1)} l10 9 l-8 11 l12 10 l-9 12 l8 11 l-6 11 l9 9`
-    out += `<path d="${jag}" fill="none" stroke="url(#lib-goldGrad)" stroke-width="1.65" stroke-linejoin="miter"/>`
-    // Tumbling shards fanning diagonally down-right from each broken edge
-    const count = 8
-    for (let k = 0; k < count; k++) {
-      const dist = 14 + k * (15 + rnd() * 14) + rnd() * 18
-      const spread = (rnd() - 0.18) * 65 + k * 9
-      const sx = ex + dist * 0.92 + (rnd() - 0.5) * 18
-      const sy = ey - 32 + dist * 0.72 + spread * 0.55
-      if (sx > 1425 || sy > 770) continue
-      const rot = Math.round((rnd() - 0.5) * 130)
-      const mode = rnd()
-      const floatWrap = k >= 3 && k <= 5 && rnd() < 0.55
-      let piece = ''
-      if (mode < 0.34) {
-        // Fluttering curved antique parchment page
-        const pw = 9 + rnd() * 11, ph = 12 + rnd() * 12
-        piece = `<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${rot})">
-          <path d="M${(-pw/2).toFixed(1)} ${(-ph/2).toFixed(1)} Q0 ${(-ph/2 - 3.5).toFixed(1)} ${(pw/2).toFixed(1)} ${(-ph/2 + 2).toFixed(1)} L${(pw/2 - 2).toFixed(1)} ${(ph/2).toFixed(1)} Q0 ${(ph/2 - 3).toFixed(1)} ${(-pw/2 - 1).toFixed(1)} ${(ph/2 - 1).toFixed(1)}Z" fill="#efe4ce" stroke="#18171c" stroke-width=".55" opacity="${(0.62 + rnd() * 0.3).toFixed(2)}"/>
-          <path d="M${(-pw*0.3).toFixed(1)} ${(-ph*0.12).toFixed(1)}H${(pw*0.28).toFixed(1)}M${(-pw*0.3).toFixed(1)} ${(ph*0.12).toFixed(1)}H${(pw*0.2).toFixed(1)}" stroke="rgba(138,102,27,.45)" stroke-width=".55"/>
-        </g>`
-      } else if (mode < 0.72) {
-        // Broken dark obsidian stone chunk with gilded crack rim
-        const bw = 6 + rnd() * 14, bh = 5 + rnd() * 11
-        piece = `<polygon transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${rot})" points="${(-bw/2).toFixed(1)},${(-bh/2).toFixed(1)} ${(bw*0.4).toFixed(1)},${(-bh*0.6).toFixed(1)} ${(bw*0.6).toFixed(1)},${(bh*0.3).toFixed(1)} ${(-bw*0.25).toFixed(1)},${(bh*0.55).toFixed(1)}" fill="#16151f" stroke="var(--lib-gold)" stroke-width=".75" opacity="${(0.75 + rnd() * 0.25).toFixed(2)}"/>`
-      } else {
-        // Metallic gold-leaf splinter
-        const gw = 3 + rnd() * 7, gh = 2 + rnd() * 5
-        piece = `<polygon transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${rot})" points="0,${(-gh).toFixed(1)} ${gw.toFixed(1)},0 0,${(gh*0.7).toFixed(1)} ${(-gw*0.7).toFixed(1)},${(gh*0.2).toFixed(1)}" fill="url(#lib-goldGrad)" opacity="${(0.65 + rnd() * 0.32).toFixed(2)}"/>`
-      }
-      if (floatWrap) {
-        out += `<g class="floatShard" style="--fd:${(6 + rnd() * 5).toFixed(1)}s;--fdelay:-${(rnd() * 5).toFixed(1)}s">${piece}</g>`
-      } else {
-        out += piece
-      }
-    }
-  }
-  out += '</g>'
-  return out
-}
-
 function dome() {
   const tiers = libTiers()
   libMetaMap = new Map()
-  libTierMap = new Map()
-  tiers.forEach(t => libTierMap.set(t.id, t))
 
   const rnd = libSeed(2026)
   const tierGeom = tiers.map((t, i) => ({
@@ -255,26 +143,23 @@ function dome() {
     ry: Math.round((670 - i * 76) * 0.47),
     cy: 408 + i * 32,
     aL: Math.PI - 0.06 - i * 0.025,
-    aR: 2 * Math.PI - LIB_BREAKS[i]
+    aR: 2 * Math.PI - 0.32
   }))
 
   let outerEchoes = `<g class="libEchoes" pointer-events="none" aria-hidden="true">
     <path d="${libArc(724, 342, 396, Math.PI * 1.12, Math.PI * 1.48)}" fill="none" stroke="var(--lib-gold)" stroke-width=".65" stroke-dasharray="14 9 3 9" opacity=".32"/>
     <path d="${libArc(752, 355, 390, Math.PI * 1.62, Math.PI * 1.88)}" fill="none" stroke="var(--lib-gold)" stroke-width=".7" stroke-dasharray="4 10" opacity=".28"/>
     <path d="${libArc(718, 340, 412, Math.PI * 0.28, Math.PI * 0.56)}" fill="none" stroke="var(--txt)" stroke-width=".55" stroke-dasharray="2 8" opacity=".22"/>
-    <path d="M${LIB_CX} 568L1420 424" stroke="var(--lib-gold)" stroke-width=".55" stroke-dasharray="2 8" opacity=".28"/>
   </g>`
 
   let fgOrbits = ''
   let rows = ''
-  let pointerBeads = ''
-  const rodAngle = Math.atan2(-113, 625)
 
   for (const g of tierGeom) {
     const { t, i, rx, ry, cy, aL, aR } = g
     const isGoldTier = i === 3
 
-    // Foreground orbital continuation from right break clockwise through bottom to left edge
+    // Foreground orbital continuation from right edge clockwise through bottom to left edge
     const fgStart = aR
     const fgEnd = aL + Math.PI * 2
     fgOrbits += `<path d="${libArc(rx, ry, cy, fgStart, fgEnd)}" fill="none" stroke="var(--lib-gold)" stroke-width=".95" opacity="${(0.48 + i * 0.05).toFixed(2)}"/>`
@@ -295,42 +180,10 @@ function dome() {
       fgOrbits += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(2)}" fill="url(#lib-goldGrad)" opacity="${(0.55 + rnd() * 0.45).toFixed(2)}"/>`
     }
 
-    // Exact line intersection with ellipse (x-LIB_CX)^2/rx^2 + (y-cy)^2/ry^2 = 1
-    const cosR = Math.cos(rodAngle), sinR = Math.sin(rodAngle)
-    const dy0 = 568 - cy
-    const A = (cosR * cosR) / (rx * rx) + (sinR * sinR) / (ry * ry)
-    const B = 2 * dy0 * sinR / (ry * ry)
-    const C = (dy0 * dy0) / (ry * ry) - 1
-    const disc = B * B - 4 * A * C
-    if (disc > 0) {
-      const s = (-B + Math.sqrt(disc)) / (2 * A)
-      const px = LIB_CX + s * cosR
-      const py = 568 + s * sinR
-      pointerBeads += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${i === 3 ? 4.4 : 3.2}" fill="url(#lib-goldGrad)" stroke="#0c0c11" stroke-width=".8"/>`
-    }
-
     // Built gallery ribbons
     const niche = libRibbon(rx, ry, cy, aL, aR, -38, 0)
     const slab = libRibbon(rx, ry, cy, aL, aR, -64, -38)
     const floor = libRibbon(rx, ry, cy, aL, aR, 0, 5)
-
-    // Subtle Kintsugi gold cracks across dark balcony slabs
-    let cracks = ''
-    if (!isGoldTier) {
-      const crackAngs = i === 0 ? [Math.PI * 1.24, Math.PI * 1.72] : i === 2 ? [Math.PI * 1.66] : i === 1 ? [Math.PI * 1.38] : []
-      for (const ca of crackAngs) {
-        const [kx, ky] = libPt(rx, ry, cy, ca, -62)
-        cracks += `<path class="kintsugi" d="M${kx.toFixed(1)} ${ky.toFixed(1)} l6 8 l-5 8 l8 9 M${(kx + 6).toFixed(1)} ${(ky + 8).toFixed(1)} l9 3"/>`
-      }
-    }
-
-    // Classical carved dentil ticks along underside cornice of each slab
-    let dentils = ''
-    const dStep = 0.035 + i * 0.008
-    for (let da = aL + 0.03; da < aR - 0.02; da += dStep) {
-      const [dx, dy] = libPt(rx, ry, cy, da, -38)
-      dentils += `<path d="M${dx.toFixed(1)} ${(dy - 3.5).toFixed(1)}v3.5"/>`
-    }
 
     // Dense rhythmic woodcut filler spines + interactive clickable spines
     const itemList = t.items
@@ -397,16 +250,14 @@ function dome() {
 
     rows += `<g class="tier${isGoldTier ? ' tierGold' : ''}" style="--i:${i}">
       <path d="${niche}" fill="var(--lib-niche)" stroke="rgba(217,180,82,.35)" stroke-width=".8"/>
-      <path class="slabClick" d="${slab}" fill="${isGoldTier ? 'url(#lib-goldGrad)' : 'var(--lib-slab)'}" stroke="${isGoldTier ? '#0c0c11' : 'rgba(217,180,82,.55)'}" stroke-width="1" onclick="openCatalog('${t.id}')" onpointerenter="if(event.pointerType!=='touch')showTierMargo('${t.id}')" onpointerleave="resetMargo()"/>
+      <path class="slabClick" d="${slab}" fill="${isGoldTier ? 'url(#lib-goldGrad)' : 'var(--lib-slab)'}" stroke="${isGoldTier ? '#0c0c11' : 'rgba(217,180,82,.55)'}" stroke-width="1" onclick="openCatalog('${t.id}')"/>
       ${i === 0 ? `<path d="${libArc(rx, ry, cy, aL, aR, -64)}" fill="none" stroke="url(#lib-goldGrad)" stroke-width="3.6" pointer-events="none"/>` : ''}
       ${isGoldTier ? `<path d="${libArc(rx, ry, cy, aL, aR, -61)}" fill="none" stroke="rgba(255,244,210,.55)" stroke-width=".85" pointer-events="none"/>` : ''}
-      <g stroke="${isGoldTier ? 'rgba(12,12,17,.45)' : 'rgba(217,180,82,.35)'}" stroke-width=".75" pointer-events="none">${dentils}</g>
-      ${cracks}
       <path d="${floor}" fill="${isGoldTier ? '#8a661b' : '#111018'}" stroke="rgba(217,180,82,.42)" stroke-width=".65" pointer-events="none"/>
       <g pointer-events="none">${filler}</g>
       ${interactive}
       ${people}
-      <g class="shelfTitle" role="button" tabindex="0" aria-label="開啟${t.name}書目" transform="translate(${(tx + 44).toFixed(1)} ${ty.toFixed(1)})" onclick="openCatalog('${t.id}')" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();openCatalog('${t.id}')}" onpointerenter="if(event.pointerType!=='touch')showTierMargo('${t.id}')" onpointerleave="resetMargo()">
+      <g class="shelfTitle" role="button" tabindex="0" aria-label="開啟${t.name}書目" transform="translate(${(tx + 44).toFixed(1)} ${ty.toFixed(1)})" onclick="openCatalog('${t.id}')" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();openCatalog('${t.id}')}">
         <line x1="-34" y1="0" x2="0" y2="0" stroke="var(--lib-gold)" stroke-width=".85" opacity=".78"/>
         <circle cx="-34" cy="0" r="2.2" fill="url(#lib-goldGrad)"/>
         <text x="6" y="4"><tspan class="tierRoman">${t.roman}</tspan>　${t.name}<tspan dx="6" class="shelfCount">${t.unitLabel}</tspan></text>
@@ -414,7 +265,7 @@ function dome() {
     </g>`
   }
 
-  return `<svg class="hall" viewBox="0 0 1440 810" role="group" aria-label="黑金古典環形圖書館">
+  return `<svg class="hall" viewBox="-88 0 1610 770" role="group" aria-label="黑金古典環形圖書館">
     <defs>
       <linearGradient id="lib-goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#f7e2a0"/>
@@ -442,10 +293,7 @@ function dome() {
     ${outerEchoes}
     ${fgOrbits}
     ${rows}
-    ${libMasonry(tierGeom)}
-    ${libFracture(tierGeom)}
     ${telescope()}
-    <g pointer-events="none">${pointerBeads}</g>
   </svg>`
 }
 
@@ -453,25 +301,10 @@ function escAttr(str) {
   return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 }
 
-function showTierMargo(tierId) {
-  const m = $('#libMargo')
-  const t = libTierMap.get(tierId)
-  if (!m || !t) return
-  m.innerHTML = `<small class="caps">${t.roman} · ${t.en}</small><h1>${t.name}</h1><p class="libMeta">${t.desc}</p>`
-}
-
-function resetMargo() {
-  const m = $('#libMargo')
-  if (!m) return
-  const atlasCount = libTierMap.get('A')?.items.length || 28
-  m.innerHTML = `<small class="caps">ORBITA · BIBLIOTHECA</small><h1>圖書館</h1><p class="libMeta">34 頁原筆記 · ${atlasCount} 篇地科講義</p>`
-}
-
 function peek(el, key) {
   const lab = $('#bookLabel')
   const item = libMetaMap.get(key)
   if (!lab || !item) return
-  showTierMargo(item.tierId)
   const box = el.querySelector('.spine').getBoundingClientRect()
   const parent = lab.parentElement.getBoundingClientRect()
   lab.innerHTML = `<div class="tipTitle">${esc(item.title)}</div><div class="tipMeta">${item.roman} · ${esc(item.sub)}</div>`
@@ -483,7 +316,6 @@ function peek(el, key) {
 function unpeek() {
   const lab = $('#bookLabel')
   if (lab) lab.hidden = true
-  resetMargo()
 }
 
 function ensureCatalogDialog() {
@@ -555,23 +387,15 @@ function openCatalogItem(kind, num, s = '') {
 
 function notes() {
   const last = db.shelf
-  const atlasCount = (typeof atlasData !== 'undefined' && Array.isArray(atlasData.items)) ? atlasData.items.slice(4).length : 28
   app.innerHTML = `<section class="library">
     <canvas id="sky" aria-hidden="true"></canvas>
-    <div class="bookcase">${dome()}<div id="bookLabel" hidden></div></div>
-    <div class="libIntro">
-      <div id="libMargo">
-        <small class="caps">ORBITA · BIBLIOTHECA</small>
-        <h1>圖書館</h1>
-        <p class="libMeta">34 頁原筆記 · ${atlasCount} 篇地科講義</p>
-      </div>
-      <div class="libLinks">
-        <button class="atlasEnter" onclick="location.hash='#earth'"><span>✧</span> 學測地科筆記 <i>${atlasCount} 篇</i></button>
-        <button class="link" onclick="openCatalog('ALL')">${icon('book')} 書目總覽 · 依科翻閱</button>
-        <button class="link" onclick="noteGrid();scrollTo(0,0)">${icon('grid')} 全部縮圖 · 34 頁</button>
-        <button id="continuePage" class="link" onclick="resumeBook()" ${last ? '' : 'hidden'}>${icon('bookmark')} 續讀第 <span>${last?.p || 1}</span> 頁</button>
-      </div>
+    <div class="libTools" role="group" aria-label="圖書館工具">
+      <button onclick="location.hash='#earth'">學測地科筆記</button>
+      <button onclick="openCatalog('ALL')">${icon('book')} 書目總覽</button>
+      <button onclick="noteGrid();scrollTo(0,0)">${icon('grid')} 全部縮圖</button>
+      <button id="continuePage" onclick="resumeBook()" ${last ? '' : 'hidden'}>${icon('bookmark')} 續讀第 <span>${last?.p || 1}</span> 頁</button>
     </div>
+    <div class="bookcase">${dome()}<div id="bookLabel" hidden></div></div>
     <div class="smallShelf">
       ${[...'PCBE'].map((s, i) => `
         <section>

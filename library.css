@@ -1,4 +1,4 @@
-/* Classical Black & Gold Fractured Observatory Library (strictly scoped) */
+/* Classical Black & Gold Observatory Library (strictly scoped) */
 body[data-page=notes],
 body[data-page=notes].dark,
 #libCatalog,
@@ -62,7 +62,7 @@ body[data-page=notes]:has(.library) {
 }
 @media (min-width: 761px) {
   body[data-page=notes]:has(.library) {
-    overflow: hidden;
+    overflow-x: hidden;
   }
 }
 body[data-page=notes]:has(.library) main {
@@ -75,6 +75,7 @@ body[data-page=notes]:has(.library) main {
   isolation: isolate;
   overflow: hidden;
   min-height: calc(100svh - 87px);
+  flex-direction: column;
   display: flex;
   align-items: center;
   background:
@@ -89,8 +90,8 @@ body[data-page=notes]:has(.library) main {
 
 .bookcase {
   position: relative;
-  width: min(100%, 152svh);
-  margin: 0 auto 0 0;
+  width: min(100%, max(720px, calc((100svh - 145px) * 2.08)));
+  margin: auto;
 }
 .hall {
   display: block;
@@ -115,15 +116,6 @@ body[data-page=notes]:has(.library) main {
   filter: brightness(1.18);
 }
 
-.kintsugi {
-  fill: none;
-  stroke: url(#lib-goldGrad);
-  stroke-width: 1.05;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.88;
-  pointer-events: none;
-}
 
 .daisInscription {
   font: 400 10.5px "Bodoni Moda", var(--serif);
@@ -138,7 +130,7 @@ body[data-page=notes]:has(.library) main {
   outline: none;
 }
 .shelfTitle text {
-  font-size: 16.5px;
+  font-size: 20px;
   letter-spacing: 0.08em;
   font-weight: 500;
   fill: var(--txt);
@@ -157,7 +149,7 @@ body[data-page=notes]:has(.library) main {
   fill: var(--lib-gold-hi);
 }
 .shelfCount {
-  font-size: 12.5px;
+  font-size: 15px;
   letter-spacing: 0.06em;
   fill: var(--mut);
   font-weight: 400;
@@ -216,17 +208,9 @@ body[data-page=notes]:has(.library) main {
   100% { transform: rotate(360deg); }
 }
 
-.floatShard {
-  animation: shardFloat var(--fd, 8s) ease-in-out var(--fdelay, 0s) infinite alternate;
-}
-@keyframes shardFloat {
-  from { transform: translateY(-3px) translateX(-1px); }
-  to { transform: translateY(4px) translateX(2px); }
-}
 @media (prefers-reduced-motion: reduce) {
   .tier,
-  .armillaryRing,
-  .floatShard {
+  .armillaryRing {
     animation: none !important;
   }
 }
@@ -258,98 +242,28 @@ body[data-page=notes]:has(.library) main {
   font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
-/* Right-bottom Oblivaria-style marginalia panel */
-.libIntro {
-  position: absolute;
-  right: 3.4%;
-  bottom: 5.5%;
-  text-align: right;
-  z-index: 2;
-  min-width: 215px;
-  padding: 14px 18px 8px;
-  background: rgba(11, 11, 16, 0.86);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(217, 180, 82, 0.25);
-  border-right: 2px solid var(--lib-gold);
-}
-.libIntro .caps {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  color: var(--lib-gold);
-  text-transform: uppercase;
-  font-family: "Bodoni Moda", var(--serif);
-}
-.libIntro h1 {
-  font-size: clamp(32px, 3.6vw, 56px);
-  line-height: 1.2;
-  margin: 4px 0 4px;
-  color: var(--txt);
-  letter-spacing: 0.12em;
-}
-.libMeta {
-  margin: 0 0 12px;
-  font-size: 12.5px;
-  letter-spacing: 0.08em;
-  color: var(--mut);
-  font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-}
-.libLinks {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-.libIntro .atlasEnter {
-  width: 100%;
-  color: var(--lib-gold-hi);
-  margin: 4px 0 4px;
-  padding: 8px 0;
-  min-height: 40px;
+.libTools {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  font-size: 15.5px;
-  border-block: 1px solid rgba(217, 180, 82, 0.55);
-  background: none;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 3vw, 46px);
+  margin: 6px auto;
 }
-.libIntro .atlasEnter span {
-  font-size: 20px;
-  color: var(--lib-gold);
-  transition: transform 0.35s ease;
-}
-.libIntro .atlasEnter:hover span {
-  transform: rotate(90deg);
-}
-.libIntro .atlasEnter i {
-  font-size: 12.5px;
-  font-weight: 400;
-  color: var(--mut);
-  font-style: italic;
-}
-.libIntro .link {
-  display: flex;
-  justify-content: flex-end;
-  width: 100%;
-  min-height: 36px;
+.libTools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0;
   font-size: 14px;
-  gap: 8px;
+  letter-spacing: .06em;
   color: var(--txt);
-  border-top: 1px solid rgba(217, 180, 82, 0.18);
-  padding: 6px 0;
 }
-.libIntro .link:first-of-type {
-  border-top: 0;
-}
-.libIntro .link svg {
-  width: 16px;
-  height: 16px;
-  color: var(--lib-gold);
-}
-.libIntro .link:hover {
-  color: var(--lib-gold-hi);
-}
-#continuePage[hidden] { display: none; }
+.libTools button:hover, .libTools button:focus-visible { color: var(--lib-gold-hi); }
+.libTools svg { width: 16px; height: 16px; color: var(--lib-gold); }
+.libTools button[hidden] { display: none; }
 #continuePage span { margin-inline: -4px; }
 
 /* Shelf Catalog Dialog */
@@ -605,56 +519,6 @@ body:has(.reader[open]) { overflow: hidden; }
 
 .smallShelf { display: none; }
 
-/* Tablet / narrower landscape */
-@media (min-width: 761px) and (max-width: 1080px) {
-  .libIntro {
-    right: 2.5%;
-    bottom: 3%;
-    min-width: 190px;
-    padding: 10px 14px 6px;
-  }
-  .libIntro h1 { font-size: 32px; }
-  .libMeta { display: none; }
-}
-@media (min-width: 761px) and (max-aspect-ratio: 6/5) {
-  .library {
-    min-height: calc(100svh - 86px);
-    padding-top: 150px;
-    align-items: flex-start;
-  }
-  .libIntro {
-    left: 4%;
-    right: 4%;
-    top: 22px;
-    bottom: auto;
-    text-align: left;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-    border-right: 1px solid rgba(217, 180, 82, 0.25);
-    border-left: 2px solid var(--lib-gold);
-  }
-  .libIntro h1 { margin: 0; }
-  .libMeta { margin: 4px 0 0; }
-  .libLinks {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 4px 16px;
-  }
-  .libIntro .atlasEnter,
-  .libIntro .link {
-    width: auto;
-    border: 0;
-  }
-  .bookcase {
-    width: 108%;
-    flex-shrink: 0;
-    margin-left: -4%;
-  }
-}
-
 /* Mobile */
 @media (max-width: 760px) {
   body[data-page=notes]:has(.library) { padding-bottom: 92px; }
@@ -666,17 +530,8 @@ body:has(.reader[open]) { overflow: hidden; }
     overflow-x: hidden;
   }
   .library #sky { opacity: 0.24; }
-  .libIntro {
-    position: static;
-    text-align: left;
-    min-width: 0;
-    padding: 16px 16px 12px;
-    border-right: 1px solid rgba(217, 180, 82, 0.25);
-    border-left: 2px solid var(--lib-gold);
-  }
-  .libIntro h1 { font-size: 36px; margin: 2px 0 4px; }
-  .libLinks { align-items: stretch; }
-  .libIntro .link { justify-content: flex-start; }
+  .libTools { justify-content: flex-start; margin: 0; gap: 0 18px; }
+  .libTools button { font-size: 13px; }
   .smallShelf { display: block; margin-top: 8px; }
   .smallShelf section { margin-top: 26px; }
   .smallShelf h2 {
