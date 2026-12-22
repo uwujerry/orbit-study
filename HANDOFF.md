@@ -52,6 +52,7 @@
 - `ocean.css`：海洋錯題本與通用練習本樣式
 - `atlas.css`：學測地科筆記圖鑑樣式
 - `lab.css`：地科筆記章節「自訂筆記卡／AI 共讀」樣式
+- `sync.css`：頁首備份同步按鈕與本機備份／還原彈窗樣式
 
 ### JavaScript 模組（依 `index.html` 載入順序）
 - `data.js`：主題庫 81 題資料（物理 23、化學 22、生物 28、地科 8，含 4 題 `manual` 自我核對題與 `figure/` 圖片參照）
@@ -67,8 +68,10 @@
 - `atlas.js`：學測地科筆記閱讀介面與原頁縮放瀏覽（`#earth`、`#earth/<idx>`）
 - `app.js`：核心路由（hash / view 切換）、主題庫篩選與練習流程、間隔複習與統計分析
 - `lab.js`：地科筆記單章延伸筆記卡（`#earth/<idx>`，含複製提示詞與本機卡片儲存）
+- `sync.js`：本機 `localStorage` 備份、還原與舊站（`chatgpt.site`）進度搬家彈窗
 
 ### 靜態資源目錄
+- `favicon.svg`：星軌鈷藍同心圓網站圖示
 - `sky.svg`：背景星空紋理
 - `fonts/`：`bodoni-moda-latin-400-italic.woff2`、`bodoni-moda-latin-700-normal.woff2`
 - `figure/`：主題庫配圖（`P*.jpg`、`C*.jpg`、`B*.jpg`、`E*.jpg`、`family.svg`）
@@ -101,16 +104,20 @@
 
 ---
 
-## 6. 已知小問題（初次健檢發現，尚未修改以保留原始基線）
+## 6. 已知小問題
 
-1. **缺少 `favicon.ico`**：瀏覽器 console 會出現 `/favicon.ico` 404 錯誤。
-2. **首頁軌道文字微裁切**：在 `1280×712` 視窗寬度下，星盤左下角外圈標籤 `05 ARCHIVE 全部題庫` 的最後一個字「庫」略微被裁切。
-3. **圖書館縮圖載入延遲**：在「全部縮圖 · 34 頁」剛打開時，前 5 頁縮圖短暫顯示空白框（點開原頁閱讀器則可正常載入 `note/1.jpg`）。
-4. **無障礙名稱檢查**：內頁上方導覽列前四個分頁按鈕（`00`–`03`）在輔助工具／ARIA 樹中的名稱暴露情況可再確認補強（`04 圖書館` 已正確暴露）。
+1. **圖書館縮圖載入延遲**：在「全部縮圖 · 34 頁」剛打開時，前 5 頁縮圖短暫顯示空白框（點開原頁閱讀器則可正常載入 `note/1.jpg`）。
+2. **無障礙名稱檢查**：內頁上方導覽列前四個分頁按鈕（`00`–`03`）在輔助工具／ARIA 樹中的名稱暴露情況可再確認補強（`04 圖書館` 已正確暴露）。
 
 ---
 
 ## 7. 最新進度日誌
+
+### 2026-12-22｜Antigravity（本地備份同步與版面修正）
+- **決策**：使用者決定維持 100% 本機／靜態架構（不接雲端登入／資料庫），改以匯出／匯入 JSON 備份與同步碼處理跨裝置同步與舊站搬家。
+- **新增檔案**：`favicon.svg`、`sync.css`、`sync.js`。
+- **修改檔案**：`index.html`（引入 `favicon.svg`、`sync.css`、頁首 `#syncBtn`、`sync.js`）、`style.css`（調整 `#wheel` 寬度上限與垂直置中為 `116vh`/`116svh` 與 `top: 53%`）、`orbit.js`（微調下方軌道標籤角度 `Math.PI - .43` 避開 `.sHome`）、`HANDOFF.md`。
+- **驗證**：`node --check` 全數通過；本機瀏覽器 `1280×712` 實測無 console 錯誤（已消除 `/favicon.ico` 404）、星盤無裁切、深淺色備份彈窗與舊站 `localStorage` JSON 匯入皆正常。
 
 ### 2026-12-22｜Antigravity（初次匯入）
 - **動作**：建立公開 GitHub Repo `uwujerry/orbit-study`，從 `https://orbit-study-81-wm27.smallblackyt1013.chatgpt.site/` 完整鏡像所有 HTML、CSS、JS、字型、SVG、配圖與掃描筆記，移除原網站由 Cloudflare 注入的 `/cdn-cgi/` 監控腳本。
@@ -122,10 +129,10 @@
 
 ## 8. 待辦清單 / 下一步想法
 
-- [ ] 補上網站圖示（`favicon.svg` / `favicon.ico`），消除 console 404
-- [ ] 修正 `1280×712` 首頁星盤左下角 `05 ARCHIVE 全部題庫` 文字微裁切問題
+- [x] 補上網站圖示（`favicon.svg`），消除 console 404
+- [x] 修正 `1280×712` 首頁星盤左下角 `05 ARCHIVE 全部題庫` 文字微裁切問題
 - [ ] 優化圖書館「全部縮圖 · 34 頁」前 5 頁縮圖顯示與載入體驗
 - [ ] 檢查並補強內頁導覽列按鈕的無障礙名稱（`aria-label`）
-- [ ] 新增 `localStorage` 學習進度匯出／匯入 JSON 備份功能（換裝置或清快取不遺失紀錄）
+- [x] 新增 `localStorage` 學習進度匯出／匯入 JSON 備份功能（換裝置或清快取不遺失紀錄，含舊站 `chatgpt.site` 搬家教學）
 - [ ] 擴充地科題庫（目前主庫僅 8 題，相較物理 23、化學 22、生物 28 較少）
 - [ ] 確認並設定 `lab.js` 中外部 AI 連結／「複製給 Codex」提示詞是否要調整為通用版本（同時支援 ChatGPT 與 Antigravity）

@@ -69,7 +69,7 @@ function buildWheel(){
   const theta=-.748
   for(let i=0;i<8;i++){
     const lower=i>=4,r=540-42*(i%4*2+(lower?1:0))
-    const a=lower?Math.PI-.52:Math.PI+.66
+    const a=lower?Math.PI-.43:Math.PI+.66
     const b=small?(lower?Math.PI-.88:Math.PI+.97):a
     const letterR=r+(lower?-1:1)*(small?14:10)
     const from=b+(lower?.68:-.68),to=b+(lower?-.68:.68)
