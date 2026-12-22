@@ -160,7 +160,7 @@ function dome() {
     fgOrbits += `<path d="${libArc(rx - 10, ry - 5, cy, fgStart + 0.04, fgEnd - 0.06)}" fill="none" stroke="var(--txt)" stroke-width=".6" stroke-dasharray="1.3 6.5" opacity=".25"/>`
 
     // Spread the planets around the full ellipse, including its hidden back arc.
-    const beadCount = 28 + (4 - i) * 3
+    const beadCount = 18 + (4 - i) * 2
     for (let k = 0; k < beadCount; k++) {
       const ang = fgStart + ((k + rnd() * .85) / beadCount) * 2 * Math.PI
       const [bx, by] = libPt(rx, ry, cy, ang)
@@ -197,16 +197,14 @@ function dome() {
       const ang = itemList.length === 1 ? (spanStart + spanEnd) / 2 : spanStart + slotStep * (idx + 0.5)
       const [bx, by] = libPt(rx, ry, cy, ang)
       const key = `${t.id}:${idx}`
-      libMetaMap.set(key, item)
+      libMetaMap.set(key, { ...item, tier: t })
 
       const w = i === 0 ? 11.5 : 15
       const h = (i === 0 ? 28 : 30) + rnd() * 6
       const ivory = (idx + i) % 3 === 0
       const hitW = Math.max(w + 4, slotStep * rx * 0.68 * Math.abs(Math.sin(ang)) + 10)
       const aria = `${t.roman} ${t.name}，${item.code}，${item.title}`
-      const action = item.kind === 'atlas'
-        ? `location.hash='#earth/${item.idx}'`
-        : `readBook(${item.p},'${item.s}')`
+      const action = `peek(this,'${key}',true)`
 
       interactive += `<g class="volume${ivory ? ' ivory' : ''}" transform="translate(${bx.toFixed(1)} ${by.toFixed(1)})" role="button" tabindex="0" aria-label="${escAttr(aria)}"
         onclick="${action}" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();${action}}"
@@ -272,15 +270,18 @@ function escAttr(str) {
 
 let shelfCloseTimer
 function leaveBook() {
+  if ($('#bookLabel')?.dataset.pinned) return
   clearTimeout(shelfCloseTimer)
   shelfCloseTimer = setTimeout(unpeek, 260)
 }
-function peek(el, key) {
+function peek(el, key, pin = false) {
   const lab = $('#bookLabel')
   const item = libMetaMap.get(key)
-  if (!lab || !item) return
+  if (!lab || !item || (lab.dataset.pinned && !pin)) return
+  if (pin) lab.dataset.pinned = 'yes'
   clearTimeout(shelfCloseTimer)
-  const tier = libTiers().find(t => t.id === item.tierId)
+  if (!lab.hidden && lab.dataset.book === key) return
+  const tier = item.tier
   const entries = tier.items.filter(it => !item.unit || it.unit === item.unit)
   const active = entries.findIndex(it => it.code === item.code)
   lab.dataset.book = key
@@ -309,7 +310,10 @@ function peek(el, key) {
 function unpeek() {
   clearTimeout(shelfCloseTimer)
   const lab = $('#bookLabel')
-  if (lab) lab.hidden = true
+  if (lab) {
+    lab.hidden = true
+    delete lab.dataset.pinned
+  }
 }
 
 function ensureCatalogDialog() {
@@ -391,14 +395,16 @@ function galleryMotion(hall) {
     const span = 3 * Math.PI - edge
     const start = +node.dataset.angle - edge
     const speed = .039 * Math.pow(760 / rx, 1.5)
+    const x0 = node.cx.baseVal.value, y0 = node.cy.baseVal.value
+    const shift = node.transform.baseVal.appendItem(hall.createSVGTransform())
+    let alpha = -1
     return time => {
       const phase = (start + time * speed) % (2 * Math.PI)
       const visibility = Math.max(0, Math.min(1,phase * 16,(span-phase) * 16))
-      node.style.opacity = visibility
+      if (alpha !== visibility) node.style.opacity = alpha = visibility
       if (!visibility) return
       const a = edge + phase
-      node.cx.baseVal.value = LIB_CX + rx * Math.cos(a)
-      node.cy.baseVal.value = cy + ry * Math.sin(a)
+      shift.setTranslate(LIB_CX + rx * Math.cos(a) - x0, cy + ry * Math.sin(a) - y0)
     }
   })
   const walkers = Array.from(hall.querySelectorAll('.libWalker'), (node, i) => {
@@ -415,8 +421,13 @@ function galleryMotion(hall) {
       feet.setAttribute('d', 'M-1 -2l' + (-stride*1.45) + ' 2M1 -2l' + (stride*1.45) + ' 2')
     }
   })
+  const ring = hall.querySelector('.armillaryRing').transform.baseVal.appendItem(hall.createSVGTransform())
+  let lastWalk = -1
   return time => {
+    ring.setRotate(time * 10, 0, 0)
     dots.forEach(draw => draw(time))
+    if (time - lastWalk < .06) return
+    lastWalk = time
     walkers.forEach(draw => draw(time))
   }
 }
@@ -425,25 +436,30 @@ function setupShelf(hall) {
   // Dark book outlines between the selectable spines share the nearest unit.
   hall.querySelectorAll('.shelfGap').forEach((gap, row) => {
     const books = [...gap.parentNode.querySelectorAll('.volume')]
-    gap.addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return
+    const coords = books.map(book => book.transform.baseVal.getItem(0).matrix)
+    function selectNearby(e) {
+      if (e.pointerType === 'touch' && e.type !== 'click') return
       const lab = $('#bookLabel')
+      const pin = e.type === 'click'
+      if (lab.dataset.pinned && !pin) return
       const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(hall.getScreenCTM().inverse())
       let nearest = 0, distance = Infinity
       books.forEach((book, i) => {
-        const {e:x, f:y} = book.transform.baseVal.getItem(0).matrix
+        const {e:x, f:y} = coords[i]
         const d = Math.hypot(x-point.x, y-16-point.y)
         if (d < distance) { nearest = i; distance = d }
       })
       const key = 'APCBE'[row] + ':' + nearest
-      if (lab.hidden || lab.dataset.book !== key) peek(books[nearest], key)
+      if (pin || lab.hidden || lab.dataset.book !== key) peek(books[nearest], key, pin)
       clearTimeout(shelfCloseTimer)
       const rect = lab.getBoundingClientRect()
       if (e.clientX < rect.left + 10 || e.clientX > rect.right - 10) {
         const parent = lab.parentElement.getBoundingClientRect()
         lab.style.left = Math.max(6,Math.min(parent.width-rect.width-6,e.clientX-parent.left-rect.width/2))+'px'
       }
-    })
+    }
+    gap.addEventListener('pointermove', selectNearby)
+    gap.addEventListener('click', selectNearby)
     gap.addEventListener('pointerleave', leaveBook)
   })
   const draw = galleryMotion(hall)
@@ -451,11 +467,17 @@ function setupShelf(hall) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const dial = hall.querySelector('.libDais')
   let paused = motion.matches, last = performance.now()
+  let frame
   function toggleMotion(next) {
     paused = next
     dial.setAttribute('aria-label', paused ? '開始軌道與行人動畫' : '暫停軌道與行人動畫')
     dial.querySelector('title').textContent = dial.getAttribute('aria-label')
     hall.classList.toggle('paused', paused)
+    if (paused) cancelAnimationFrame(frame)
+    else {
+      last = performance.now()
+      frame = requestAnimationFrame(tick)
+    }
   }
   draw(0)
   toggleMotion(paused)
@@ -468,15 +490,14 @@ function setupShelf(hall) {
   })
   function tick(now) {
     if (!hall.isConnected) return
-    requestAnimationFrame(tick)
+    frame = requestAnimationFrame(tick)
     if (now - last < 30) return
     const dt = Math.min(50, now - last)
     last = now
-    if (paused || !hall.clientWidth || document.querySelector('dialog[open]')) return
+    if (!hall.clientWidth || document.querySelector('dialog[open]')) return
     elapsed += dt / 1000
     draw(elapsed)
   }
-  requestAnimationFrame(tick)
 }
 
 function notes() {
@@ -495,15 +516,19 @@ function notes() {
       ${[...'PCBE'].map((s, i) => `
         <section>
           <h2><span><em>${['II', 'III', 'IV', 'V'][i]}</em>　${subjects[s]}</span> <small>${['PHYSICA', 'CHEMIA', 'BIOLOGIA', 'TERRA'][i]}</small></h2>
-          <div class="shelfStrip">${shelfPages[s].map((p, j) => `<button aria-label="${subjects[s]}第 ${p} 頁，${topics(p, s)}" style="--h:${72 + ((p * 37 + j * 7) % 20)}px" onclick="readBook(${p},'${s}')">${pad(p)}</button>`).join('')}</div>
+          <div class="shelfStrip">${shelfPages[s].map((p, j) => `<button aria-label="${subjects[s]}第 ${p} 頁，${topics(p, s)}" style="--h:${72 + ((p * 37 + j * 7) % 20)}px" onclick="openCatalog('${s}')">${pad(p)}</button>`).join('')}</div>
         </section>
       `).join('')}
     </div>
   </section>`
-  app.querySelector('.bookcase').onkeydown = e => {
+  app.querySelector('.library').addEventListener('pointerdown', e => {
+    if (!e.target.closest('.volume,.shelfGap,#bookLabel')) unpeek()
+  })
+  app.querySelector('.library').onkeydown = e => {
     if (e.key === 'Escape') unpeek()
     if (e.key === 'ArrowDown' && e.target.closest('.volume')) {
       e.preventDefault()
+      $('#bookLabel').dataset.pinned = 'yes'
       $('#bookLabel [aria-current=true]')?.focus()
     }
   }
