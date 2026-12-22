@@ -1,0 +1,94 @@
+body:has(.library){padding:0}
+main:has(.library){margin:0;padding:0;width:100%}
+.library{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 77px);display:flex;align-items:center}
+.library #sky{opacity:.42;mask-image:linear-gradient(115deg,black 30%,transparent 62%,black 90%)}
+.bookcase{position:relative;width:min(100%,147svh);margin:0 auto}
+.hall{display:block;width:100%;overflow:visible}
+.libIntro{position:absolute;right:4.5%;bottom:10%;text-align:right;z-index:1}
+.libIntro small{font-size:14px;letter-spacing:.19em}
+.libIntro h1{font-size:clamp(42px,4.5vw,80px);margin:6px 0 20px}
+.libIntro p{line-height:1.9;margin-bottom:16px}
+.libIntro .link{display:flex;justify-content:flex-end;margin-left:auto;font-size:16px;gap:10px;border-block-start:1px solid var(--line);min-width:170px}
+.libIntro .link:hover{color:var(--txt)}
+.tier{animation:unfold .7s cubic-bezier(.12,.62,.17,1) backwards;animation-delay:calc(var(--i)*.085s)}
+@keyframes unfold{from{opacity:0;transform:translateY(90px)}}
+.shelfTitle,.volume{cursor:pointer;outline:none}
+.shelfTitle text{font-size:21px;letter-spacing:1px;font-weight:700;fill:currentColor}
+.shelfTitle:hover,.shelfTitle:focus-visible{color:var(--primary)}
+.shelfCount{font-size:15px;letter-spacing:0;font-weight:400}
+.spine{fill:var(--bg);stroke:currentColor;stroke-width:1.3;transition:transform .22s,fill .22s}
+.spine text{font-size:18px;font-weight:600;fill:currentColor;stroke:none}
+.volume:nth-child(3n+1) .spine{fill:var(--txt);stroke:var(--bg)}
+.volume:nth-child(3n+1) text{fill:var(--bg)}
+.volume:is(:hover,:focus-visible) .spine{fill:var(--blue);stroke:var(--paper);transform:translateY(-13px)}
+.volume:is(:hover,:focus-visible) text{fill:var(--paper)}
+#bookLabel{position:absolute;z-index:2;max-width:300px;border:1px solid var(--line);padding:7px 14px;background:var(--bg);line-height:1.5;font-size:16px;pointer-events:none;box-shadow:0 4px 12px #15122412}
+#bookLabel small{color:var(--primary)}
+.smallShelf{display:none}
+body:has(.reader[open]){overflow:hidden}
+.reader[open]{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;margin:auto;width:min(1120px,100vw);max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;overflow:hidden;background:var(--bg)}
+.reader::backdrop{background:#0a0915cd}
+.readerHead,.readerFoot{display:flex;align-items:center;justify-content:space-between;padding:8px 3%;gap:12px}
+.readerHead{border-bottom:1px solid var(--line);padding-top:max(8px,env(safe-area-inset-top))}
+.readerHead select{max-width:54%;flex:1;padding-block:7px}
+.readerHead .link{font-size:16px}
+.readerFoot{border-top:1px solid var(--line);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.readerFoot span{font-variant-numeric:tabular-nums}
+.readerFoot .outline{padding:7px 19px}
+#leaf{overflow:auto;overscroll-behavior:contain;background:color-mix(in srgb,var(--bg) 93%,#241b20);touch-action:pan-y pinch-zoom}
+#leaf img{display:block;width:auto;max-width:100%;height:100%;object-fit:contain;cursor:zoom-in;margin:0 auto;animation:pageIn .26s ease-out;transform-origin:left center}
+#leaf.big{touch-action:auto}
+#leaf.big img{width:max(160%,860px);height:auto;max-width:none;cursor:zoom-out;animation:none}
+@keyframes pageIn{from{opacity:.7;transform:perspective(1200px) rotateY(-10deg)}}
+@media(min-width:761px) and (max-aspect-ratio:6/5){
+ .library{min-height:0;padding-top:140px;align-items:flex-start}
+ .libIntro{left:4%;right:4%;top:30px;bottom:auto;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center}
+ .libIntro small,.libIntro h1{grid-column:1}
+ .libIntro p{display:none}
+ .libIntro h1{margin:0}
+ .libIntro .link{grid-column:2;grid-row:1;align-self:start;border:0}
+ .libIntro .link+.link{grid-row:2}
+ .bookcase{width:110%;flex-shrink:0;margin-left:-3%}
+}
+@media(max-width:760px){
+ body:has(.library){padding-bottom:96px}
+ .bookcase{display:none}
+ .library{display:block;min-height:0;padding:28px 4vw}
+ .library #sky{opacity:.15}
+ .libIntro{position:static;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px}
+ .libIntro small,.libIntro h1{grid-column:1/-1}
+ .libIntro h1{font-size:38px;margin:0}
+ .libIntro p{font-size:14px;line-height:1.6;margin:0}
+ .libIntro .link{font-size:14px;min-width:auto;border:0;grid-column:2}
+ .smallShelf{display:block}
+ .smallShelf section{margin-top:27px}
+ .smallShelf h2{display:flex;align-items:baseline;gap:12px;margin-bottom:5px}
+ .smallShelf small{font-size:13px;letter-spacing:.18em;font-weight:400}
+ .smallShelf section>div{display:flex;align-items:flex-end;overflow:auto;padding-top:12px;border-bottom:8px solid var(--txt);scrollbar-width:thin;gap:2px;box-shadow:0 4px var(--bg),0 5px var(--txt)}
+ .smallShelf button{width:clamp(44px,9vw,65px);flex-shrink:0;height:var(--h);border:1px solid var(--txt);box-shadow:inset 0 5px var(--bg),inset 0 6px var(--txt),inset 0 -5px var(--bg),inset 0 -6px var(--txt);font-size:18px}
+ .smallShelf button:nth-child(3n+2){background:var(--txt);color:var(--bg);box-shadow:inset 0 5px var(--txt),inset 0 6px var(--bg),inset 0 -5px var(--txt),inset 0 -6px var(--bg)}
+ .smallShelf button:is(:hover,:focus-visible){background:var(--blue);color:white;transform:translateY(-8px)}
+ .readerHead,.readerFoot{gap:6px}
+ .readerHead strong{display:none}
+ .readerHead select{max-width:none;width:40%;font-size:16px;padding-left:8px}
+ .readerFoot .outline{padding:6px 12px}
+ .readerFoot span{font-size:14px}
+}
+#continuePage[hidden]{display:none}
+#continuePage span{margin-inline:-6px}
+@media(min-width:761px) and (min-aspect-ratio:1201/1000){
+ .bookcase{width:min(94%,calc(144svh - 112px));margin-left:0;margin-right:auto}
+ .libIntro{bottom:6%;right:3.5%;background:var(--bg);box-shadow:0 0 24px 12px var(--bg)}
+ .libIntro h1{margin-bottom:8px}
+ .libIntro small{font-size:clamp(12px,1.05vw,15px)}
+ .libIntro p{font-size:15px}
+}
+@media(min-width:761px) and (max-width:1010px) and (min-aspect-ratio:1201/1000){
+ .libIntro p,.libIntro small{display:none}
+ .libIntro h1{font-size:35px}
+ .libIntro .link{min-width:135px;font-size:14px;gap:7px}
+}
+@media(min-width:761px) and (max-aspect-ratio:6/5){
+ .library{padding-top:clamp(133px,16svh,210px)}
+ .libIntro{top:5svh}
+}

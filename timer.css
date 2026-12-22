@@ -1,0 +1,112 @@
+/* Keep the orbit within the visible window. */
+html:has(body[data-page=home]),body[data-page=home]{overflow:hidden;overscroll-behavior:none}
+body[data-page=home] .skyPage{height:100dvh;min-height:0}
+body[data-page=home] #warning:not(:empty){position:absolute;bottom:0;left:0;width:100%;font-size:13px}
+body[data-page=home] #now{display:block;font-weight:400;cursor:pointer}
+#now:hover{color:var(--primary)}
+#details{margin:0 auto;padding:0 0 35px}
+body:not([data-page=home]) .bar{width:94%;max-width:1600px;justify-content:flex-start;gap:clamp(16px,3vw,56px)}
+body:not([data-page=home]) nav{gap:clamp(15px,2vw,35px)}
+body:not([data-page=home]) nav button{white-space:nowrap}
+body:not([data-page=home]) .brand{white-space:nowrap}
+.utilities{display:flex;align-items:center;gap:7px;margin-left:auto}
+.timeKey{min-width:44px;min-height:44px;gap:6px;background:var(--bg);border-radius:32px;font-size:17px;font-variant-numeric:tabular-nums}
+.timeKey svg{stroke-width:1.6}
+.timeKey span:empty{display:none}
+.timeKey.timing{color:var(--primary);padding-inline:10px}
+.timeKey.timing.paused{color:var(--mut)}
+.timeKey:hover,.timeKey:focus-visible{color:var(--bg);background:var(--txt)}
+body[data-page=home] .bar{gap:4px}
+body[data-page=home] .utilities{gap:4px}
+body[data-page=home] .timeKey:not(.timing){background:var(--txt);color:var(--bg)}
+body[data-page=home] .timeKey:hover{background:var(--blue);color:white}
+body:has(#timerPanel[open]){overflow:hidden}
+#timerPanel{width:min(404px,94vw);padding:19px 26px 13px;border-radius:5px;background:var(--bg);max-height:95dvh;overscroll-behavior:contain;box-shadow:0 18px 80px #11112230}
+#timerPanel::backdrop{background:#0e0e224d;backdrop-filter:blur(5px)}
+#timerPanel[open]{animation:clockOpen .18s ease-out}
+@keyframes clockOpen{from{opacity:0;transform:translateY(8px)}}
+#timerPanel [hidden]{display:none!important}
+.timerHead,.timerFoot,.timerTabs,#shortcuts,.timerActions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timerHead h2{font-size:22px}
+.timerHead button{margin-right:-8px}
+.timerTabs{border-bottom:1px solid var(--line);margin:7px 0 15px}
+.timerTabs button{flex:1;font-weight:500;letter-spacing:.15em}
+.timerTabs button[aria-pressed=true]{color:var(--primary);border-bottom:2px solid;opacity:1}
+.dial{position:relative;margin:0 auto;width:min(250px,66vw,37dvh);min-width:196px;aspect-ratio:1;display:grid;place-items:center;container-type:inline-size}
+.dial>svg{width:100%;position:absolute;inset:0}
+.dialFace{position:relative;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
+.dialFace small{letter-spacing:.1em}
+#timerStatus{color:var(--primary)}
+#digits,#setClock{font-size:19cqw;line-height:1.13;letter-spacing:.01em;margin:7px 0 10px;min-height:22cqw}
+#setClock{display:flex;align-items:baseline;justify-content:center;gap:3px}
+#setClock b{font-weight:400}
+#setClock input{padding:0;width:1.28em;min-width:0;flex:none;text-align:center;font-size:inherit;line-height:1.1;border:none;border-radius:0;border-bottom:1px solid var(--line);font-weight:400;color:var(--txt);font-variant-numeric:tabular-nums}
+#setClock input:focus{outline:none;color:var(--primary);border-color:var(--primary)}
+#setClock input.long{width:1.62em}
+#shortcuts{margin-top:13px;gap:5px}
+#shortcuts button{font-size:15px;font-weight:500;flex:1;border:1px solid var(--line);border-radius:3px;min-height:39px}
+#shortcuts button[aria-pressed=true],#shortcuts button:hover{color:var(--primary);border-color:var(--primary)}
+.timerActions{margin:18px 0 5px}
+.timerActions button{flex:1}
+.timerActions .btn{flex:1.7}
+.timerFoot label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mut);cursor:pointer;min-height:42px}
+.timerFoot input{min-width:0;width:16px;height:16px;accent-color:var(--primary);margin:0}
+#minimize{margin-left:auto}
+@media(max-width:1020px){
+ body:not([data-page=home]) .brand span{display:none}
+ body:not([data-page=home]) nav i{display:none}
+ body:not([data-page=home]) .bar{gap:20px}
+ body:not([data-page=home]) nav button{font-size:14px}
+}
+@media(max-width:810px){
+ body:not([data-page=home]) .bar{gap:12px}
+ body:not([data-page=home]) nav{gap:12px}
+ .utilities{gap:0}
+ .timeKey.timing{padding-inline:6px}
+}
+@media(max-width:760px){
+ body:not([data-page=home]){padding-bottom:35px}
+ body:not([data-page=home]) .bar{flex-wrap:wrap;gap:0;padding-top:6px}
+ body:not([data-page=home]) nav{order:3;position:static;flex-basis:100%;justify-content:flex-start;gap:clamp(10px,3vw,21px);padding:0;border:0}
+ body:not([data-page=home]) nav button{height:46px;width:auto;display:block;font-size:clamp(12px,3.55vw,15px);padding:0;letter-spacing:0;border-bottom:2px solid transparent}
+ body:not([data-page=home]) nav button.active{border-bottom-color:var(--primary)}
+ body:not([data-page=home]) nav svg{display:none}
+ body:not([data-page=home]) .brand span{display:inline}
+ .readerHead{gap:3px}
+ .readerHead .timeKey.timing{font-size:14px}
+ .readerHead .timeKey.timing svg{display:none}
+ .readerHead select{min-width:0}
+ body:has(.library) .library{padding-top:20px}
+}
+@media(max-width:630px) and (orientation:portrait){
+ body[data-page=home] header{top:12px;inset-inline:3%}
+ body[data-page=home] .bar{gap:0;justify-content:space-between}
+ body[data-page=home] nav{flex:1;justify-content:space-between}
+ body[data-page=home] nav button,body[data-page=home] #theme{width:clamp(32px,10vw,44px)}
+ body[data-page=home] .utilities{margin-left:4px;gap:2px}
+ #timerPanel{padding:13px 17px 8px}
+ #wheel{width:min(135vw,102dvh)}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #wheel{width:min(83vw,119dvh);top:55%;left:39%}
+ body[data-page=home] header{top:10px;right:2%}
+ body[data-page=home] nav button,body[data-page=home] #theme{width:35px}
+ #now{top:62px}
+ #readout{font-size:25px}
+ .caption{font-size:14px;top:73%}
+ .caption small{font-size:12px}
+ #timerPanel[open]{display:grid;width:min(620px,94vw);grid-template-columns:42% 1fr;gap:3px 18px;align-items:center;padding:10px 20px}
+ .timerHead{grid-column:1/-1}
+ .dial{grid-column:1;grid-row:2/6;width:min(100%,59dvh);min-width:160px}
+ .timerTabs,.timerActions,#shortcuts,.timerFoot{grid-column:2;margin:3px 0}
+}
+@media(max-height:460px) and (orientation:landscape){
+}
+body:not([data-page=home]) .brand{gap:10px}
+.brand::before{content:"";width:9px;height:9px;background:var(--primary);border-radius:50%}
+
+@media(min-width:761px){
+ body:not([data-page=home]) .bar{min-height:86px;width:93%}
+ body:not([data-page=home]) nav button{position:relative;border-bottom:0;font-weight:400;font-size:1rem}
+ body:not([data-page=home]) nav .active:after{content:"";position:absolute;inset:auto 0 2px;height:1px;background:var(--primary)}
+}

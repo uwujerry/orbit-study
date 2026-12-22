@@ -1,0 +1,23 @@
+#askOrbit{font:bold 16px Georgia,serif;min-width:42px;min-height:42px;color:var(--primary);border:1px solid var(--line);border-radius:50%}
+body[data-page=home] #askOrbit{background:var(--bg)}
+#lab{width:min(780px,95vw);padding:0 clamp(16px,4vw,40px) 28px;background:var(--bg);border:1px solid var(--line);overscroll-behavior:contain}
+#lab [hidden]{display:none}
+#lab .labBar,#lab .labTabs,#lab .labActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#lab .labBar{position:sticky;top:0;background:var(--bg);z-index:1;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
+#lab .labBar b{font:italic 26px Georgia,serif}
+#lab .labBar button{font-size:23px;width:42px}
+#lab .labTabs{margin:14px 0;gap:clamp(12px,4vw,32px)}
+#lab [aria-pressed=true]{color:var(--primary);border-bottom:2px solid}
+#lab p,#lab summary,#lab .labHint{font-size:15px;line-height:1.65;color:var(--mut);margin:10px 0}
+#lab label{display:block;font-weight:bold;margin-top:12px}
+#lab textarea,#lab select{display:block;color:var(--txt);border:1px solid var(--line);background:var(--card);border-radius:5px;padding:12px;font-family:inherit;font-size:16px;line-height:1.65;width:100%;resize:vertical;margin:6px 0;max-width:100%}
+#lab select{appearance:none;padding-right:35px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2L8 8L14 2' fill='none' stroke='%23798494' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+#lab .labActions button,#lab .labActions a,.labNote button{color:var(--primary);font-weight:600;font-size:15px}
+#lab .labActions .labMain{background:var(--txt);color:var(--bg);border-radius:5px;padding:8px 16px}
+#lab summary{cursor:pointer;color:var(--primary)}
+#lab section{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
+#lab .labResult,.labNote{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;padding:16px 20px;border-left:3px solid var(--primary);background:var(--card);margin:16px 0}
+#lab #labMsg{color:var(--primary);font-weight:bold}
+#lab .labRow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#lab .labRow>*{min-width:0}
+@media(max-width:560px){#lab .labRow{display:block}#lab .labTabs button{font-size:15px}#askOrbit{min-width:36px;min-height:36px}}

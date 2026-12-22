@@ -1,0 +1,51 @@
+.examHome{position:absolute;bottom:5.9%;left:var(--side);z-index:2;color:var(--primary);font-size:16px;font-weight:500;letter-spacing:.08em;border-bottom:1px solid;min-height:42px;background:var(--bg);padding:0 5px}
+.examHome:hover,.eJump:hover{color:var(--txt)}
+.eJump{color:var(--primary);margin:0 0 16px;display:flex;font-weight:500;letter-spacing:.04em}
+.exam{font-size:16px;line-height:1.8;padding-bottom:35px}
+.exam a{color:var(--primary)}
+.exam small,.eItem small{font-size:14px;color:var(--mut);font-weight:400}
+.exam .link{display:inline-flex;font-weight:500}
+.exam h3{font-size:18px;font-weight:600;letter-spacing:.025em;margin:0 0 9px}
+.exam h3 small{margin-left:12px}
+.eSummary{border-block:1px solid var(--txt);margin-top:25px;padding:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.eScore>div{font-size:clamp(60px,6.2vw,96px);font-weight:400;letter-spacing:-.04em;line-height:1.1;color:var(--primary);font-variant-numeric:tabular-nums}
+.eScore em{font-style:normal;font-size:18px;letter-spacing:.04em;margin-left:22px;color:var(--txt)}
+.eScore p{margin:10px 0 3px}
+.eBar{width:100%;display:grid;grid-template-columns:40px 1fr 46px 18px;text-align:left;gap:13px;font-weight:400}
+.eBar>span:nth-child(2){background:var(--line);height:7px}
+.eBar i{display:block;background:var(--primary);height:100%}
+.eBar b{text-align:right;font-weight:500}
+.eBar:hover,.eItem:hover,.eGradeRow:hover{color:var(--primary);background:var(--tint)}
+.eFocus{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:26px 0 18px}
+.eFocus>div{color:var(--mut);text-wrap:pretty}
+.eFocus h3{color:var(--txt)}
+.eFocus .link{display:flex}
+.eGrade{border-block:1px solid var(--line);padding:12px 0}
+.eGrade summary{color:var(--primary);cursor:pointer}
+.eAnswers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px;font-variant-numeric:tabular-nums}
+.eAnswers div{border-top:1px solid var(--line);padding:5px 0;font-size:15px}
+.eAnswers small{margin-right:10px}
+.eGrade h3{margin-top:22px}
+.eGradeRow{width:100%;font-weight:400;text-align:left;display:grid;grid-template-columns:96px 1fr 16px;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.eIndex{margin:30px 0 14px;scroll-margin-top:16px}
+.eTools,.ePick,.eDiff{display:flex;gap:8px;flex-wrap:wrap}
+.eTools{margin-bottom:18px}
+.eItem{display:grid;grid-template-columns:40px 55px 1fr auto 18px;gap:15px;text-align:left;width:100%;font-size:17px;font-weight:500;padding:13px 0;border-top:1px solid var(--line)}
+.eItem small{display:block}
+.eState{font-size:14px}
+.eItem>span:first-child{font-size:20px;color:var(--mut)}
+.ePaper{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,31%);gap:4%;align-items:start;margin-top:20px}
+.eImg{cursor:zoom-in;display:block;border:1px solid var(--line);width:100%}
+.eImg img{display:block;width:100%}
+.eSide{border-top:1px solid var(--txt);padding-top:16px;overflow-wrap:anywhere}
+.eSide textarea{font:inherit;width:100%;background:var(--card);border:1px solid var(--line);padding:8px;color:var(--txt);margin-bottom:12px}
+.eSide .btn{width:100%;margin-top:8px}
+.ePick{margin-bottom:22px}
+.ePick button{font-weight:500;border:1px solid var(--line);border-radius:4px;flex:1;min-height:46px}
+.ePick button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--bg)}
+.eModel{white-space:pre-wrap}
+.eDiff{gap:18px;margin:6px 0 14px}
+.exam .ok{background:none}
+@media(max-width:900px){.eFocus{grid-template-columns:1fr;gap:10px}.eFocus .link{display:inline-flex;margin-left:8px}.eFocus h3{margin:0}.ePaper{grid-template-columns:1fr;gap:20px}.eSide{max-width:640px;width:100%;margin:auto}.eSummary{gap:4%}}
+@media(max-width:680px){.eSummary{grid-template-columns:1fr;gap:18px}.eItem{grid-template-columns:24px 39px 1fr auto 14px;font-size:15px;gap:7px}.eItem>span:first-child{font-size:15px}.eGradeRow{grid-template-columns:75px 1fr 14px;gap:8px;font-size:14px}.eState,.eItem small{font-size:12px}.examHome{font-size:14px;bottom:6%}.eBar{min-height:36px}.eSummary{padding:14px 0}.eFocus{font-size:15px}.exam .tag{padding-right:5px}.ePractice h2{font-size:19px}.ePick{gap:5px}}
+@media(max-height:540px) and (orientation:landscape){.examHome{bottom:2%;font-size:13px;min-height:32px}}

@@ -1,0 +1,131 @@
+# HANDOFF｜星軌（Orbit Study）AI 接力協作與記憶交接檔
+
+> 這份檔案是 **Antigravity** 與 **ChatGPT**（以及其他 AI 助手 / 開發者）共用的「專案記憶與交接本」。
+> 每次換人接手時，**請先完整閱讀這份檔案**，修改完成後**務必更新「最新進度日誌」與「待辦清單」並 commit / push**。
+
+---
+
+## 1. 專案概覽
+
+- **網站名稱**：星軌｜學測自然練習室（ORBIT）
+- **GitHub Repository**：`https://github.com/uwujerry/orbit-study`
+- **GitHub Pages 預定網址**：`https://uwujerry.github.io/orbit-study/`
+- **原始 ChatGPT Site 網址**：`https://orbit-study-81-wm27.smallblackyt1013.chatgpt.site/`（已完整鏡像匯入作為基線）
+- **技術棧**：純靜態 HTML / CSS / Vanilla JavaScript（零打包工具、零框架、無後端，所有進度與設定皆儲存於瀏覽器 `localStorage`）
+- **主要語言**：繁體中文（臺灣學測自然科用語），搭配少量英文裝飾標籤（`ORBIT`、`PHYSICS`、`CHEMISTRY`、`BIOLOGY`、`EARTH SCIENCE`、`ARCHIVE`、`REVIEW`、`ANALYSIS`、`LIBRARY`）
+
+---
+
+## 2. AI 接力協作規範（Antigravity ↔ ChatGPT 互通規則）
+
+1. **開工前**：先讀 `HANDOFF.md`，確認目前架構、已知問題與上次做到哪裡。
+2. **維持原架構**：除非使用者明確要求，否則維持純靜態 HTML / CSS / JS 架構，**不要擅自改成 React / Next.js / Vite 等需要編譯的框架**，確保 GitHub Pages 可直接發布。
+3. **保護使用者作答紀錄**：**不可任意更改或刪除既有 `localStorage` key 名稱與資料結構**；若需新增欄位，必須維持舊資料向後相容（讀取時提供預設值）。
+4. **語言與內容一致性**：介面、說明與解析一律使用繁體中文（臺灣高中學測自然科慣用詞彙，例如「百帕」「飽和水氣壓」「溫鹽環流」）。
+5. **收工前交接**：每次完成改動並推送前，必須在本檔的「7. 最新進度日誌」新增一筆紀錄（日期、執行的 AI / 人、改了哪些檔案、驗證結果），並更新「8. 待辦清單」。
+6. **避免盲改基線**：重大改版前先確認需求，小修補保持 diff 最小且乾淨；修改 `.js` 後可用 `node --check <file>.js` 快速驗證語法。
+
+---
+
+## 3. 視覺與設計語言
+
+- **淺色模式（預設）**：溫潤紙質米白底色、深炭灰／墨色文字、皇家藍／鈷藍同心圓軌道圖形與重點色（搭配背景 `sky.svg` 與 `Bodoni Moda` 斜體／粗體襯線英文字體）。
+- **深色模式**：深午夜藍／炭黑背景、淺色文字，保留相同的鈷藍軌道重點色（透過 `body.dark` 切換，狀態存入 `orbitStudy81-v1.dark`）。
+- **星盤首頁（`#` / `home`）**：
+  - 同心圓軌道選單（物理、化學、生物、地科、全部題庫、複習清單、學習分析、圖書館）
+  - 中央藍色主圓鈕（`開始練習` 四科混合 · 10 題；有未完成回合時變為`繼續練習`）
+  - 即時時鐘與日期（點擊可開啟全域讀書計時器）
+  - 左下角錯題本捷徑（天然災害錯題本、海洋錯題本、113 自然錯題本）
+  - 右下角練習進度計數（`xx / 81`）
+- **內頁版型**：置頂導覽列（`Orbit` 回首頁、`00 星盤首頁`、`01 全部題庫`、`02 複習清單`、`03 學習分析`、`04 圖書館`、計時器按鈕、深淺色切換按鈕），搭配清爽的單欄或「側欄目錄 + 主內文」排版。
+
+---
+
+## 4. 檔案架構總覽
+
+### 核心頁面與樣式
+- `index.html`：單頁應用入口（已移除原 `chatgpt.site` 的 Cloudflare 注入監控腳本）
+- `style.css`：全站基礎樣式、紙質底紋、主題色、字型（載入 `fonts/` 與 `sky.svg`）
+- `library.css`：環形書架與原頁閱讀器樣式
+- `timer.css`：全域讀書計時器彈窗樣式
+- `exam.css`：113 學測自然錯題本樣式
+- `ocean.css`：海洋錯題本與通用練習本樣式
+- `atlas.css`：學測地科筆記圖鑑樣式
+- `lab.css`：地科筆記章節「自訂筆記卡／AI 共讀」樣式
+
+### JavaScript 模組（依 `index.html` 載入順序）
+- `data.js`：主題庫 81 題資料（物理 23、化學 22、生物 28、地科 8，含 4 題 `manual` 自我核對題與 `figure/` 圖片參照）
+- `art.js`：SVG 圖示與視覺裝飾元件
+- `orbit.js`：星盤首頁（同心圓軌道、時鐘、進度讀數、錯題本捷徑）
+- `library.js`：圖書館環形書架與 34 頁原筆記閱讀器（`note/1.jpg`–`note/34.jpg`）
+- `timer.js`：全域讀書計時器（倒數／碼錶、響鈴、跨分頁同步）
+- `exam.js`：113 學測自然錯題本（28 題、`gsat113/` 原卷與手寫原答、計分邏輯）
+- `ocean.js`：海洋錯題本 & 錯題本產生器 `makeWorkbook`
+- `hazards.js`：天然災害錯題本（8 題、P.195–P.200、裁切題圖與 `hazards/` 手寫訂正）
+- `atlas-data.js`：學測地科筆記內容資料（含 215 頁講義頁碼表 `pages`）
+- `atlas-fig.js`：地科筆記 SVG 示意圖產生器
+- `atlas.js`：學測地科筆記閱讀介面與原頁縮放瀏覽（`#earth`、`#earth/<idx>`）
+- `app.js`：核心路由（hash / view 切換）、主題庫篩選與練習流程、間隔複習與統計分析
+- `lab.js`：地科筆記單章延伸筆記卡（`#earth/<idx>`，含複製提示詞與本機卡片儲存）
+
+### 靜態資源目錄
+- `sky.svg`：背景星空紋理
+- `fonts/`：`bodoni-moda-latin-400-italic.woff2`、`bodoni-moda-latin-700-normal.woff2`
+- `figure/`：主題庫配圖（`P*.jpg`、`C*.jpg`、`B*.jpg`、`E*.jpg`、`family.svg`）
+- `note/`：34 頁原始手寫筆記（`1.jpg`–`34.jpg`，不補零）
+- `atlas/`：215 頁地科講義掃描圖（`001.webp`–`215.webp`，三位數補零）
+- `sea/`：海洋訂正掃描圖（`1136.webp`–`1143.webp`）
+- `hazards/`：天然災害訂正掃描圖（`1144.webp`–`1148.webp`）
+- `gsat113/`：113 學測自然錯題原卷 `{n}.png` 與手寫原答 `ink{n}.png`
+
+### 專案管理檔
+- `HANDOFF.md`：本交接記憶檔
+- `README.md`：專案簡介與本機預覽說明
+- `.nojekyll`：停用 GitHub Pages 的 Jekyll 處理，確保靜態資源原樣提供
+- `.gitignore`：排除系統暫存檔
+
+---
+
+## 5. 資料結構與記憶／間隔複習模型（Memory / SRS Model）
+
+所有狀態都存在使用者瀏覽器的 `localStorage`，改動時請務必維持相容性：
+
+| `localStorage` Key | 所屬模組 | 資料結構與規則 |
+| --- | --- | --- |
+| `orbitStudy81-v1` | `app.js` | `{ hist: [], stars: [], run: null, dark: false }`。`hist` 每筆含 `{ id, ans, conf, day, sec, ok, step, due, reason }`。<br>**間隔複習規則**：當 `ok !== false && conf === '確定'` 時，`step` 往前推進（上限 4，同一天重複答對不重複跳階），複習間隔為 `[1, 1, 3, 7]` 天；`step === 4` 時設為 `due: null`（視同已熟練）；否則（答錯或不確定／猜）重設 `step = 0`、`due = day() + 1`。<br>**正確率計算**：以每次整題全對為準，排除 4 題自我核對題（`manual`）。 |
+| `orbitStudy.timer.v1` | `timer.js` | 儲存倒數／碼錶狀態、preset 與響鈴設定；透過 `storage` 事件在多分頁間即時同步。 |
+| `orbit-113-logs-v1` | `exam.js` | 113 學測自然 28 題重練紀錄與得分計算（含單／多選部分給分與非選題評分）。 |
+| `orbit.sea.1221.v1` | `ocean.js` | `{ logs: {}, skip: [] }`。`due` 判斷：`!last?.ok \|\| last.conf !== '確定' \|\| last.due <= day()`。 |
+| `orbit.hazards.v1` | `hazards.js` | 與 `ocean.js` 共用 `makeWorkbook` 邏輯，結構同為 `{ logs: {}, skip: [] }`。 |
+| `orbit:extra:<chapterIdx>` | `lab.js` | 學測地科筆記各章（`#earth/<idx>`）的使用者自訂隨堂筆記卡陣列。 |
+
+---
+
+## 6. 已知小問題（初次健檢發現，尚未修改以保留原始基線）
+
+1. **缺少 `favicon.ico`**：瀏覽器 console 會出現 `/favicon.ico` 404 錯誤。
+2. **首頁軌道文字微裁切**：在 `1280×712` 視窗寬度下，星盤左下角外圈標籤 `05 ARCHIVE 全部題庫` 的最後一個字「庫」略微被裁切。
+3. **圖書館縮圖載入延遲**：在「全部縮圖 · 34 頁」剛打開時，前 5 頁縮圖短暫顯示空白框（點開原頁閱讀器則可正常載入 `note/1.jpg`）。
+4. **無障礙名稱檢查**：內頁上方導覽列前四個分頁按鈕（`00`–`03`）在輔助工具／ARIA 樹中的名稱暴露情況可再確認補強（`04 圖書館` 已正確暴露）。
+
+---
+
+## 7. 最新進度日誌
+
+### 2026-12-22｜Antigravity（初次匯入）
+- **動作**：建立公開 GitHub Repo `uwujerry/orbit-study`，從 `https://orbit-study-81-wm27.smallblackyt1013.chatgpt.site/` 完整鏡像所有 HTML、CSS、JS、字型、SVG、配圖與掃描筆記，移除原網站由 Cloudflare 注入的 `/cdn-cgi/` 監控腳本。
+- **新增檔案**：`HANDOFF.md`、`README.md`、`.gitignore`、`.nojekyll`。
+- **程式碼改動**：無功能／樣式修改（保留純淨基線供後續 Antigravity 與 ChatGPT 接力開發）。
+- **驗證**：通過 `index.html` 清理檢查、全部 `.js` 檔 `node --check` 語法檢查、檔案完整性檢查。
+
+---
+
+## 8. 待辦清單 / 下一步想法
+
+- [ ] 補上網站圖示（`favicon.svg` / `favicon.ico`），消除 console 404
+- [ ] 修正 `1280×712` 首頁星盤左下角 `05 ARCHIVE 全部題庫` 文字微裁切問題
+- [ ] 優化圖書館「全部縮圖 · 34 頁」前 5 頁縮圖顯示與載入體驗
+- [ ] 檢查並補強內頁導覽列按鈕的無障礙名稱（`aria-label`）
+- [ ] 新增 `localStorage` 學習進度匯出／匯入 JSON 備份功能（換裝置或清快取不遺失紀錄）
+- [ ] 擴充地科題庫（目前主庫僅 8 題，相較物理 23、化學 22、生物 28 較少）
+- [ ] 確認並設定 `lab.js` 中外部 AI 連結／「複製給 Codex」提示詞是否要調整為通用版本（同時支援 ChatGPT 與 Antigravity）
