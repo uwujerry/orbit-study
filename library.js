@@ -81,10 +81,10 @@ function libSeed(s) {
 }
 
 function libPerson(x, y, s = 1, flip = false) {
-  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${flip ? -s : s} ${s})" pointer-events="none" aria-hidden="true">
+  return `<g class="libWalker" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${flip ? -s : s} ${s})" pointer-events="none" aria-hidden="true">
     <circle cx="0" cy="-12.2" r="1.55" fill="var(--lib-gold-hi)"/>
     <path d="M-2.2 -9.8 Q0 -10.4 2.2 -9.8 L3.1 -2.2 Q0 -1.2 -3.1 -2.2Z" fill="#14131c" stroke="var(--lib-gold)" stroke-width=".65"/>
-    <path d="M-1.2 -2.2V0M1.2 -2.2V0" stroke="var(--lib-gold-hi)" stroke-width=".75"/>
+    <path class="feet" d="M-1.2 -2.2V0M1.2 -2.2V0" stroke="var(--lib-gold-hi)" stroke-width=".75"/>
   </g>`
 }
 
@@ -159,19 +159,13 @@ function dome() {
     fgOrbits += `<path d="${libArc(rx, ry, cy, fgStart, fgEnd)}" fill="none" stroke="var(--lib-gold)" stroke-width=".95" opacity="${(0.48 + i * 0.05).toFixed(2)}"/>`
     fgOrbits += `<path d="${libArc(rx - 10, ry - 5, cy, fgStart + 0.04, fgEnd - 0.06)}" fill="none" stroke="var(--txt)" stroke-width=".6" stroke-dasharray="1.3 6.5" opacity=".25"/>`
 
-    // Shimmering gold orbital beads denser around bottom foreground
+    // Spread the planets around the full ellipse, including its hidden back arc.
     const beadCount = 28 + (4 - i) * 3
     for (let k = 0; k < beadCount; k++) {
-      const u = rnd()
-      const biased = u < 0.55
-        ? 0.5 + (rnd() - 0.5) * 0.42
-        : u
-      const ang = fgStart + biased * (fgEnd - fgStart)
+      const ang = fgStart + ((k + rnd() * .85) / beadCount) * 2 * Math.PI
       const [bx, by] = libPt(rx, ry, cy, ang)
-      const br = ang > Math.PI * 2.3 && ang < Math.PI * 2.72
-        ? 1.8 + rnd() * 1.9
-        : 1.0 + rnd() * 1.7
-      fgOrbits += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(2)}" fill="url(#lib-goldGrad)" opacity="${(0.55 + rnd() * 0.45).toFixed(2)}"/>`
+      const br = k % 9 === 0 ? 4.1 : 1.25 + rnd() * 1.45
+      fgOrbits += `<circle class="orbitDot" data-row="${i}" data-angle="${ang}" opacity="${ang > fgEnd ? 0 : 1}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(2)}" fill="${k % 9 === 0 ? '#596fff' : '#394ad9'}" stroke="#dcdfff" stroke-width=".34"/>`
     }
 
     // Built gallery ribbons
@@ -242,7 +236,7 @@ function dome() {
     }
 
 
-    rows += `<g class="tier${isGoldTier ? ' tierGold' : ''}" style="--i:${i}" data-rx="${rx}" data-ry="${ry}" data-cy="${cy}" data-start="${spanStart}" data-end="${spanEnd}">
+    rows += `<g class="tier${isGoldTier ? ' tierGold' : ''}" style="--i:${i}" data-rx="${rx}" data-ry="${ry}" data-cy="${cy}" data-edge="${aR}">
       <path class="shelfGap" d="${niche}" fill="var(--lib-niche)" stroke="none" stroke-width=".8"/>
       <path class="slabClick" role="button" tabindex="0" aria-label="開啟${t.name}書目" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();openCatalog('${t.id}')}" d="${slab}" fill="${isGoldTier ? 'url(#lib-goldGrad)' : 'var(--lib-slab)'}" stroke="${isGoldTier ? '#0c0c11' : 'none'}" stroke-width="1" onclick="openCatalog('${t.id}')"/>
       <path d="${floor}" fill="${'#19191e'}" stroke="none" stroke-width=".65" pointer-events="none"/>
@@ -284,7 +278,7 @@ function leaveBook() {
 function peek(el, key) {
   const lab = $('#bookLabel')
   const item = libMetaMap.get(key)
-  if (!lab || !item || el.closest('.turning')) return
+  if (!lab || !item) return
   clearTimeout(shelfCloseTimer)
   const tier = libTiers().find(t => t.id === item.tierId)
   const entries = tier.items.filter(it => !item.unit || it.unit === item.unit)
@@ -385,20 +379,45 @@ function openCatalogItem(kind, num, s = '') {
   }
 }
 
-function positionBooks(hall) {
+// The shelves stay fixed. Only the foreground arcs and gallery paths carry motion.
+function galleryMotion(hall) {
   const rows = Array.from(hall.querySelectorAll('.tier'), row => {
-    const { rx, ry, cy, start, end } = row.dataset
-    const books = Array.from(row.querySelectorAll('.volume'))
-    return { rx: +rx, ry: +ry, cy: +cy, start: +start, span: end - start, books }
+    const { rx, ry, cy, edge } = row.dataset
+    return { rx:+rx, ry:+ry, cy:+cy, edge:+edge }
   })
-  return phase => {
-    for (const { rx, ry, cy, start, span, books } of rows) {
-      books.forEach((book, i) => {
-        const u = ((i + 0.5) / books.length + phase % 1 + 1) % 1
-        const [x, y] = libPt(rx, ry, cy, start + span * u)
-        book.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')')
-      })
+  const dots = Array.from(hall.querySelectorAll('.orbitDot'), node => {
+    const index = +node.dataset.row
+    const {rx, ry, cy, edge} = rows[index]
+    const span = 3 * Math.PI - edge
+    const start = +node.dataset.angle - edge
+    const speed = .039 * Math.pow(760 / rx, 1.5)
+    return time => {
+      const phase = (start + time * speed) % (2 * Math.PI)
+      const visibility = Math.max(0, Math.min(1,phase * 16,(span-phase) * 16))
+      node.style.opacity = visibility
+      if (!visibility) return
+      const a = edge + phase
+      node.cx.baseVal.value = LIB_CX + rx * Math.cos(a)
+      node.cy.baseVal.value = cy + ry * Math.sin(a)
     }
+  })
+  const walkers = Array.from(hall.querySelectorAll('.libWalker'), (node, i) => {
+    const {rx,ry,cy} = node.closest('.tier').dataset
+    const translate = node.transform.baseVal.getItem(0)
+    const origin = 2 * Math.PI - Math.acos((translate.matrix.e - LIB_CX) / rx)
+    const feet = node.querySelector('.feet')
+    return time => {
+      const swing = time * (.135 + i * .009)
+      const a = origin + (i % 2 ? -1 : 1) * .18 * Math.sin(swing)
+      const stride = Math.sin((a - origin) * rx * .53)
+      const [x,y] = libPt(+rx,+ry,+cy,a,-40)
+      translate.setTranslate(x, y - .48 * Math.abs(stride))
+      feet.setAttribute('d', 'M-1 -2l' + (-stride*1.45) + ' 2M1 -2l' + (stride*1.45) + ' 2')
+    }
+  })
+  return time => {
+    dots.forEach(draw => draw(time))
+    walkers.forEach(draw => draw(time))
   }
 }
 
@@ -407,7 +426,7 @@ function setupShelf(hall) {
   hall.querySelectorAll('.shelfGap').forEach((gap, row) => {
     const books = [...gap.parentNode.querySelectorAll('.volume')]
     gap.addEventListener('pointermove', e => {
-      if (drag || e.pointerType === 'touch') return
+      if (e.pointerType === 'touch') return
       const lab = $('#bookLabel')
       const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(hall.getScreenCTM().inverse())
       let nearest = 0, distance = Infinity
@@ -427,17 +446,18 @@ function setupShelf(hall) {
     })
     gap.addEventListener('pointerleave', leaveBook)
   })
-  const draw = positionBooks(hall)
-  let phase = 0, drag = null, moved = false
+  const draw = galleryMotion(hall)
+  let elapsed = 0
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const dial = hall.querySelector('.libDais')
-  let paused = motion.matches, holdUntil = 0, last = performance.now()
+  let paused = motion.matches, last = performance.now()
   function toggleMotion(next) {
     paused = next
-    dial.setAttribute('aria-label', paused ? '開始旋轉書架' : '暫停旋轉書架')
+    dial.setAttribute('aria-label', paused ? '開始軌道與行人動畫' : '暫停軌道與行人動畫')
     dial.querySelector('title').textContent = dial.getAttribute('aria-label')
     hall.classList.toggle('paused', paused)
   }
+  draw(0)
   toggleMotion(paused)
   dial.addEventListener('click', () => toggleMotion(!paused))
   dial.addEventListener('keydown', e => {
@@ -452,56 +472,11 @@ function setupShelf(hall) {
     if (now - last < 30) return
     const dt = Math.min(50, now - last)
     last = now
-    if (!$("#bookLabel")?.hidden || paused || drag || now < holdUntil || !hall.clientWidth ||
-        document.querySelector('dialog[open]') ||
-        hall.querySelector('.tier:hover, .tier:focus-within')) return
-    phase = (phase + dt / 125000) % 1
-    draw(phase)
+    if (paused || !hall.clientWidth || document.querySelector('dialog[open]')) return
+    elapsed += dt / 1000
+    draw(elapsed)
   }
   requestAnimationFrame(tick)
-  hall.addEventListener('wheel', e => {
-    if (e.ctrlKey || e.metaKey) return
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
-    e.preventDefault()
-    unpeek()
-    phase += Math.max(-100, Math.min(100, delta * (e.deltaMode ? 16 : 1))) / 3200
-    draw(phase)
-    holdUntil = performance.now() + 1400
-  }, { passive: false })
-  hall.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0) return
-    moved = false
-    e.target.setPointerCapture(e.pointerId)
-    drag = { id: e.pointerId, x: e.clientX, phase, width: hall.getBoundingClientRect().width }
-  })
-  hall.addEventListener('pointermove', e => {
-    if (!drag || e.pointerId !== drag.id) return
-    const dx = e.clientX - drag.x
-    if (!moved && Math.abs(dx) < 7) return
-    if (!moved) {
-      moved = true
-      hall.setPointerCapture(e.pointerId)
-      hall.classList.add('turning')
-      unpeek()
-    }
-    phase = drag.phase + dx / drag.width
-    draw(phase)
-  })
-  function stop(e) {
-    if (drag?.id !== e.pointerId || (e.type === 'lostpointercapture' && e.target !== hall)) return
-    holdUntil = performance.now() + 1800
-    drag = null
-    hall.classList.remove('turning')
-  }
-  hall.addEventListener('pointerup', stop)
-  hall.addEventListener('pointercancel', stop)
-  hall.addEventListener('lostpointercapture', stop)
-  hall.addEventListener('click', e => {
-    if (moved && e.detail) {
-      e.preventDefault()
-      e.stopPropagation()
-    }
-  }, true)
 }
 
 function notes() {

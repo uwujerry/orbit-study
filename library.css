@@ -579,8 +579,8 @@ body:has(.reader[open]) { overflow: hidden; }
   .readerFoot span { font-size: 13px; }
 }
 
-.hall { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; }
-.hall.turning, .hall.turning * { cursor: grabbing; }
+.hall { user-select:none; -webkit-user-select:none }
+.orbitDot { pointer-events:none }
 .hall .libDais { cursor: pointer; }
 .hall.paused .armillaryRing { animation-play-state: paused; }
 
