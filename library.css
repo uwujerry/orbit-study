@@ -124,35 +124,14 @@ body[data-page=notes]:has(.library) main {
   text-transform: uppercase;
 }
 
-.shelfTitle,
 .volume {
   cursor: pointer;
   outline: none;
 }
-.shelfTitle text {
-  font-size: 20px;
-  letter-spacing: 0.08em;
-  font-weight: 500;
-  fill: var(--txt);
-  paint-order: stroke;
-  stroke: #0b0b10;
-  stroke-width: 6px;
-  stroke-linejoin: round;
-}
-.shelfTitle .tierRoman {
-  font-style: italic;
-  font-family: "Bodoni Moda", var(--serif);
-  fill: var(--lib-gold-hi);
-}
-.shelfTitle:hover text,
-.shelfTitle:focus-visible text {
-  fill: var(--lib-gold-hi);
-}
-.shelfCount {
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  fill: var(--mut);
-  font-weight: 400;
+.slabClick:focus-visible {
+  outline: none;
+  stroke: var(--lib-gold-hi);
+  stroke-width: 3;
 }
 
 .volume .spine {

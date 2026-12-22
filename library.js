@@ -245,27 +245,20 @@ function dome() {
       people += libPerson(p4x, p4y, 1.05) + libPerson(p5x, p5y, 1.02, true)
     }
 
-    // Subtle right-end clickable Roman numeral tier badge inside upper margin
-    const [tx, ty] = libPt(rx, ry, cy, aR - 0.03, -51)
 
     rows += `<g class="tier${isGoldTier ? ' tierGold' : ''}" style="--i:${i}">
       <path d="${niche}" fill="var(--lib-niche)" stroke="rgba(217,180,82,.35)" stroke-width=".8"/>
-      <path class="slabClick" d="${slab}" fill="${isGoldTier ? 'url(#lib-goldGrad)' : 'var(--lib-slab)'}" stroke="${isGoldTier ? '#0c0c11' : 'rgba(217,180,82,.55)'}" stroke-width="1" onclick="openCatalog('${t.id}')"/>
+      <path class="slabClick" role="button" tabindex="0" aria-label="開啟${t.name}書目" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();openCatalog('${t.id}')}" d="${slab}" fill="${isGoldTier ? 'url(#lib-goldGrad)' : 'var(--lib-slab)'}" stroke="${isGoldTier ? '#0c0c11' : 'rgba(217,180,82,.55)'}" stroke-width="1" onclick="openCatalog('${t.id}')"/>
       ${i === 0 ? `<path d="${libArc(rx, ry, cy, aL, aR, -64)}" fill="none" stroke="url(#lib-goldGrad)" stroke-width="3.6" pointer-events="none"/>` : ''}
       ${isGoldTier ? `<path d="${libArc(rx, ry, cy, aL, aR, -61)}" fill="none" stroke="rgba(255,244,210,.55)" stroke-width=".85" pointer-events="none"/>` : ''}
       <path d="${floor}" fill="${isGoldTier ? '#8a661b' : '#111018'}" stroke="rgba(217,180,82,.42)" stroke-width=".65" pointer-events="none"/>
       <g pointer-events="none">${filler}</g>
       ${interactive}
       ${people}
-      <g class="shelfTitle" role="button" tabindex="0" aria-label="開啟${t.name}書目" transform="translate(${(tx + 44).toFixed(1)} ${ty.toFixed(1)})" onclick="openCatalog('${t.id}')" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();openCatalog('${t.id}')}">
-        <line x1="-34" y1="0" x2="0" y2="0" stroke="var(--lib-gold)" stroke-width=".85" opacity=".78"/>
-        <circle cx="-34" cy="0" r="2.2" fill="url(#lib-goldGrad)"/>
-        <text x="6" y="4"><tspan class="tierRoman">${t.roman}</tspan>　${t.name}<tspan dx="6" class="shelfCount">${t.unitLabel}</tspan></text>
-      </g>
     </g>`
   }
 
-  return `<svg class="hall" viewBox="-88 0 1610 770" role="group" aria-label="黑金古典環形圖書館">
+  return `<svg class="hall" viewBox="-185 0 1610 770" role="group" aria-label="黑金古典環形圖書館">
     <defs>
       <linearGradient id="lib-goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#f7e2a0"/>
