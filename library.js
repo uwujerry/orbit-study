@@ -89,7 +89,7 @@ function libPerson(x, y, s = 1, flip = false) {
 }
 
 function telescope() {
-  return `<g class="libDais" transform="translate(${LIB_CX} 568)">
+  return `<g class="libDais" role="button" tabindex="0" transform="translate(${LIB_CX} 568)"><title></title><ellipse rx="97" ry="100" cy="-90" fill="transparent"/>
     <ellipse rx="238" ry="118" cy="6" fill="url(#lib-stageGlow)" pointer-events="none"/>
     <ellipse rx="164" ry="75" cy="30" fill="#060609" stroke="var(--lib-gold-lo)" stroke-width=".9"/>
     <path d="M-162 0V28 A162 74 0 0 0 162 28 V0Z" fill="#111018" stroke="url(#lib-goldRim)" stroke-width="1.4"/>
@@ -246,7 +246,7 @@ function dome() {
     }
 
 
-    rows += `<g class="tier${isGoldTier ? ' tierGold' : ''}" style="--i:${i}">
+    rows += `<g class="tier${isGoldTier ? ' tierGold' : ''}" style="--i:${i}" data-rx="${rx}" data-ry="${ry}" data-cy="${cy}" data-start="${spanStart}" data-end="${spanEnd}">
       <path d="${niche}" fill="var(--lib-niche)" stroke="rgba(217,180,82,.35)" stroke-width=".8"/>
       <path class="slabClick" role="button" tabindex="0" aria-label="開啟${t.name}書目" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();openCatalog('${t.id}')}" d="${slab}" fill="${isGoldTier ? 'url(#lib-goldGrad)' : 'var(--lib-slab)'}" stroke="${isGoldTier ? '#0c0c11' : 'rgba(217,180,82,.55)'}" stroke-width="1" onclick="openCatalog('${t.id}')"/>
       ${i === 0 ? `<path d="${libArc(rx, ry, cy, aL, aR, -64)}" fill="none" stroke="url(#lib-goldGrad)" stroke-width="3.6" pointer-events="none"/>` : ''}
@@ -378,6 +378,101 @@ function openCatalogItem(kind, num, s = '') {
   }
 }
 
+function positionBooks(hall) {
+  const rows = Array.from(hall.querySelectorAll('.tier'), row => {
+    const { rx, ry, cy, start, end } = row.dataset
+    const books = Array.from(row.querySelectorAll('.volume'))
+    return { rx: +rx, ry: +ry, cy: +cy, start: +start, span: end - start, books }
+  })
+  return phase => {
+    for (const { rx, ry, cy, start, span, books } of rows) {
+      books.forEach((book, i) => {
+        const u = ((i + 0.5) / books.length + phase % 1 + 1) % 1
+        const [x, y] = libPt(rx, ry, cy, start + span * u)
+        book.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')')
+      })
+    }
+  }
+}
+
+function setupShelf(hall) {
+  const draw = positionBooks(hall)
+  let phase = 0, drag = null, moved = false
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const dial = hall.querySelector('.libDais')
+  let paused = motion.matches, holdUntil = 0, last = performance.now()
+  function toggleMotion(next) {
+    paused = next
+    dial.setAttribute('aria-label', paused ? '開始旋轉書架' : '暫停旋轉書架')
+    dial.querySelector('title').textContent = dial.getAttribute('aria-label')
+    hall.classList.toggle('paused', paused)
+  }
+  toggleMotion(paused)
+  dial.addEventListener('click', () => toggleMotion(!paused))
+  dial.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      toggleMotion(!paused)
+    }
+  })
+  function tick(now) {
+    if (!hall.isConnected) return
+    requestAnimationFrame(tick)
+    if (now - last < 30) return
+    const dt = Math.min(50, now - last)
+    last = now
+    if (paused || drag || now < holdUntil || !hall.clientWidth ||
+        document.querySelector('dialog[open]') ||
+        hall.querySelector('.tier:hover, .tier:focus-within')) return
+    phase = (phase + dt / 125000) % 1
+    draw(phase)
+  }
+  requestAnimationFrame(tick)
+  hall.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) return
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+    e.preventDefault()
+    unpeek()
+    phase += Math.max(-100, Math.min(100, delta * (e.deltaMode ? 16 : 1))) / 3200
+    draw(phase)
+    holdUntil = performance.now() + 1400
+  }, { passive: false })
+  hall.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return
+    moved = false
+    e.target.setPointerCapture(e.pointerId)
+    drag = { id: e.pointerId, x: e.clientX, phase, width: hall.getBoundingClientRect().width }
+  })
+  hall.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return
+    const dx = e.clientX - drag.x
+    if (!moved && Math.abs(dx) < 7) return
+    if (!moved) {
+      moved = true
+      hall.setPointerCapture(e.pointerId)
+      hall.classList.add('turning')
+      unpeek()
+    }
+    phase = drag.phase + dx / drag.width
+    draw(phase)
+  })
+  function stop(e) {
+    if (drag?.id !== e.pointerId || (e.type === 'lostpointercapture' && e.target !== hall)) return
+    holdUntil = performance.now() + 1800
+    drag = null
+    hall.classList.remove('turning')
+  }
+  hall.addEventListener('pointerup', stop)
+  hall.addEventListener('pointercancel', stop)
+  hall.addEventListener('lostpointercapture', stop)
+  hall.addEventListener('click', e => {
+    if (moved && e.detail) {
+      e.preventDefault()
+      e.stopPropagation()
+    }
+  }, true)
+}
+
 function notes() {
   const last = db.shelf
   app.innerHTML = `<section class="library">
@@ -398,6 +493,7 @@ function notes() {
       `).join('')}
     </div>
   </section>`
+  setupShelf(app.querySelector(".hall"))
   paperSky()
 }
 
