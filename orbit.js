@@ -8,23 +8,27 @@ function updateClock(){
   el.innerHTML=pad(d.getHours())+':'+pad(d.getMinutes())+'<span>'+d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase()+' · '+pad(d.getDate())+' '+d.toLocaleDateString('en-GB',{month:'short'}).toUpperCase()+'</span>'
 }
 setInterval(updateClock,5000)
+const orbitTouch = matchMedia('(any-pointer: coarse)')
 function paperSky(){
   const sky=document.querySelector('#sky')
   if(!sky)return
-  const w=sky.clientWidth,h=sky.clientHeight,dpr=Math.min(2,devicePixelRatio)
+  const w=sky.clientWidth,h=sky.clientHeight,dpr=Math.min(orbitTouch.matches ? 1.25 : 2,devicePixelRatio)
+  const key=[w,h,dpr,document.body.classList.contains('dark')].join('/')
+  if(sky.dataset.rendered===key)return
+  sky.dataset.rendered=key
   sky.width=w*dpr;sky.height=h*dpr
   const c=sky.getContext('2d')
   c.scale(dpr,dpr)
-  const styles=getComputedStyle(document.body),ink=styles.color,blue=styles.getPropertyValue('--primary')
+  const styles=getComputedStyle(sky),ink=styles.color,blue=styles.getPropertyValue('--primary')
   let s=617
   function rand(){s=48271*s%2147483647;return s/2147483647}
   function scatter(){return rand()+rand()+rand()+rand()-2}
   function dot(x,y,r,alpha,col){
     c.fillStyle=col;c.globalAlpha=alpha;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()
   }
-  for(let i=0;i<w*h/620;i++)dot(rand()*w,rand()*h,.23+rand()**5*1.3,.16+rand()*.72,rand()<.965?ink:blue)
+  for(let i=0;i<w*h/(orbitTouch.matches?930:620);i++)dot(rand()*w,rand()*h,.23+rand()**5*1.3,.16+rand()*.72,rand()<.965?ink:blue)
   const small=w<720||h>w
-  for(let j=0;j<(small?3400:6600);j++){
+  for(let j=0;j<(orbitTouch.matches?2200:small?3400:6600);j++){
     const t=rand(),u=(t-.43),belt=rand()<.25?1:0
     const z=(h*.115*(1-t)+10)*(belt?.39:1)*scatter()
     const x=w*(.45+.75*t-.18*u*u)+z+(belt?28:0)
@@ -45,7 +49,8 @@ function core(){
   for(let j=0;j<6;j++){
     const r=72+j*13
     let particles=''
-    for(let k=0;k<19+j*2;k++)particles+=planet(r,k*2*Math.PI/(19+j*2)+j*.7,k%7===1?2.8:k%4===0?2:1.15)
+    const count=orbitTouch.matches?12+j:19+j*2
+    for(let k=0;k<count;k++)particles+=planet(r,k*2*Math.PI/count+j*.7,k%7===1?2.8:k%4===0?2:1.15)
     lines+='<ellipse rx="'+r+'" ry="'+r*.88+'" stroke="var(--paper)" opacity=".68" stroke-width=".68" fill="none"/><g transform="scale(1 .88)"><g class="drift" style="--duration:'+(48+j*10)+'s;animation-direction:'+(j%2?'reverse':'normal')+'"><g transform="scale(1 1.13636)">'+particles+'</g></g></g>'
   }
   return '<ellipse rx="146" ry="128.5" fill="var(--blue)"/><g fill="var(--paper)">'+lines+'<ellipse rx="57" ry="50"/></g><g fill="var(--blue)"><path d="M-11 -17 Q-15 -19 -15 -13V13 Q-15 19 -10 16 L16 3 Q22 0 16 -3Z"/><path d="M24 -27l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></g>'
@@ -117,4 +122,11 @@ function landing(){
   </section>`
 }
 let resizeJob
-addEventListener('resize',()=>{cancelAnimationFrame(resizeJob);resizeJob=requestAnimationFrame(buildWheel)})
+addEventListener('resize',()=>{
+  clearTimeout(resizeJob)
+  resizeJob=setTimeout(()=>{
+    const wheel=document.querySelector('#wheel')
+    if(wheel && wheel.classList.contains('compact')!==(wheel.clientWidth<780))buildWheel()
+    else paperSky()
+  },orbitTouch.matches?120:50)
+})
