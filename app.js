@@ -15,6 +15,8 @@ function head(){
 const latest=q=>db.hist.findLast(h=>h.id===q.id),done=q=>!!latest(q),miss=q=>latest(q)?.ok===false,weak=q=>done(q)&&latest(q).conf!=='確定',star=q=>db.stars.includes(q.id),due=q=>latest(q)?.due!=null&&latest(q).due<=day(),practice=q=>miss(q)||weak(q)||due(q),cnt=(l,fn)=>l.filter(fn).length,sub=s=>Q.filter(q=>q.s===s),rate=l=>{const h=l.filter(x=>typeof x.ok==='boolean');return h.length?Math.round(100*cnt(h,x=>x.ok)/h.length)+'%':'—'},pct=l=>Math.round(cnt(l,done)*100/l.length),tag=q=>'<span class="tag '+q.s+'">'+subjects[q.s]+'</span>',track=p=>'<div class="track"><div style="width:'+p+'%"></div></div>',esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),text=q=>q.stem.split('<table')[0].replace(/<[^>]+>/g,'')
 function go(v,s='',m=''){
  if(v!=='earth' && location.hash.startsWith('#earth') && v!=='notes' && v!=='ocean' && v!=='exam')history.replaceState(null,'',location.pathname+location.search)
+ if(v!=='climate' && location.hash==='#climate')history.replaceState(null,'',location.pathname+location.search)
+ if(v==='climate' && location.hash!=='#climate')history.pushState(null,'','#climate')
  if(v!=='hazards' && location.hash==='#hazards')history.replaceState(null,'',location.pathname+location.search)
  if(v==='hazards' && location.hash!=='#hazards')history.pushState(null,'','#hazards')
  if(v!=='ocean' && location.hash==='#ocean')history.replaceState(null,'',location.pathname+location.search)
@@ -24,7 +26,7 @@ function go(v,s='',m=''){
  if(view==='notes' && v!=='notes' && location.hash==='#library') history.replaceState(null,'',location.pathname+location.search)
  if(v==='notes' && location.hash!=='#library')history.pushState(null,'','#library')
  const returning=v==='home' && view!=='home'
- view=v;filter=s;mode=m;term='';topic='';head();({home,overview,chart,earth:atlas.render,hazards:hazards.dashboard,ocean:ocean.dashboard,exam:exam113.dashboard,notes,review:bank,book:bank,quiz,summary})[v]();window.scrollTo(0,0)
+ view=v;filter=s;mode=m;term='';topic='';head();({home,overview,chart,earth:atlas.render,climate:climate.dashboard,hazards:hazards.dashboard,ocean:ocean.dashboard,exam:exam113.dashboard,notes,review:bank,book:bank,quiz,summary})[v]();window.scrollTo(0,0)
  if(returning) $('.skyPage').classList.add('returning')
 }
 function shuffle(l){let a=l.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -43,7 +45,7 @@ app.innerHTML=`<section id="details">
 <div class="row sec"><h2>${focus.length?'優先複習':'建議先練'}</h2><button class="link" onclick="start(['${rec.map(q=>q.id).join("','")}'].map(qBy),'重點練習')">${icon('play')} 練習這 ${rec.length} 題</button></div>
 <div class="panel list">${rec.map(q=>`<button class="item" onclick="single('${q.id}')">${tag(q)}<span class="grow clip"><b>${q.t}</b>　<small>${q.id}</small></span><small class="hide">原筆記第 ${q.p} 頁 · 第 ${q.q} 題</small><span class="pill">${focus.length?statusOf(q):q.m===1?'單選':'選 '+q.m+' 項'}</span></button>`).join('')}</div><p class="hint spacer">收錄你筆記中的 81 題，含同題組題目。作答紀錄僅儲存在這個瀏覽器。</p></section>`}
 function statusOf(q){return !done(q)?'未作答':miss(q)?'答錯':weak(q)?latest(q).conf:due(q)?'已到期':q.manual?'已核對':'答對'}
-const examJump=`<a class="eJump" href="#hazards">12.22　／　地科 · 天然災害錯題本</a><a class="eJump" href="#earth">地科　／　學測地科筆記</a><button class="eJump" onclick="go('ocean')">12.21　／　地科 · 海洋錯題本 ↗</button><button class="eJump" onclick="go('exam')">113 學測自然　／　估分與錯題重練 ↗</button>`
+const examJump=`<a class="eJump" href="#climate">12.23　／　地科 · 氣候與天文錯題本</a><a class="eJump" href="#hazards">12.22　／　地科 · 天然災害錯題本</a><a class="eJump" href="#earth">地科　／　學測地科筆記</a><button class="eJump" onclick="go('ocean')">12.21　／　地科 · 海洋錯題本 ↗</button><button class="eJump" onclick="go('exam')">113 學測自然　／　估分與錯題重練 ↗</button>`
 function heading(){
  const i=Object.keys(navs).indexOf(view)
  return `<div class="pageName"><small>${sections[i]} · ${pad(i)}</small><h1>${navs[view]}</h1></div><button class="backStar" aria-label="回到星盤" onclick="go('home')">${medallion()}</button>`
@@ -110,6 +112,6 @@ function summary(){
 
 addEventListener('hashchange',()=>{
  if(modal.open)modal.close()
- go(location.hash.startsWith('#earth')?'earth':location.hash==='#hazards'?'hazards':location.hash==='#ocean'?'ocean':location.hash==='#exam113'?'exam':location.hash==='#library'?'notes':'home')
+ go(location.hash.startsWith('#earth')?'earth':location.hash==='#climate'?'climate':location.hash==='#hazards'?'hazards':location.hash==='#ocean'?'ocean':location.hash==='#exam113'?'exam':location.hash==='#library'?'notes':'home')
 })
-go(location.hash.startsWith('#earth')?'earth':location.hash==='#hazards'?'hazards':location.hash==='#ocean'?'ocean':location.hash==='#exam113'?'exam':location.hash==='#library'?'notes':'home')
+go(location.hash.startsWith('#earth')?'earth':location.hash==='#climate'?'climate':location.hash==='#hazards'?'hazards':location.hash==='#ocean'?'ocean':location.hash==='#exam113'?'exam':location.hash==='#library'?'notes':'home')

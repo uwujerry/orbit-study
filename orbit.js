@@ -119,7 +119,7 @@ function landing(){
     <text text-anchor="middle"><textPath href="#orbitTitleArc" startOffset="50%">ORBIT</textPath></text>
   </svg></h1>
   <button id="now" aria-label="開啟讀書計時器" onclick="studyTimer.open()"></button><div id="wheel"></div>
-  <div class="sHome"><button class="examHome" onclick="go('hazards')">天然災害錯題本</button><button class="examHome" onclick="go('ocean')">海洋錯題本 ↗</button><button class="examHome" onclick="go('exam')">113 自然錯題本 ↗</button></div>
+  <div class="sHome"><button class="examHome" onclick="go('climate')">氣候與天文錯題本</button><button class="examHome" onclick="go('hazards')">天然災害錯題本</button><button class="examHome" onclick="go('ocean')">海洋錯題本 ↗</button><button class="examHome" onclick="go('exam')">113 自然錯題本 ↗</button></div>
   <button id="readout"  aria-label="查看分析" onclick="go('chart')"></button>
   </section>`
 }

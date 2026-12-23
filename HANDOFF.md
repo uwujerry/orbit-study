@@ -59,13 +59,14 @@
 - `data.js`：主題庫 81 題資料（物理 23、化學 22、生物 28、地科 8，含 4 題 `manual` 自我核對題與 `figure/` 圖片參照）
 - `art.js`：SVG 圖示與視覺裝飾元件
 - `orbit.js`：星盤首頁（同心圓軌道、時鐘、進度讀數、錯題本捷徑）
-- `library.js`：五層環形圖書館（地科筆記 28 篇＋四科原筆記 34 頁、上方快捷列、渾天儀圓台、`#libCatalog` 書目彈窗與閱讀器）
+- `library.js`：五層環形圖書館（地科筆記 30 篇＋四科原筆記 34 頁、上方快捷列、渾天儀圓台、`#libCatalog` 書目彈窗與閱讀器）
 - `timer.js`：全域讀書計時器（倒數／碼錶、響鈴、跨分頁同步）
 - `exam.js`：113 學測自然錯題本（28 題、`gsat113/` 原卷與手寫原答、計分邏輯）
 - `ocean.js`：海洋錯題本 & 錯題本產生器 `makeWorkbook`
 - `hazards.js`：天然災害錯題本（8 題、P.195–P.200、裁切題圖與 `hazards/` 手寫訂正）
 - `atlas-data.js`：學測地科筆記內容資料（含 215 頁講義頁碼表 `pages`）
 - `atlas-fig.js`：地科筆記 SVG 示意圖產生器
+- `climate.js`：氣候與天文錯題本、地科筆記觸類旁通兩章及章內補充，載於 atlas-data.js 之後、atlas.js 之前。
 - `atlas.js`：學測地科筆記閱讀介面與原頁縮放瀏覽（`#earth`、`#earth/<idx>`）
 - `app.js`：核心路由（hash / view 切換）、主題庫篩選與練習流程、間隔複習與統計分析
 - `lab.js`：地科筆記單章延伸筆記卡（`#earth/<idx>`，含複製提示詞與本機卡片儲存）
@@ -101,6 +102,7 @@
 | `orbit-113-logs-v1` | `exam.js` | 113 學測自然 28 題重練紀錄與得分計算（含單／多選部分給分與非選題評分）。 |
 | `orbit.sea.1221.v1` | `ocean.js` | `{ logs: {}, skip: [] }`。`due` 判斷：`!last?.ok \|\| last.conf !== '確定' \|\| last.due <= day()`。 |
 | `orbit.hazards.v1` | `hazards.js` | 與 `ocean.js` 共用 `makeWorkbook` 邏輯，結構同為 `{ logs: {}, skip: [] }`。 |
+| `orbit.climate.v1` | `climate.js` | 共用 makeWorkbook 的 logs、skip，以頁碼-題號為鍵。確定答對排 1、3、7 天，同日不跳階，答錯或不確定立即待練。 |
 | `orbit:extra:<chapterIdx>` | `lab.js` | 學測地科筆記各章（`#earth/<idx>`）的使用者自訂隨堂筆記卡陣列。 |
 
 ---
@@ -112,6 +114,11 @@
 ---
 
 ## 7. 最新進度日誌
+
+### 2026-12-23｜ChatGPT（觸類旁通與地科複習）
+- climate.js、atlas.js：新增 #earth/32 鋒面系統、#earth/33 月相與日月食，補充季節、氣候、能量與碳循環。舊章號不變，新章以 related 取代原頁側欄。圖解為重繪 SVG，未上傳手寫照片。
+- ocean.js、app.js、orbit.js、index.html、sync.js、HANDOFF.md：#climate 共 14 題改編練習、四組弱點分析、間隔複習與備份。只記站內重練。P.226 第 22 題改為證據配對。
+- node --check 通過。Node 模擬 DOM 與儲存測試涵蓋 14 題、章節連結、同日作答、1/3/7 天排程、重設、移出與恢復。環境缺 Chromium，未驗證實機版面。
 
 ### 2026-12-23｜ChatGPT（平板進館與選單）
 - `library.js`、`orbit.js`：平板首頁閒置預建書架，重用節點和畫布，整合裝飾書背，先顯示選書區再畫星空。離開時停止動畫，回來時更新續讀。
@@ -179,6 +186,9 @@
 ---
 
 ## 8. 待辦清單 / 下一步想法
+
+- [x] 觸類旁通兩章、氣候與天文錯題、間隔複習與備份。
+- [ ] 補齊 P.235 天氣圖 a–i 後核對題組。檢查平板直橫向新增入口和圖解。
 
 - [x] 縮短平板開館等待，統一主站選單配色並更新資源版本。
 

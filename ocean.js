@@ -16,8 +16,8 @@ question(175,15,'海流與風場','東北季風的來源','A','C','依圖中臺�
 question(175,16,'海流與風場','風速與波高判讀','B','A','依圖中預報，未來 24 小時，哪一條航線的預測波高相對較低？','A 航線|B 航線|C 航線|D 航線|E 航線','色塊表示風速，紫線和紅色數字表示示性波高。對照航線位置，A 靠近臺灣北端，約在 2 公尺區，B 伸入臺灣海峽較高的波浪區。這是比較題圖的相對波況。','route')
 
 })
-function makeWorkbook(name,populate){
-const hazard=name==='hazards',title=hazard?'天然災害錯題本':'海洋錯題本'
+function makeWorkbook(name,populate,custom=null){
+const hazard=name==='hazards',title=custom?custom.title:hazard?'天然災害錯題本':'海洋錯題本'
 const items=[]
 function question(p,n,group,t,a,key,stem,opts,why,chart=''){
  items.push({id:p+'-'+n,p,n,group,t,a,key,stem,opts:opts.split('|'),why,chart})
@@ -25,7 +25,7 @@ function question(p,n,group,t,a,key,stem,opts,why,chart=''){
 populate(question)
 const files={169:[1139,1054,1536],166:[1136,1050,1536],167:[1137,1033,1536],168:[1138,1046,1536],173:[1141,1048,1535],174:[1142,1042,1536],175:[1143,1044,1536]}
 const clips={'169-21':[885,976],'166-1':[289,578],'166-4':[1005,1273],'166-5':[1277,1470],'167-6':[46,307],'167-7':[303,436],'167-10':[706,1020],'168-15':[615,866],'173-5':[228,444],'173-7':[561,904],'174-11':[38,448],'174-12':[440,973],'174-14':[1033,1418],'175-15':[37,828],'175-16':[37,1021]}
-const key=hazard?'orbit.hazards.v1':'orbit.sea.1221.v1'
+const key=custom?custom.key:hazard?'orbit.hazards.v1':'orbit.sea.1221.v1'
 let data={logs:{},skip:[]}
 try{const old=JSON.parse(localStorage.getItem(key));if(old?.logs&&Array.isArray(old.skip))data=old}catch{}
 function saveSea(){try{localStorage.setItem(key,JSON.stringify(data))}catch{warn()}}
@@ -38,6 +38,7 @@ function clip(p,x,y,w,h,desc){
  return `<svg viewBox="${x} ${y} ${w} ${h}" width="100%" style="display:block;overflow:hidden" role="img" aria-label="${desc}"><image href="sea/${num}.webp" width="${W}" height="${H}"/></svg>`
 }
 function figure(q){
+ if(custom)return q.chart
  if(hazard)return hazardFigure(q)
  let out=''
  if(q.chart==='current')out=`<div class="sMap">${clip(167,778,66,173,108,'甲靠近中國沿岸、乙靠近臺灣西北、丙在臺灣東側、丁最東')}</div>${clip(167,145,237,799,68,'海面溫度選項 A 至 F')}`
@@ -68,10 +69,10 @@ function graphic(){
 function dashboard(){
  const active=items.filter(included),pending=active.filter(due)
  app.innerHTML=`<section class="exam sea">
- <div class="sHero"><div class="pageName"><small>EARTH SCIENCE　／　${hazard?"12.22":"12.21"}</small><h1>${title}</h1>
+ <div class="sHero"><div class="pageName"><small>EARTH SCIENCE　／　${custom?custom.date:hazard?"12.22":"12.21"}</small><h1>${title}</h1>
  <p>待複習 ${pending.length} 題　·　已練 ${active.filter(last).length}／${active.length} 題</p>
- <button class="btn" onclick="${name}.begin()" ${pending.length?'':'disabled'}>${pending.length?'重練待複習題目 ↗':'今天已完成'}</button></div><div class="sWaves">${graphic()}</div></div>
- ${hazard?`<a class="seaRead" href="#earth/27">颱風筆記</a>　<a class="seaRead" href="#earth/28">地震與海嘯筆記</a>
+ <button class="btn" onclick="${name}.begin()" ${pending.length?'':'disabled'}>${pending.length?'重練待複習題目 ↗':'今天已完成'}</button></div><div class="sWaves">${custom?custom.art:graphic()}</div></div>
+ ${custom?custom.notes(active,last):hazard?`<a class="seaRead" href="#earth/27">颱風筆記</a>　<a class="seaRead" href="#earth/28">地震與海嘯筆記</a>
  <div class="eFocus"><div><h3>颱風與地形</h3>在測站畫出風向，分辨向岸風和迎風坡。比較氣壓時先固定高度或位置。</div>
  <div><h3>斷層與震波</h3>先認出斷層面上方的岩塊。遇到多測站的敘述，把時間都換成相對於第一站的秒數。</div>
  <div><h3>圖表與計算</h3>圈出單位與起算時刻。分清抵達時間、發報時間和剩餘時間。</div></div>`:`<a class="seaRead" href="#earth/2">閱讀海洋訂正與弱點</a><div class="eFocus"><div><h3>01　冷水帶來了什麼？</h3>你能從葉綠素看出湧升流。接著把冷水的密度、實際溶氧和海面起霧分開判斷。</div>
@@ -79,7 +80,7 @@ function dashboard(){
  <div><h3>03　看懂箭頭，再看岸形</h3>你在 P.168 判對了波浪折射方向。換成海岬圖時，還要再判斷能量集中後，岸線往哪裡退。</div></div>
  <details class="eGrade"><summary>與 113 學測比較　·　兩題重做答對</summary><p>P.170 第 24 題選 B、第 25 題選 ABE，對應 113 學測第 29、33 題。兩題這次都答對，已從今天的練習排除。P.169 第 20 題、P.173 第 10 題為粗心題，也不列入重練。下次換新情境再檢查。</p><button class="link" onclick="go('exam')">回看 113 學測 ↗</button></details>
  `}
- <div class="row eIndex"><h2>分題練習</h2><small>依原題整理，部分敘述精簡。${hazard?'僅記錄本站重練結果。':'交卷後可對照原筆跡。'}</small></div>
+ <div class="row eIndex"><h2>分題練習</h2><small>${custom?"依講義改編，僅統計本站作答。":"依原題整理，部分敘述精簡。"}${custom?"":hazard?'僅記錄本站重練結果。':'交卷後可對照原筆跡。'}</small></div>
  <div id="seaList"></div><p class="mut">在這台裝置的瀏覽器儲存。確定答對後，隔 1、3、7 天重練。移出的題目可隨時恢復。</p></section>`
  list()
 }
@@ -108,7 +109,7 @@ function render(){
  <div class="${compact?'ePick sLetters':''}">${q.opts.map((opt,i)=>{const c='ABCDEF'[i];return `<button class="${compact?'':'ans'} ${reveal&&q.key.includes(c)?'ok':reveal&&ans.includes(c)?'bad':''}" aria-pressed="${ans.includes(c)}" data-letter="${c}" onclick="${name}.pick('${c}')" ${reveal?'disabled':''}><span>${c}</span>${compact?'':`<span class="grow">${opt}</span>`}</button>`}).join('')}</div>
  ${!reveal?`<div class="sControls"><b>信心</b>${['確定','不確定','猜'].map(c=>`<button class="chip" data-cert="${c}" aria-pressed="false" onclick="${name}.conf('${c}')">${c}</button>`).join('')}<button class="btn" id="seaSend" onclick="${name}.submit()" disabled>送出答案</button></div><button class="link" onclick="${name}.peek()">只看訂正，不記錄</button>`:
  `<div class="feedback" id="seaFeedback"><div class="row"><b>${q.t}</b>${rec?`<b class="${rec.ok?'ok':'bad'}">本次 ${ans}　${rec.ok?'答對':'再練'}</b>`:''}</div>
- ${hazard?hazardReview(q):`<p>${q.p===169?'原答未判定':'原答 '+q.a}　→　正解 <b class="ok">${q.key}</b>${m>1?`　<span class="bad">多選 ${wrong}</span>　<span class="ok">漏選 ${lack}</span>`:''}</p>
+ ${custom?custom.review(q):hazard?hazardReview(q):`<p>${q.p===169?'原答未判定':'原答 '+q.a}　→　正解 <b class="ok">${q.key}</b>${m>1?`　<span class="bad">多選 ${wrong}</span>　<span class="ok">漏選 ${lack}</span>`:''}</p>
  <p>${q.why}</p>
  <details class="sInk"><summary>對照原題與手寫訂正</summary>${clip(q.p,0,top,files[q.p][1],end-top,page(q)+'原答')}</details>
  `}${rec?`<small>${rec.stage?'已記錄，'+(rec.due-day())+' 天後複習。':'已記錄，留在待複習。'}</small>`:''}</div>

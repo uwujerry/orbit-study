@@ -5,7 +5,7 @@ const atlas=(()=>{
  const link=(i,name=items[i].title)=>`<a href="#earth/${i}">${name}</a>`
  function contents(i){
   return `<aside class="atNav"><a href="#earth" class="atName">地科筆記</a>
-   <div class="atSpecial"><a href="#hazards">天然災害錯題本</a>${[1,2,3].map(n=>link(n)).join('')}</div>
+   <div class="atSpecial"><a href="#climate">氣候與天文錯題本</a><a href="#hazards">天然災害錯題本</a>${[1,2,3].map(n=>link(n)).join('')}</div>
    <small>CONTENTS</small>
    ${units.map((u,j)=>`<details ${items[i].unit===j+1?'open':''}><summary>${u}</summary>${items.map((x,k)=>x.unit===j+1?link(k):'').join('')}</details>`).join('')}
    <button data-img="1">講義原頁　<i>215</i></button><a href="#library">回到圖書館</a></aside>`
@@ -18,7 +18,8 @@ const atlas=(()=>{
   return `${last&&items[last]?link(last,'續讀　'+items[last].title):''}
     <h2>二十分鐘複習</h2>
     <div class="atList">${['核對手寫重點與勘誤','讀海洋錯題，說出判斷理由','做前五題，再展開解析'].map((s,j)=>link(j+1,'<i>'+[5,8,7][j]+' min</i>'+s)).join('')}</div>
-    <h2>從錯題回到觀念</h2><p><a href="#hazards">天然災害錯題本 · 8 題</a></p>
+    <h2>觸類旁通</h2><div class="atList">${link(32,'<i>P.234–235</i>鋒面系統')}${link(33,'<i>P.238–240</i>月相與日月食')}</div>
+    <h2>從錯題回到觀念</h2><p><a href="#climate">氣候與天文錯題本</a></p><p><a href="#hazards">天然災害錯題本 · 8 題</a></p>
     <p>${link(22,'海水密度')}　／　${link(24,'湧升流與海霧')}　／　${link(25,'月球公轉與潮時')}　／　${link(19,'雲底高度')}　／　${link(6,'恆星亮度')}</p>
     <h2>全書目錄</h2>${units.map((u,j)=>`<h3>${u}</h3><div class="atList">${items.map((t,k)=>t.unit===j+1?link(k,'<i>'+t.ps+'</i>'+t.title):'').join('')}</div>`).join('')}`
  }
@@ -30,7 +31,7 @@ const atlas=(()=>{
    <button class="atToggle" aria-expanded="false" onclick="atlas.toggle()">☰　章節目錄</button>${contents(i)}
    <article class="atPaper"><div class="atHead"><div><small>EARTH SCIENCE　·　${u?units[u-1]+'　／　'+x.ps:'學測自然'}</small><h1>${x.title}</h1></div><a href="#earth" aria-label="地科總覽">${medallion()}</a></div>
    <div class="atBody">${i?x.html:intro()}</div>
-   <footer>${i?link(i-1,'上一篇'):'<a href="#library">圖書館</a>'}${link(0,'總覽')}${i<31?link(i+1,'下一篇'):link(3,'混合複測')}</footer>
+   <footer>${i?link(i-1,'上一篇'):'<a href="#library">圖書館</a>'}${link(0,'總覽')}${i<items.length-1?link(i+1,'下一篇'):link(3,'混合複測')}</footer>
    </article></section>`
   const mid=window.matchMedia("(max-width:850px)").matches
   const active=$('.atNav a[href="#earth/'+i+'"]')
@@ -38,7 +39,10 @@ const atlas=(()=>{
   const body=$('.atBody')
   if([27,28].includes(i))body.querySelector('h2[id="隨堂練習"]').insertAdjacentHTML('beforebegin','<a class="seaRead" href="#hazards">重練天然災害錯題</a>')
   if(atlasFigure(i))body.querySelector("h2").insertAdjacentHTML("afterend",atlasFigure(i))
-  if(u){
+  if(earthSupplements[i]) (body.querySelector('[id="隨堂練習"]')||body.appendChild(document.createElement('div'))).insertAdjacentHTML('beforebegin',earthSupplements[i])
+  if(x.related){
+   $('.atPaper').insertAdjacentHTML('beforeend',`<div class="atMargin"><small>延伸閱讀</small>${x.related.map(k=>'<p>'+link(k)+'</p>').join('')}<a href="#climate">錯題重練 ↗</a></div>`)
+  }else if(u){
    const pic=body.querySelector('.photoBtn'),n=+pic.dataset.img
    const p=pages.indexOf(x.ps.split('–')[0])+1
    pic.remove()

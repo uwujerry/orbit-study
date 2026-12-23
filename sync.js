@@ -4,7 +4,8 @@ window.orbitSync = (() => {
     'orbitStudy.timer.v1',
     'orbit-113-logs-v1',
     'orbit.sea.1221.v1',
-    'orbit.hazards.v1'
+    'orbit.hazards.v1',
+    'orbit.climate.v1'
   ];
   const EXTRA_PREFIX = 'orbit:extra:';
   const MIGRATE_CMD = 'copy(JSON.stringify(localStorage))';
@@ -133,7 +134,7 @@ window.orbitSync = (() => {
       const e113 = safeParse(localStorage.getItem('orbit-113-logs-v1') || '{}') || {};
       if (e113 && typeof e113 === 'object') notebookLogs += Object.keys(e113).length;
 
-      for (const nk of ['orbit.sea.1221.v1', 'orbit.hazards.v1']) {
+      for (const nk of ['orbit.sea.1221.v1', 'orbit.hazards.v1', 'orbit.climate.v1']) {
         const nb = safeParse(localStorage.getItem(nk) || '{}') || {};
         if (nb && nb.logs && typeof nb.logs === 'object') notebookLogs += Object.keys(nb.logs).length;
       }
@@ -229,7 +230,7 @@ window.orbitSync = (() => {
     const keys = Object.keys(entries);
     const labels = [];
     if (entries['orbitStudy81-v1']) labels.push('主題庫');
-    if (entries['orbit-113-logs-v1'] || entries['orbit.sea.1221.v1'] || entries['orbit.hazards.v1']) labels.push('錯題本');
+    if (entries['orbit-113-logs-v1'] || entries['orbit.sea.1221.v1'] || entries['orbit.hazards.v1'] || entries['orbit.climate.v1']) labels.push('錯題本');
     if (keys.some(k => k.startsWith(EXTRA_PREFIX))) labels.push('筆記卡');
     if (entries['orbitStudy.timer.v1']) labels.push('計時器設定');
     const summary = labels.length ? `（包含${labels.join('／')}）` : '';
