@@ -1,7 +1,8 @@
 const atlas=(()=>{
  const {items,pages,units}=atlasData
- const src=n=>n>=1144?'hazards/'+n+'.webp':n>1000?'sea/'+n+'.webp':'atlas/'+String(n).padStart(3,'0')+'.webp'
- const label=n=>n>=1144?'天然災害手寫訂正 P.'+[195,196,197,199,200][n-1144]:n>1000?'海洋訂正 P.'+[166,167,168,169,170,173,174,175][n-1136]:'講義 '+pages[n-1]
+ const scans=[211,222,223,224,225,226,227,234,235,238,239,240]
+ const src=n=>n>=1200?'climate/'+scans[n-1200]+(n===1211?'.jpeg':'.webp'):n>=1144?'hazards/'+n+'.webp':n>1000?'sea/'+n+'.webp':'atlas/'+String(n).padStart(3,'0')+'.webp'
+ const label=n=>n>=1200?'地科原頁 P.'+scans[n-1200]:n>=1144?'天然災害手寫訂正 P.'+[195,196,197,199,200][n-1144]:n>1000?'海洋訂正 P.'+[166,167,168,169,170,173,174,175][n-1136]:'講義 '+pages[n-1]
  const link=(i,name=items[i].title)=>`<a href="#earth/${i}">${name}</a>`
  function contents(i){
   return `<aside class="atNav"><a href="#earth" class="atName">地科筆記</a>
@@ -51,6 +52,8 @@ const atlas=(()=>{
    body.querySelectorAll('.photoBtn').forEach(b=>b.outerHTML=figure(+b.dataset.img,x.title))
    if(!i) $('.atPaper').insertAdjacentHTML('beforeend','<div class="atMargin"><small>手寫總整理</small>'+figure(214,'海氣交互作用')+figure(215,'氣候與海水運動')+'</div>')
   }
+  const originals=({14:[223,227],25:[238,240],29:[211,222,223,226,227],30:[224,225],32:[234,235],33:[238,239,240]})[i]
+  if(originals) $('.atMargin').insertAdjacentHTML('beforeend','<small>講義與手寫原頁</small>'+originals.map(p=>figure(1200+scans.indexOf(p),x.title)).join(''))
   if(mid&&$(".atMargin")){const rail=$(".atMargin");(body.querySelector("p,ol,ul,table,.atDiagram")||body.firstElementChild)?.after(rail)}
   body.querySelectorAll('table').forEach(t=>{let box=document.createElement('div');box.className='atTable';t.replaceWith(box);box.append(t)})
   body.querySelectorAll('[data-input]').forEach(d=>{
@@ -87,7 +90,7 @@ const atlas=(()=>{
   $('.atToggle').textContent=on?'✕　關閉目錄':'☰　章節目錄'
  }
  function scan(n){
-  const start=n>=1144?1144:n>1000?1136:1,end=n>=1144?1148:n>1000?1143:215
+  const start=n>=1200?1200:n>=1144?1144:n>1000?1136:1,end=n>=1200?1211:n>=1144?1148:n>1000?1143:215
   modal.className='reader'
   modal.setAttribute('aria-label',label(n))
   modal.innerHTML=`<div class="readerHead"><button class="square" aria-label="關閉原頁" onclick="modal.close()">${icon('close')}</button>
@@ -104,5 +107,5 @@ const atlas=(()=>{
   }
   modal.onclose=()=>{modal.className='';modal.onclose=modal.onkeydown=null;modal.removeAttribute('aria-label')}
  }
- return {render,scan,toggle}
+ return {render,scan,toggle,original:p=>scan(1200+scans.indexOf(p))}
 })()

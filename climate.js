@@ -76,7 +76,7 @@ const climate=makeWorkbook('climate',add=>{
  art:'<svg viewBox="0 0 420 176" stroke="currentColor" fill="none" aria-hidden="true"><g transform="translate(210 88) rotate(-12)"><ellipse rx="192" ry="61"/><ellipse rx="155" ry="46" stroke-dasharray="2 5"/><circle cx="-79" r="26" fill="currentColor"/><circle cx="155" r="15" fill="var(--bg)"/><path d="M145 23l20 -46"/><circle cx="-192" r="4" fill="currentColor"/></g></svg>',
  notes(active,last){
  const tips={'碳與回饋':'把「地下有機物氧化」換成燃燒化石燃料，再畫碳從哪一圈移到哪一圈。','能量收支':'圈出問的是到達、吸收或輸送，再核對時間尺度。','圖表判讀':'先說明每條軸能證明什麼。鉛濃度看多寡，同位素比看來源。','天文與潮汐':'先判哪一極向日，再看日地距離。潮汐題要分開模型預測與當地實測。'}
- return `<p><a class="seaRead" href="#earth/32">鋒面系統</a>　<a class="seaRead" href="#earth/33">月相與日月食</a>　<a class="seaRead" href="#earth/29">氣候變遷</a></p>
+ return `<p><button class="link" onclick="atlas.original(211)">翻閱 12 張原頁 ↗</button>　<a class="seaRead" href="#earth/32">鋒面系統</a>　<a class="seaRead" href="#earth/33">月相與日月食</a>　<a class="seaRead" href="#earth/29">氣候變遷</a></p>
  <div class="eFocus" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));row-gap:1rem">${Object.entries(tips).map(([g,t])=>{
  const logs=active.filter(q=>q.group===g).map(last).filter(Boolean)
  return '<div><h3>'+g+'</h3>'+t+'<p><small>'+(logs.length?'最近一次確定答對 '+logs.filter(l=>l.ok&&l.conf==='確定').length+'／已練 '+logs.length:'尚未重練')+'</small></p></div>'
@@ -84,7 +84,7 @@ const climate=makeWorkbook('climate',add=>{
  },
  review(q){
  const id=({'碳與回饋':30,'能量收支':29,'圖表判讀':29,'天文與潮汐':33})[q.group]
- return `<p>本題正解　<b class="ok">${q.key}</b></p><p>${q.why}</p><a class="seaRead" href="#earth/${q.p===211?29:q.n===7?14:id}">回地科筆記 ↗</a>`
+ return `<p>本題正解　<b class="ok">${q.key}</b></p><p>${q.why}</p><a class="seaRead" href="#earth/${q.p===211?29:q.n===7?14:id}">回地科筆記 ↗</a>　<button class="link" onclick="atlas.original(${q.p})">對照手寫原頁 P.${q.p} ↗</button>`
  }
 })
 

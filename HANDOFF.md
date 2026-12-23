@@ -115,6 +115,9 @@
 
 ## 7. 最新進度日誌
 
+### 2026-12-23｜ChatGPT（補上原頁）
+- climate/ 12 張原圖，atlas.js 閱讀器 1200–1211，climate.js 錯題本與解析、index.html 版本、HANDOFF.md。逐檔核對 Git blob SHA，Node 14 題回歸測試通過。
+
 ### 2026-12-23｜ChatGPT（觸類旁通與地科複習）
 - climate.js、atlas.js：新增 #earth/32 鋒面系統、#earth/33 月相與日月食，補充季節、氣候、能量與碳循環。舊章號不變，新章以 related 取代原頁側欄。圖解為重繪 SVG，未上傳手寫照片。
 - ocean.js、app.js、orbit.js、index.html、sync.js、HANDOFF.md：#climate 共 14 題改編練習、四組弱點分析、間隔複習與備份。只記站內重練。P.226 第 22 題改為證據配對。
@@ -186,6 +189,8 @@
 ---
 
 ## 8. 待辦清單 / 下一步想法
+
+- [x] 氣候與天文、觸類旁通原頁放大與翻頁。
 
 - [x] 觸類旁通兩章、氣候與天文錯題、間隔複習與備份。
 - [ ] 補齊 P.235 天氣圖 a–i 後核對題組。檢查平板直橫向新增入口和圖解。
