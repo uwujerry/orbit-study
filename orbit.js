@@ -12,6 +12,8 @@ const orbitTouch = matchMedia('(any-pointer: coarse)')
 function paperSky(){
   const sky=document.querySelector('#sky')
   if(!sky)return
+  // head() applies the next route before replacing the previous scene.
+  if(document.body.dataset.page !== (sky.closest('.library') ? 'notes' : 'home'))return
   const w=sky.clientWidth,h=sky.clientHeight,dpr=Math.min(orbitTouch.matches ? 1.25 : 2,devicePixelRatio)
   const key=[w,h,dpr,document.body.classList.contains('dark')].join('/')
   if(sky.dataset.rendered===key)return

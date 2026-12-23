@@ -190,7 +190,7 @@ function dome() {
       const [fx, fy] = libPt(rx, ry, cy, fa)
       const fw = Math.max(3.2, 6.2 * Math.max(0.55, Math.abs(Math.sin(fa))))
       const fh = 19 + rnd() * 14
-      filler += `<rect x="${(fx-fw/2).toFixed(1)}" y="${(fy-fh).toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="#19191e" stroke="#aaa9b0" stroke-width=".55" opacity=".8"/>`
+      filler += `M${(fx-fw/2).toFixed(1)} ${fy.toFixed(1)}v-${fh.toFixed(1)}h${fw.toFixed(1)}v${fh.toFixed(1)}`
     }
 
     let interactive = ''
@@ -239,7 +239,7 @@ function dome() {
       <path class="shelfGap" d="${niche}" fill="var(--lib-niche)" stroke="none" stroke-width=".8"/>
       <path class="slabClick" role="button" tabindex="0" aria-label="開啟${t.name}書目" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();openCatalog('${t.id}')}" d="${slab}" fill="${isBlueTier ? 'url(#lib-blueGrad)' : 'var(--lib-slab)'}" stroke="${isBlueTier ? '#0c0c11' : 'none'}" stroke-width="1" onclick="openCatalog('${t.id}')"/>
       <path d="${floor}" fill="${'#19191e'}" stroke="none" stroke-width=".65" pointer-events="none"/>
-      <g pointer-events="none">${filler}</g>
+      <path d="${filler}" pointer-events="none" fill="none" stroke="#aaa9b0" stroke-width=".55" opacity=".8"/>
       ${interactive}
       ${people}
     </g>`
@@ -477,13 +477,16 @@ function setupShelf(hall) {
     syncPlayback()
   }
   // Do not keep requesting frames while reading, using a menu or on the small shelf.
-  const label = $('#bookLabel')
+  const label = hall.parentNode.querySelector('#bookLabel')
   const playback = new MutationObserver(syncPlayback)
-  playback.observe(app, { childList: true })
-  playback.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['open'] })
-  playback.observe(label, { attributes: true, attributeFilter: ['hidden'] })
   const size = new ResizeObserver(syncPlayback)
-  size.observe(hall)
+  function connect() {
+    playback.observe(app, { childList: true })
+    playback.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['open'] })
+    playback.observe(label, { attributes: true, attributeFilter: ['hidden'] })
+    size.observe(hall)
+    syncPlayback()
+  }
   function syncPlayback() {
     cancelAnimationFrame(frame)
     if (!hall.isConnected) {
@@ -514,11 +517,16 @@ function setupShelf(hall) {
     elapsed += dt / 1000
     draw(elapsed)
   }
+  return connect
 }
 
-function notes() {
+// Build once off the live page. Reuse the original DOM, handlers and sky canvas.
+let libraryView
+function prepareLibrary() {
+  if (libraryView) return libraryView
   const last = db.shelf
-  app.innerHTML = `<section class="library">
+  const holder = document.createElement('div')
+  holder.innerHTML = `<section class="library">
     <canvas id="sky" aria-hidden="true"></canvas>
     <div class="libTools" role="group" aria-label="圖書館工具">
       <button class="libNav" title="導覽選單" aria-label="導覽選單" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><svg viewBox="0 0 20 20" stroke="currentColor"><path d="M2 5H18 M2 10H14 M2 15H18"/></svg></button>
@@ -537,10 +545,10 @@ function notes() {
       `).join('')}
     </div>
   </section>`
-  app.querySelector('.library').addEventListener('pointerdown', e => {
+  holder.querySelector('.library').addEventListener('pointerdown', e => {
     if (!e.target.closest('.volume,.shelfGap,#bookLabel')) unpeek()
   })
-  app.querySelector('.library').onkeydown = e => {
+  holder.querySelector('.library').onkeydown = e => {
     if (e.key === 'Escape') unpeek()
     if (e.key === 'ArrowDown' && e.target.closest('.volume')) {
       e.preventDefault()
@@ -548,8 +556,34 @@ function notes() {
       $('#bookLabel [aria-current=true]')?.focus()
     }
   }
-  setupShelf(app.querySelector(".hall"))
-  paperSky()
+  const root = holder.firstElementChild
+  libraryView = { root, connect: setupShelf(root.querySelector('.hall')) }
+  return libraryView
+}
+
+function notes() {
+  const { root, connect } = prepareLibrary()
+  const resume = root.querySelector('#continuePage')
+  resume.hidden = !db.shelf
+  resume.querySelector('span').textContent = db.shelf?.p || 1
+  root.querySelector('.libNav').setAttribute('aria-expanded','false')
+  app.replaceChildren(root)
+  unpeek()
+  connect()
+  if (orbitTouch.matches) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (root.isConnected) paperSky()
+    }))
+  } else paperSky()
+}
+
+function warmLibrary() {
+  if (orbitTouch.matches && document.body.dataset.page === 'home' && !libraryView) prepareLibrary()
+}
+if (orbitTouch.matches && innerWidth >= 761) {
+  if (window.requestIdleCallback) window.requestIdleCallback(warmLibrary, { timeout: 1800 })
+  else setTimeout(warmLibrary, 650)
+
 }
 
 function resumeBook() { readBook(db.shelf.p, db.shelf.s) }

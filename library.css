@@ -526,7 +526,7 @@ body:has(.reader[open]) { overflow: hidden; }
 /* Full-window reading hall. Keep the reader and thumbnail pages independent. */
 @media (min-width:761px) {
   body[data-page=notes]:has(.library) :is(.library,header) {
-    color:#efebe4; --bg:#18181d; --txt:#efebe4; --lib-accent:#e9e6df; --lib-highlight:#fff;
+    color:#efebe4; --lib-accent:#e9e6df; --lib-highlight:#fff;
     --lib-slab:#edeae4; --lib-niche:#19191e; --lib-shadow:#3444da;
   }
   body[data-page=notes]:has(.library) header {
@@ -553,7 +553,7 @@ body:has(.reader[open]) { overflow: hidden; }
   body[data-page=notes]:has(.library) .brand {color:#efebe4}
   .library {height:100svh; min-height:0; background:#18181d;}
   .library #sky {opacity:.55; mask-image:none; transform:translateZ(0)}
-  .library .hall {isolation:isolate; transform:translateZ(0)}
+  .library .hall {--txt:#efebe4;isolation:isolate; transform:translateZ(0)}
   .library .bookcase {width:100%;height:100%;margin:0}
   .hall {height:100%;overflow:hidden}
   .volume .spine rect {fill:#f7f5ec;stroke:#19191e;stroke-width:1.1}
@@ -562,22 +562,22 @@ body:has(.reader[open]) { overflow: hidden; }
   .volume:is(:hover,:focus-visible) .spine rect {fill:#3446dc}
   .volume:is(:hover,:focus-visible) .spine text {fill:white}
   .slabClick:focus-visible {stroke:#596aff}
-  .library #bookLabel {pointer-events:auto;max-width:none;width:min(304px,45vw);padding:0;background:#1c1c24;
+  .library #bookLabel {pointer-events:auto;max-width:none;width:min(304px,45vw);padding:0;background:var(--card);color:var(--txt);
     border:1px solid #777780;box-shadow:0 14px 40px #09091166;overflow:hidden}
-  #bookLabel .tipTitle {display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:#edeae4;color:#17171e}
+  #bookLabel .tipTitle {display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:var(--blue);color:white}
   #bookLabel .tipList {max-height:min(35svh,270px);overflow:auto;overscroll-behavior:contain}
-  #bookLabel .tipList button {display:flex;text-align:left;gap:12px;align-items:baseline;width:100%;padding:10px 14px;font-size:14px;border-bottom:1px solid #ffffff19}
+  #bookLabel .tipList button {display:flex;text-align:left;gap:12px;align-items:baseline;width:100%;padding:10px 14px;font-size:14px;border-bottom:1px solid var(--line)}
   #bookLabel .tipList small {font:italic 13px "Bodoni Moda",serif;opacity:.8}
-  #bookLabel .tipList button:is(:hover,:focus-visible,[aria-current=true]) {background:#303fcb;color:white}
+  #bookLabel .tipList button:is(:hover,:focus-visible,[aria-current=true]) {background:var(--tint);color:var(--primary)}
 }
 
 @media(min-width:761px){
  body[data-page=notes]:has(.libNav[aria-expanded=true]) nav {
-  position:absolute;top:56px;right:2%;display:grid;gap:0;background:#19191f;
+  position:absolute;top:56px;right:2%;display:grid;gap:0;background:var(--card);color:var(--txt);
   border:1px solid #75757c;padding:8px 16px;pointer-events:auto;
  }
  body[data-page=notes]:has(.libNav[aria-expanded=true]) nav button {height:40px;}
- .libTools {background:#18181deb;border-radius:22px}
+
 }
 @media(max-width:760px){.libTools .libNav,.libTools button[title="學測地科筆記"] svg{display:none}}
 
@@ -586,6 +586,7 @@ body:has(.reader[open]) { overflow: hidden; }
   .libDais:focus:not(:focus-visible) {outline:none}
   .libDais:focus-visible {outline:none;filter:drop-shadow(0 0 5px #abb5ff)}
   .library .libTools {background:transparent}
+  .library .tipTitle button {color:white;width:36px}
 }
 @media (min-width:1101px) {
   .library {padding-top:4svh;box-sizing:border-box}
