@@ -893,39 +893,261 @@
     .ob-feedback p { margin: 0; }
 
     /* ============================================================
-       6. VIEW 03: NOTES + VOLUMEN SIDEBAR (exact step_34.png layout)
+       6. VIEW 03: EARTH SCIENCE NOTES — 3-LEVEL OBLIVARIA FORMAT
+          Level 1: THEMATA (step_24.png)
+          Level 2: Unit Chapter List (step_28.png / step_30.png)
+          Level 3: Reading Page + CAPITA + VOLUMEN (step_32.png / step_34.png)
        ============================================================ */
+    .ob-eyebrow-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 2px;
+    }
+    .ob-root button.ob-crumb {
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: var(--mut);
+      text-transform: uppercase;
+      padding: 2px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .ob-root button.ob-crumb:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .ob-crumb-sep {
+      margin: 0 8px;
+      color: var(--mut-2);
+      font-size: 12px;
+    }
+    .ob-crumb-cur {
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--mut);
+    }
+
+    /* Level 1: THEMATA · 主題 (exact step_24.png) */
+    .ob-themata-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 12px 0 12px;
+    }
+    .ob-themata-label {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      letter-spacing: 0.26em;
+      color: var(--mut);
+      text-transform: uppercase;
+    }
+    .ob-themata {
+      border-top: 1.5px solid var(--txt);
+    }
+    .ob-root button.ob-theme-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 152px minmax(0, 1fr) auto;
+      column-gap: 24px;
+      align-items: baseline;
+      text-align: left;
+      padding: 23px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.18s ease;
+    }
+    .ob-theme-latin {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      color: var(--mut);
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+    .ob-theme-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--txt);
+      line-height: 1.4;
+      transition: color 0.18s ease;
+    }
+    .ob-theme-count {
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--mut);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+    .ob-root button.ob-theme-row:hover .ob-theme-title,
+    .ob-root button.ob-theme-row:focus-visible .ob-theme-title {
+      color: var(--primary);
+    }
+    .ob-root button.ob-theme-row:hover .ob-theme-latin,
+    .ob-root button.ob-theme-row:hover .ob-theme-count {
+      color: var(--txt);
+    }
+    .ob-themata-foot {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    .ob-root button.ob-ghost-link {
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--mut);
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line-strong);
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .ob-root button.ob-ghost-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Level 2: Unit Meta Row */
+    .ob-unit-meta {
+      margin: 14px 0 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      color: var(--mut);
+      letter-spacing: 0.08em;
+    }
+
+    /* Level 3: Reading Meta + CAPITA TOC (exact step_32.png) */
+    .ob-read-meta {
+      margin: 16px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      color: var(--mut);
+      letter-spacing: 0.1em;
+    }
+    .ob-read-meta-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .ob-read-meta-left strong {
+      color: var(--txt);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+    .ob-capita {
+      margin: 28px 0 34px;
+      padding: 22px 0 26px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .ob-capita-label {
+      display: block;
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: var(--mut);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .ob-capita-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .ob-root button.ob-cap-h2 {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--txt);
+      text-align: left;
+      padding: 2px 0;
+      line-height: 1.55;
+      transition: color 0.16s;
+    }
+    .ob-root button.ob-cap-h3 {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--mut);
+      text-align: left;
+      padding: 1px 0 1px 18px;
+      line-height: 1.55;
+      transition: color 0.16s;
+    }
+    .ob-root button.ob-cap-h2:hover,
+    .ob-root button.ob-cap-h3:hover {
+      color: var(--primary);
+    }
+
+    /* Reading Prose (supports full atlas-data.js HTML, MathML, SVG diagrams, details, scans) */
     .ob-prose {
       font-family: var(--serif);
       font-size: 16.5px;
-      line-height: 2.05;
+      line-height: 2.02;
       color: var(--txt-body);
+      overflow-wrap: anywhere;
     }
     .ob-prose h2 {
       font-family: var(--serif);
       font-size: 22px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.055em;
       color: var(--txt);
-      margin: 2.2em 0 0.8em;
+      margin: 2.1em 0 0.75em;
+      scroll-margin-top: 86px;
+      line-height: 1.48;
     }
     .ob-prose h2:first-child { margin-top: 0; }
-    .ob-prose p { margin: 0 0 1.2em; }
-    .ob-prose strong { color: var(--txt); font-weight: 600; }
-    .ob-prose a.ob-inline-link {
+    .ob-prose h3 {
+      font-family: var(--serif);
+      font-size: 17.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--txt);
-      border-bottom: 1px solid var(--primary);
-      padding-bottom: 1px;
+      margin: 1.6em 0 0.55em;
+      scroll-margin-top: 86px;
+      line-height: 1.5;
     }
-    .ob-prose a.ob-inline-link:hover { color: var(--primary); }
+    .ob-prose p { margin: 0 0 1.15em; }
+    .ob-prose strong { color: var(--primary); font-weight: 600; }
+    .ob-prose a {
+      color: var(--primary);
+      border-bottom: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      padding-bottom: 1px;
+      transition: color 0.16s, border-color 0.16s;
+    }
+    .ob-prose a:hover {
+      color: var(--txt);
+      border-bottom-color: var(--txt);
+    }
     .ob-prose ul {
       list-style: none;
       padding-left: 1.4em;
-      margin: 0.6em 0 1.4em;
+      margin: 0.6em 0 1.35em;
     }
     .ob-prose ul li {
       position: relative;
-      margin-bottom: 0.7em;
+      margin-bottom: 0.65em;
     }
     .ob-prose ul li::before {
       content: "○";
@@ -935,6 +1157,15 @@
       color: var(--mut);
       font-size: 0.85em;
     }
+    .ob-prose ol {
+      padding-left: 1.5em;
+      margin: 0.6em 0 1.35em;
+    }
+    .ob-prose ol li {
+      margin-bottom: 0.65em;
+      padding-left: 0.25em;
+    }
+    .ob-prose ol li::marker { color: var(--primary); }
     .ob-table-wrap {
       overflow-x: auto;
       margin: 18px 0 26px;
@@ -948,9 +1179,10 @@
     }
     .ob-prose th, .ob-prose td {
       text-align: left;
-      padding: 11px 12px 11px 0;
+      padding: 10px 12px 10px 0;
       border-bottom: 1px solid var(--line);
       vertical-align: top;
+      min-width: 4.5em;
     }
     .ob-prose th {
       border-top: 1px solid var(--line-strong);
@@ -958,7 +1190,7 @@
       color: var(--primary);
       font-family: var(--serif);
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
     .ob-formula {
       margin: 22px 0;
@@ -972,66 +1204,219 @@
       letter-spacing: 0.04em;
       overflow-x: auto;
     }
-    .ob-prose details {
-      margin: 18px 0 24px;
-      border-block: 1px solid var(--line);
+    .ob-prose math[display="block"] {
+      display: block;
+      overflow-x: auto;
+      margin: 18px auto;
       padding: 12px 0;
+      border-block: 1px solid var(--line);
+      color: var(--primary);
+      text-align: center;
+    }
+    .ob-prose details {
+      margin: 16px 0 22px;
+      border-block: 1px solid var(--line);
+      padding: 11px 0;
     }
     .ob-prose summary {
       cursor: pointer;
       color: var(--primary);
       font-family: var(--sans);
       font-size: 14.5px;
+      line-height: 1.65;
       list-style: none;
+      padding-right: 24px;
+      position: relative;
     }
     .ob-prose summary::-webkit-details-marker { display: none; }
     .ob-prose summary::after {
       content: "＋";
-      float: right;
+      position: absolute;
+      right: 0;
+      top: 0;
       color: var(--mut);
     }
     .ob-prose details[open] summary::after { content: "－"; }
     .ob-prose details p {
-      margin: 12px 0 2px;
+      margin: 10px 0 4px;
       font-family: var(--sans);
       font-size: 14.5px;
+      line-height: 1.85;
       color: var(--txt-body);
     }
+    .ob-prose figure {
+      margin: 18px 0 26px;
+    }
+    .ob-prose figure.atDiagram {
+      display: block;
+      width: 100%;
+      max-width: 690px;
+    }
+    .ob-prose figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      color: var(--txt);
+    }
+    .ob-prose figcaption {
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--mut);
+      border-bottom: 1px solid var(--line);
+      padding: 9px 0;
+    }
+    .ob-prose .earthSketch svg { font-size: 23px; letter-spacing: 0; }
+    .ob-prose .earthSketch text { font-size: 23px; font-family: var(--sans); }
+    .ob-prose .atSteps {
+      display: flex;
+      border-block: 1px solid var(--line);
+      margin-top: 14px;
+    }
+    .ob-prose .atSteps button {
+      flex: 1;
+      justify-content: center;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      padding: 10px 0;
+      color: var(--mut);
+    }
+    .ob-prose .atSteps [aria-pressed="true"] {
+      color: var(--primary);
+      box-shadow: inset 0 -2px 0 var(--primary);
+      font-weight: 600;
+    }
+    .ob-prose .earthSketch [data-exact]:not([data-exact="3"]),
+    .ob-prose .earthSketch .qOff { display: none; }
+    .ob-prose .earthSketch .qOn[data-exact] { display: block; }
+    .ob-prose button.atSource,
+    .ob-prose button.photoBtn {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 5px 2px;
+      margin: 4px 12px 8px 0;
+      transition: color 0.16s, border-color 0.16s;
+    }
+    .ob-prose button.atSource:hover,
+    .ob-prose button.photoBtn:hover {
+      color: var(--txt);
+      border-bottom-color: var(--primary);
+    }
+    .ob-prose textarea,
+    .ob-prose select {
+      font-family: var(--sans);
+      font-size: 14.5px;
+      color: var(--txt);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--card);
+      padding: 9px 11px;
+      width: 100%;
+      margin-top: 6px;
+    }
+    .ob-prose select { width: auto; min-width: 130px; margin-bottom: 6px; }
+    .ob-prose input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .ob-prose label {
+      font-family: var(--sans);
+      font-size: 14.5px;
+      color: var(--primary);
+      cursor: pointer;
+    }
 
-    /* VOLUMEN Right Sidebar + Vertical Hairline + Compact Mini Dial (step_34.png!) */
+    /* Chapter Footer Prev / Unit / Next */
+    .ob-ch-foot {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+    }
+    .ob-root button.ob-ch-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      text-align: left;
+      color: var(--txt);
+      font-family: var(--serif);
+      font-size: 15px;
+      transition: color 0.16s;
+    }
+    .ob-root button.ob-ch-nav.is-next {
+      align-items: flex-end;
+      text-align: right;
+    }
+    .ob-root button.ob-ch-nav small {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: var(--mut);
+    }
+    .ob-root button.ob-ch-nav:hover { color: var(--primary); }
+
+    /* VOLUMEN Right Sidebar + Vertical Hairline + Compact Mini Dial (step_32.png & step_34.png!) */
     .ob-volumen-wrap {
       position: sticky;
-      top: 96px;
+      top: 94px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 84px;
       column-gap: 20px;
       align-items: start;
     }
     .ob-volumen {
-      padding-right: 18px;
+      padding: 0 18px 14px 18px;
+      border-left: 1px solid var(--line);
       border-right: 1px solid var(--line);
+      max-height: calc(100vh - 116px);
+      overflow-y: auto;
+      scrollbar-width: none;
     }
+    .ob-volumen::-webkit-scrollbar { display: none; }
     .ob-vol-head {
       font-family: var(--serif);
-      font-size: 11.5px;
+      font-size: 11px;
       letter-spacing: 0.26em;
       color: var(--mut);
       text-transform: uppercase;
       margin-bottom: 18px;
     }
-    .ob-vol-unit {
+    .ob-vol-group { margin-bottom: 8px; }
+    .ob-root button.ob-vol-unit {
+      justify-content: space-between;
+      text-align: left;
+      width: 100%;
       font-family: var(--serif);
       font-size: 13.5px;
-      color: var(--txt);
-      margin: 16px 0 6px;
+      color: var(--mut);
+      padding: 5px 0;
       letter-spacing: 0.05em;
+      transition: color 0.16s;
     }
-    .ob-vol-unit:first-of-type { margin-top: 0; }
+    .ob-root button.ob-vol-unit:hover { color: var(--txt); }
+    .ob-root button.ob-vol-unit.on {
+      color: var(--txt);
+      font-weight: 600;
+    }
+    .ob-vol-unit-cnt {
+      font-size: 11.5px;
+      color: var(--mut-2);
+      font-variant-numeric: tabular-nums;
+    }
     .ob-vol-list {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      padding-left: 8px;
+      padding: 4px 0 8px 6px;
     }
     .ob-root button.ob-vol-item {
       justify-content: flex-start;
@@ -1040,9 +1425,9 @@
       padding: 5px 0 5px 12px;
       border-left: 2px solid transparent;
       font-family: var(--sans);
-      font-size: 13px;
+      font-size: 12.8px;
       color: var(--mut);
-      line-height: 1.55;
+      line-height: 1.5;
       transition: color 0.16s, border-color 0.16s;
     }
     .ob-root button.ob-vol-item:hover { color: var(--txt); }
@@ -1060,6 +1445,74 @@
     }
     .ob-root button.ob-compact-dial:hover { transform: rotate(15deg); }
     .ob-compact-dial svg { display: block; width: 100%; height: 100%; }
+
+    /* Handout Scan Lightbox Dialog */
+    dialog.ob-reader {
+      width: min(920px, 95vw);
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--txt);
+      overflow: hidden;
+    }
+    dialog.ob-reader::backdrop {
+      background: rgba(16, 16, 22, 0.62);
+      backdrop-filter: blur(4px);
+    }
+    .ob-reader-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-family: var(--sans);
+      font-size: 13.5px;
+    }
+    .ob-reader-head select {
+      font: inherit;
+      color: var(--txt);
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 5px 10px;
+      max-width: 60vw;
+    }
+    .ob-reader-body {
+      max-height: calc(92vh - 114px);
+      overflow: auto;
+      padding: 18px;
+      text-align: center;
+      background: var(--surface);
+    }
+    .ob-reader-body img {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      cursor: zoom-in;
+      transition: width 0.2s ease;
+    }
+    .ob-reader-body.big img {
+      max-width: none;
+      width: 165%;
+      cursor: zoom-out;
+    }
+    .ob-reader-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--mut);
+    }
 
     /* ============================================================
        7. VIEW 04: EDITORIAL ANALYSIS & OVERVIEW (step_22.png)
@@ -1192,10 +1645,12 @@
         grid-template-columns: 1fr;
       }
       .ob-volumen {
-        padding-right: 0;
+        padding: 24px 0 0;
+        border-left: 0;
         border-right: 0;
         border-top: 1px solid var(--line);
-        padding-top: 24px;
+        max-height: none;
+        overflow: visible;
       }
       .ob-root button.ob-compact-dial { display: none; }
     }
@@ -1220,6 +1675,15 @@
         padding: 18px 0;
       }
       .ob-row-code { grid-column: 1 / -1; padding-top: 0; font-size: 12px; }
+      .ob-root button.ob-theme-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        row-gap: 4px;
+        padding: 18px 0;
+      }
+      .ob-theme-latin { grid-column: 1 / -1; font-size: 10.5px; }
+      .ob-theme-title { font-size: 17.5px; }
+      .ob-ch-foot { grid-template-columns: 1fr; gap: 16px; }
+      .ob-root button.ob-ch-nav.is-next { align-items: flex-start; text-align: left; }
       .ob-kv-section { grid-template-columns: 1fr; row-gap: 14px; }
       .ob-stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -1231,7 +1695,7 @@
   </style>
 </head>
 <body>
-<div class="ob-root" id="obRoot" data-theme="light" data-view="bank">
+<div class="ob-root" id="obRoot" data-theme="light" data-view="notes">
 
   <!-- Single-line Oblivaria Header -->
   <header class="ob-header">
@@ -1243,9 +1707,9 @@
 
       <nav class="ob-nav" aria-label="Demo 頁面切換">
         <button type="button" class="ob-nav-btn" data-nav="home"><i>00</i> 首頁</button>
-        <button type="button" class="ob-nav-btn on" data-nav="bank"><i>01</i> 題庫</button>
+        <button type="button" class="ob-nav-btn" data-nav="bank"><i>01</i> 題庫</button>
         <button type="button" class="ob-nav-btn" data-nav="quiz"><i>02</i> 練習</button>
-        <button type="button" class="ob-nav-btn" data-nav="notes"><i>03</i> 地科筆記</button>
+        <button type="button" class="ob-nav-btn on" data-nav="notes"><i>03</i> 地科筆記</button>
         <button type="button" class="ob-nav-btn" data-nav="analysis"><i>04</i> 學習分析</button>
       </nav>
 
@@ -1269,8 +1733,11 @@
 
   <main id="obApp"></main>
   <div id="obToast" role="status" aria-live="polite"></div>
+  <dialog id="obReader" class="ob-reader" aria-label="講義原頁檢視"></dialog>
 </div>
 
+<script src="atlas-data.js?v=1223f"></script>
+<script src="atlas-fig.js"></script>
 <script>
   const OB_SUBJECTS = { P: '物理', C: '化學', B: '生物', E: '地科' };
   const OB_LETTERS = 'ABCDE';
@@ -1344,79 +1811,201 @@
     }
   ];
 
-  const OB_CHAPTERS = [
+  /* ============================================================
+     EARTH SCIENCE NOTES DATA (ALL 33 REAL CHAPTERS + 8 THEMES)
+     ============================================================ */
+  const OB_THEMES = [
     {
-      id: 'ch6', unit: '單元 2 · 天文', code: 'TERRA · II / 06', title: '恆星的亮度、光度與顏色', pages: 'P.20–24',
-      lead: '把「看起來多亮（視星等 m）」與「本身多會發光（絕對星等 M）」分開圈出來，再搭配距離與表面溫度四次方，就能解開所有恆星題。',
-      body: `
-        <h2>先圈題目在比什麼</h2>
-        <div class="ob-table-wrap"><table>
-          <thead><tr><th>已知條件</th><th>要用的關係</th></tr></thead>
-          <tbody>
-            <tr><td>視星等 <em>m</em></td><td>比地球收到的亮度 <em>F = L / (4πd²)</em>（講義記作 <em>B ∝ L / d²</em>）</td></tr>
-            <tr><td>絕對星等 <em>M</em></td><td>統一移到 10 秒差距（約 32.6 光年），比同一波段的光度</td></tr>
-            <tr><td>用 <em>m</em> 與 <em>M</em> 判距離</td><td>距離 &lt; 32.6 光年時 <em>m &lt; M</em>；等於時 <em>m = M</em>；大於時 <em>m &gt; M</em>（<em>m − M</em> 愈大愈遠）</td></tr>
-            <tr><td>表面溫度與半徑</td><td>恆星總光度 <em>L = 4πR²σT⁴</em>，溫度用絕對溫度 K</td></tr>
-          </tbody>
-        </table></div>
-        <p>同類星等數字愈小愈強：視星等愈小看起來愈亮，絕對星等愈小代表本身光度愈高，差 5 等皆差 100 倍。行星可見光主要來自反射，因此火星與參宿四雖都偏紅，發光機制並不相同。</p>
-        <h2>P.24 第 12 題｜核對你的紅字訂正（2.5 倍）</h2>
-        <p>依題意用絕對星等換光度。A 比 B 小 5 等，所以 <em>L<sub>A</sub> / L<sub>B</sub> = 100</em>（不是 5 倍）。溫度比為 2，四次方已經貢獻了 16 倍。</p>
-        <div class="ob-formula">100 = (R<sub>A</sub> / R<sub>B</sub>)² × 16 &nbsp;&nbsp;⇒&nbsp;&nbsp; R<sub>A</sub> / R<sub>B</sub> = √(100 / 16) = 2.5</div>
-        <ul>
-          <li>右欄紅字寫 10/4 = 2.5 倍是正確的；當時鉛筆算成 2 倍與劃掉的 L<sub>A</sub> = 5 L<sub>B</sub> 才是易錯點。</li>
-          <li>高溫藍星<strong>單位面積</strong>在各波段輻射都較強，但<strong>總光度</strong>還要乘上表面積，因此低溫紅超巨星的光度仍可高於高溫白矮星。</li>
-          <li>恆星由熱到冷依序是藍、白、黃、橘（橙）、紅。</li>
-        </ul>
-        <details>
-          <summary>隨堂練習：同一顆恆星移到原距離的 10 倍，視星等和絕對星等怎麼變？</summary>
-          <p>收到的亮度降為 1/100，視星等增加 5；恆星本身沒變，絕對星等不變。</p>
-        </details>
-      `
+      id: 1, latin: 'HISTORIA', name: '地球的歷史', pages: 'P.2–10',
+      lead: '追蹤早期地球大氣演變與地層判讀原則，從沉積、切穿到同位素定年，建立地質時間的因果順序。'
     },
     {
-      id: 'ch15', unit: '單元 3 · 地質', code: 'TERRA · III / 15', title: '固體地球的結構', pages: 'P.74–77',
-      lead: '讀地球內部曲線前先分清「按成分」與「按力學性質」兩種切法，並牢記外核液態、內核固態。',
-      body: `
-        <h2>分層要先選標準</h2>
-        <ul>
-          <li><strong>成分分層</strong>：地殼、地函、地核。莫氏不連續面分隔地殼與地函。</li>
-          <li><strong>力學分層</strong>：岩石圈含地殼及上部地函最上方的剛性部分，下方為可緩慢變形的軟流圈。</li>
-          <li><strong>波的傳遞</strong>：P 波可通過固、液體；S 波無法在液態外核中傳遞。</li>
-        </ul>
-        <h2>用三條線找地球內部界面</h2>
-        <p>約 2,900 公里深為核函邊界（古氏不連續面），約 5,150 公里深由<strong>液態外核</strong>進入<strong>固態內核</strong>（留意 P.248 下表把內核誤寫成液態，記得改為固態）。</p>
-        <p>地函整體以固態矽酸鹽為主，但在地質時間尺度上可緩慢流動；地核以金屬鐵、鎳為主。</p>
-        <details>
-          <summary>隨堂練習：若一層內仍能傳播 S 波，波速卻略降，能直接說它整層是液體嗎？</summary>
-          <p>不能。仍能傳播 S 波表示仍有剪切剛性，屬於較軟的固態物質（如軟流圈低速帶）。</p>
-        </details>
-      `
+      id: 2, latin: 'ASTRONOMIA', name: '天文', pages: 'P.20–62 · P.238–240',
+      lead: '涵蓋恆星亮度與光度、太陽系、宇宙膨脹、天球座標、周日與周年運動、四季變化及月相日月食，把星等與仰角判讀一次串聯。'
     },
     {
-      id: 'ch30', unit: '單元 7 · 氣候與永續', code: 'TERRA · VII / 30', title: '全球暖化與能量收支', pages: 'P.213–214',
-      lead: '算地球與大氣整體能量收支時，只計穿過大氣層頂端最外側邊界的進出總量。',
-      body: `
-        <h2>以地球和大氣為整體算收支</h2>
-        <p>把太陽入射設為 100 單位。依 P.213 講義圖，反射 31、大氣吸收 20、地表吸收 49。整個系統吸收 69，達到長期平衡時，向太空放出的長波也要有 69。</p>
-        <ul>
-          <li><strong>水氣和二氧化碳</strong>：水氣對自然溫室效應貢獻大；人為排放增加 CO₂ 後升溫，使水氣增加而進一步增暖。</li>
-          <li><strong>冰雪反照率</strong>：變暖 → 冰雪減少 → 反照率下降 → 吸收更多太陽能 → 更暖（正回饋）。</li>
-          <li><strong>海平面</strong>：陸地冰融水與海水熱膨脹使海平面上升；浮冰融化在簡化模型下海平面幾乎不變，表層鹽度下降。</li>
-        </ul>
-        <details>
-          <summary>隨堂練習：只考海面浮冰融化，最直接能判斷的局部變化是什麼？</summary>
-          <p>表層海水被淡水稀釋，鹽度下降。判斷海平面前先看冰原本在陸地還是海上。</p>
-        </details>
-      `
+      id: 3, latin: 'GEOLOGIA', name: '地質', pages: 'P.74–90',
+      lead: '從地震波描繪固體地球分層，對照三類板塊邊界特徵，最後聚焦臺灣東北與南方的雙海溝板塊構造。'
+    },
+    {
+      id: 4, latin: 'ATMOSPHAERA', name: '大氣', pages: 'P.104–124 · P.234–235',
+      lead: '整理大氣溫壓垂直分層、飽和曲線與雲霧成因、氣壓梯度力與風向判讀、地面天氣圖與冷暖滯留鋒剖面。'
+    },
+    {
+      id: 5, latin: 'OCEANUS', name: '海洋', pages: 'P.138–165',
+      lead: '拆解海水溫鹽密結構、波浪淺化與海岸侵蝕、臺灣周圍海流與湧升流、潮汐週期，以及赤道海氣交互與聖嬰現象。'
+    },
+    {
+      id: 6, latin: 'CALAMITAS', name: '天然災害', pages: 'P.178–194',
+      lead: '聚焦臺灣最常考的颱風路徑結構與地震定位，透過互動步驟圖練習由 S-P 時間差反推震央與規模震度判別。'
+    },
+    {
+      id: 7, latin: 'CLIMA', name: '氣候與永續', pages: 'P.206–219',
+      lead: '結合米蘭科維奇天文週期、太陽能量收支與正負回饋機制，釐清溫室效應、全球暖化與永續資源的時間尺度。'
+    },
+    {
+      id: 0, latin: 'COMPENDIUM', name: '總整理與複測', pages: 'P.242–253',
+      lead: '收錄講義最後 12 頁手寫重點與勘誤、海洋錯題訂正弱點，以及依學測觀念改寫的地科混合複測，適合考前二十分鐘快速掃描。'
     }
   ];
+
+  const OB_SCANS = [211, 222, 223, 224, 225, 226, 227, 234, 235, 238, 239, 240];
+  const OB_SUPPLEMENTS = (() => {
+    const svg = (label, h, art) => `<svg viewBox="0 0 440 ${h}" width="100%" role="img" aria-label="${label}" fill="currentColor" text-anchor="middle" font-size="16">${art}</svg>`;
+    const tbl = rows => '<table>' + rows.map((r, i) => '<tr>' + r.split('|').map(s => i ? '<td>' + s + '</td>' : '<th>' + s + '</th>').join('') + '</tr>').join('') + '</table>';
+    const chk = (q, a) => '<h2 id="隨堂練習">隨堂練習</h2><details><summary>' + q + '</summary><p>' + a + '</p></details>';
+    const fronts = svg('兩道鋒面向右移動，雨區都偏冷空氣側', 164, [0, 1].map(i => `<g transform="translate(${i * 222} 0)">
+      <text x="108" y="20">${i ? '暖鋒' : '冷鋒'}　→</text>
+      <path d="M6 140H212" stroke="currentColor"/>
+      <path d="${i ? 'M52 140L210 65V140Z' : 'M6 140V49H46Q60 112 124 140Z'}" fill="var(--primary)" fill-opacity=".18" stroke="var(--primary)"/>
+      <text x="43" y="126">${i ? '暖' : '冷'}</text><text x="172" y="126">${i ? '冷' : '暖'}</text>
+      <g stroke="var(--primary)" stroke-width="2">${Array.from({ length: i ? 10 : 6 }, (_, j) => '<path d="M' + ((i ? 78 : 67) + j * (i ? 13 : 9)) + ' 48l-5 18"/>').join('')}</g>
+      <text x="109" y="160">${i ? '鋒前 · 廣' : '鋒面及鋒後 · 窄'}</text></g>`).join(''));
+    const moon = svg('在臺灣朝南觀察的月相示意，盈月右亮，虧月左亮', 131, ['朔', '眉月', '上弦', '盈凸', '望', '虧凸', '下弦', '殘月'].map((t, i) => {
+      const r = 20, k = Math.cos(i * Math.PI / 4), d = i <= 4 ? 1 : 0;
+      return `<g transform="translate(${27 + i * 55} 35)"><circle r="20" fill="#192249" stroke="currentColor"/>${i ? '<path fill="#ffedbb" d="M0 -20A20 20 0 0 ' + d + ' 0 20A' + Math.max(0.01, Math.abs(r * k)) + ' 20 0 0 ' + (k < 0 ? d : 1 - d) + ' 0 -20"/>' : ''}<text y="49">${t}</text></g>`;
+    }).join('') + '<text x="128" y="119">亮面增加 →</text><text x="336" y="119">亮面減少 →</text>');
+
+    const extraChapters = [
+      {
+        idx: 32, unit: 4, title: '鋒面系統', ps: 'P.234–235',
+        html: `<h2>觸類旁通 01　先找冷空氣</h2>
+        <p>兩個溫度、濕度不同的氣團相遇，交界的過渡帶稱為鋒面。冷空氣密度大，貼在下方。暖空氣沿交界面上升，冷卻、凝結成雲，水氣足夠時便降雨。</p>
+        <figure class="atDiagram">${fronts}<figcaption>兩道鋒面向右移動，雨區都偏冷空氣側</figcaption></figure>
+        <p><strong>看圖先畫移動箭頭。</strong>前方叫鋒前，通過的地方叫鋒後。兩種鋒面的雨區都偏冷空氣側，所以冷鋒的雨偏後，暖鋒的雨偏前。</p>
+        ${tbl(['判讀|冷鋒|暖鋒', '誰往前推|冷氣團|暖氣團', '坡度與速度|較陡、較快|較緩、較慢', '典型降雨|鋒面及鋒後，強而窄|鋒前，弱而廣', '地面符號|藍三角|紅半圓'])}
+        <h2>鋒面經過臺灣</h2>
+        <p>秋冬常受西伯利亞大陸冷高壓影響。冷鋒接近時氣壓常先降，通過後氣壓回升、氣溫下降，風向常從偏南轉偏北。夏季太平洋高壓周邊常帶來東南風或南風。</p>
+        <h3>滯留鋒</h3><p>冷暖氣團勢力相當，鋒面徘徊。紅半圓與藍三角分列兩側。可能連日細雨，也可能有強對流豪雨。春末夏初暖氣團增強，梅雨帶向北移，臺灣約 5～6 月，長江中下游約 6～7 月。</p>
+        <h3>囚錮鋒</h3><p>冷鋒追上暖鋒，暖空氣被抬離地表，三角與半圓交替排在同側。近地面冷暖差異逐漸減小，氣旋通常逐漸減弱。</p>
+        <h2>天氣圖怎麼配對？</h2><p>先找鋒線和低壓中心，再比測站的風向、氣壓轉折與降雨時段。溫帶氣旋常伴隨鋒面。颱風主要從水氣凝結取得潛熱，眼內多下沉，眼牆才有強烈上升氣流。</p>
+        ${chk('鋒面還沒到，測站已經持續下雨，哪種鋒面較典型？', '暖鋒。暖空氣沿緩坡爬升，在前方的冷空氣上方形成廣闊雨區。')}`
+      },
+      {
+        idx: 33, unit: 2, title: '月相與日月食', ps: 'P.238–240',
+        html: `<h2>觸類旁通 02　亮面朝向太陽</h2>
+        <p>太陽照亮月球約一半。月球繞地球公轉，從地球看見的亮面比例隨之改變。從月球看地球，兩者的盈虧大致互補。</p>
+        <figure class="atDiagram">${moon}<figcaption>在臺灣朝南觀察的月相示意，盈月右亮，虧月左亮</figcaption></figure>
+        <p>在臺灣面向南方，右手是西。盈月西側亮，虧月東側亮。接近地平線時，亮面可能看起來傾斜。</p>
+        ${tbl(['月相|農曆約|月升|中天|月落', '朔|初一|06|12|18', '上弦|初七、初八|12|18|24', '望|十五、十六|18|24|06', '下弦|廿二、廿三|24|06|12'])}
+        <p>上表用地方太陽時粗估。先找中天，再前後各推約 6 小時。實際升落受緯度和月球赤緯影響。</p>
+        <h2>日食與月食</h2>
+        <figure class="atDiagram">${svg('日食時月球居中，月食時地球居中', 132, [0, 1].map(i => `<g transform="translate(0 ${34 + i * 64})"><text x="30" y="5">${i ? '月食' : '日食'}</text><path stroke="currentColor" d="M110 0H375"/><circle cx="108" r="27" fill="#e6a533"/><text x="108" y="5" fill="#222">日</text>${[0, 1].map(j => `<circle cx="${242 + j * 132}" r="${i === j ? 14 : 21}" fill="${i === j ? '#616680' : '#2844c7'}"/><text x="${242 + j * 132}" y="5" fill="white">${i === j ? '月' : '地'}</text>`).join('')}</g>`).join(''))}<figcaption>日食時月球居中，月食時地球居中</figcaption></figure>
+        <p><strong>朔可能日食。</strong>月球擋住太陽，通常從太陽西緣開始。月球視直徑較小且正對時可見日環食，夠大且完全遮住光球時可見日全食。</p>
+        <p><strong>望可能月食。</strong>月球進入地影，通常從月面東緣開始。滿月傍晚東升時太陽在西方，地球居中。月偏食的地影邊緣呈圓弧，能幫助推論地球形狀。</p>
+        <p>白道面與黃道面夾約 5°，朔、望還要靠近兩軌道面的交點才可能發生食。平常看見的太陽圓盤是光球。日冕雖熱但稀薄，可見光很暗，日全食時較易顯現，也可用日冕儀或太空 X 光望遠鏡觀測。</p>
+        <h2>月相推潮差，潮位圖判漲退</h2>
+        <p>朔、望時日月引潮作用加強，滿潮較高、乾潮較低，潮差大。上、下弦時日月方向約成直角，潮差小。除夕接近朔，理想模型中正午附近滿潮，午後退潮。花蓮實測會受地形影響，海灘縮小表示正在漲潮，尚不能斷定已滿潮。</p>
+        <h2>北極星仰角為何能作為證據？</h2><p>北極星距地球約 430 光年，各地接收的光線近乎平行。若地表平坦，各地水平線也平行，仰角應近乎相同。往北走仰角升高，表示當地水平面方向改變，支持地表彎曲。</p>
+        ${chk('凌晨 6 時月球正好中天，約是什麼月相？', '下弦月。約午夜升起、正午落下，接近小潮。')}`
+      }
+    ];
+
+    const notesByIdx = {
+      21: '<p><a href="#earth/32">觸類旁通 · 鋒面剖面與天氣圖 →</a></p>',
+      12: '<p><a href="#earth/33">觸類旁通 · 北極星仰角與月食 →</a></p>',
+      25: '<p><a href="#earth/33">觸類旁通 · 月相與潮差 →</a></p>',
+      14: '<h2>先判季節，再看距離</h2><p>同一年內地軸指向近似固定。北極朝太陽傾，北半球晝長、日照較直，是夏季。若夏季又在近日點，冬季在遠日點，季節溫差會加大。傾角增大也會加強季節差異。</p>',
+      29: `<h2>太陽能量收支 · P.222</h2><p>把大氣頂端收到的能量當成 100 份。往下追蹤每一份能量，注意「抵達地表」和「地表吸收」差了地表反射的 4 份。</p>
+      <figure class="atDiagram">${svg('反射三成，大氣和雲吸收兩成，地表吸收五成', 100, '<path fill="var(--primary)" opacity=".2" d="M0 8h132v26H0z"/><path fill="var(--primary)" opacity=".55" d="M132 8h88v26h-88z"/><path fill="var(--primary)" d="M220 8h220v26H220z"/><text x="66" y="58">反射 30%</text><text x="176" y="58">吸收 20%</text><text x="330" y="58">地表吸收 50%</text><text x="66" y="83">氣、雲、地</text><text x="176" y="83">大氣與雲</text><text x="330" y="83">175 W/m²</text>')}<figcaption>大氣頂端入射能量 100 份去向</figcaption></figure>
+      <h2>回饋如何判斷？</h2><p>降溫 → 冰雪擴張 → 反照率上升 → 吸收減少 → 繼續降溫。這是正回饋。長期降溫使矽酸鹽化學風化減慢，消耗的 CO₂ 減少，抵銷部分降溫，屬負回饋。</p>`,
+      30: '<h2>碳從哪裡來？</h2><p>化石燃料燃燒把岩石圈的碳送入大氣。農業施氮肥會增加 N₂O 排放，反芻動物會排放 CH₄。水氣能吸收長波輻射，全球暖化時它主要放大原有的升溫。</p>'
+    };
+    return { extraChapters, notesByIdx };
+  })();
+
+  const OB_NOTES_CATALOG = (() => {
+    const list = [];
+    if (typeof atlasData !== 'undefined' && Array.isArray(atlasData.items)) {
+      for (let i = 1; i < atlasData.items.length; i++) {
+        const it = atlasData.items[i];
+        list.push({
+          idx: i,
+          unit: it.unit,
+          title: it.title,
+          ps: it.ps || (i === 1 ? 'P.242–253' : i === 2 ? 'P.166–175' : '混合複測'),
+          html: it.html || ''
+        });
+      }
+      OB_SUPPLEMENTS.extraChapters.forEach(c => list.push(c));
+    }
+    return list;
+  })();
+
+  const OB_EXCERPT_CACHE = new Map();
+  function getChapterExcerpt(ch) {
+    if (OB_EXCERPT_CACHE.has(ch.idx)) return OB_EXCERPT_CACHE.get(ch.idx);
+    const box = document.createElement('div');
+    box.innerHTML = ch.html || '';
+    box.querySelectorAll('table, svg, math, details, button, .atSteps').forEach(el => el.remove());
+    let text = '';
+    const paras = [...box.querySelectorAll('p, li')].map(el => el.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    text = paras.join(' ').slice(0, 130);
+    if (!text) text = box.textContent.replace(/\s+/g, ' ').trim().slice(0, 130);
+    OB_EXCERPT_CACHE.set(ch.idx, text);
+    return text;
+  }
+
+  function scanSrc(n) {
+    return n >= 1200 ? 'climate/' + OB_SCANS[n - 1200] + (n === 1211 ? '.jpeg' : '.webp')
+      : n >= 1144 ? 'hazards/' + n + '.webp'
+      : n > 1000 ? 'sea/' + n + '.webp'
+      : 'atlas/' + String(n).padStart(3, '0') + '.webp';
+  }
+  function scanLabel(n) {
+    const pages = (typeof atlasData !== 'undefined' && atlasData.pages) ? atlasData.pages : [];
+    return n >= 1200 ? '地科原頁 P.' + OB_SCANS[n - 1200]
+      : n >= 1144 ? '天然災害手寫訂正 P.' + [195, 196, 197, 199, 200][n - 1144]
+      : n > 1000 ? '海洋訂正 P.' + [166, 167, 168, 169, 170, 173, 174, 175][n - 1136]
+      : '講義 ' + (pages[n - 1] || ('#' + n));
+  }
+  function openScan(n) {
+    const dlg = document.getElementById('obReader');
+    if (!dlg) return;
+    const start = n >= 1200 ? 1200 : n >= 1144 ? 1144 : n > 1000 ? 1136 : 1;
+    const end = n >= 1200 ? 1211 : n >= 1144 ? 1148 : n > 1000 ? 1143 : 215;
+    const num = Math.min(end, Math.max(start, n));
+    dlg.innerHTML = `<div class="ob-reader-head">
+        <button type="button" class="ob-soft-btn" id="obReaderClose">✕ 關閉</button>
+        <select id="obReaderSel" aria-label="選擇講義原頁">${Array.from({ length: end - start + 1 }, (_, i) => {
+          const id = start + i;
+          return `<option value="${id}" ${id === num ? 'selected' : ''}>${scanLabel(id)}</option>`;
+        }).join('')}</select>
+        <button type="button" class="ob-soft-btn" id="obReaderZoom">放大檢視</button>
+      </div>
+      <div class="ob-reader-body" id="obReaderBody">
+        <img src="${scanSrc(num)}" alt="${scanLabel(num)}">
+      </div>
+      <div class="ob-reader-foot">
+        <button type="button" class="ob-soft-btn" id="obReaderPrev" ${num === start ? 'disabled' : ''}>← 上一頁</button>
+        <span>${num - start + 1} / ${end - start + 1}</span>
+        <button type="button" class="ob-soft-btn" id="obReaderNext" ${num === end ? 'disabled' : ''}>下一頁 →</button>
+      </div>`;
+    if (!dlg.open) dlg.showModal();
+    document.getElementById('obReaderClose').onclick = () => dlg.close();
+    document.getElementById('obReaderSel').onchange = e => openScan(+e.target.value);
+    const body = document.getElementById('obReaderBody');
+    const zoomBtn = document.getElementById('obReaderZoom');
+    const toggleZoom = () => {
+      const big = body.classList.toggle('big');
+      zoomBtn.textContent = big ? '恢復大小' : '放大檢視';
+    };
+    zoomBtn.onclick = toggleZoom;
+    body.querySelector('img').onclick = toggleZoom;
+    document.getElementById('obReaderPrev').onclick = () => openScan(num - 1);
+    document.getElementById('obReaderNext').onclick = () => openScan(num + 1);
+    dlg.onkeydown = e => {
+      if (e.target.tagName === 'SELECT' || body.classList.contains('big')) return;
+      if (e.key === 'ArrowRight' && num < end) openScan(num + 1);
+      if (e.key === 'ArrowLeft' && num > start) openScan(num - 1);
+    };
+  }
 
   const root = document.getElementById('obRoot');
   const app = document.getElementById('obApp');
   const state = {
     theme: 'light',
-    view: 'bank',
+    view: 'notes',
     subject: '',
     term: '',
     stars: new Set(['E07', 'C04']),
@@ -1424,7 +2013,11 @@
     ans: '',
     conf: '',
     submitted: false,
-    chapter: 'ch6',
+    notesLevel: 'themes',
+    notesUnit: 2,
+    notesChapter: 6,
+    notesQuery: '',
+    visitedChapters: new Set([6]),
     answeredCount: 24
   };
 
@@ -1446,10 +2039,49 @@
   }
 
   function setView(v) {
+    if (v === 'notes' && state.view === 'notes' && state.notesLevel !== 'themes') {
+      state.notesLevel = 'themes';
+      state.notesQuery = '';
+    }
     state.view = v;
     root.dataset.view = v;
     document.querySelectorAll('.ob-nav-btn').forEach(b => b.classList.toggle('on', b.dataset.nav === v));
     render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function openNotesThemes() {
+    state.view = 'notes';
+    state.notesLevel = 'themes';
+    state.notesQuery = '';
+    root.dataset.view = 'notes';
+    document.querySelectorAll('.ob-nav-btn').forEach(b => b.classList.toggle('on', b.dataset.nav === 'notes'));
+    renderNotes();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function openNotesUnit(unitId) {
+    state.view = 'notes';
+    state.notesLevel = 'unit';
+    state.notesUnit = Number(unitId);
+    state.notesQuery = '';
+    root.dataset.view = 'notes';
+    document.querySelectorAll('.ob-nav-btn').forEach(b => b.classList.toggle('on', b.dataset.nav === 'notes'));
+    renderNotes();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function openNotesChapter(idx) {
+    const ch = OB_NOTES_CATALOG.find(x => x.idx === Number(idx));
+    if (!ch) return openNotesThemes();
+    state.view = 'notes';
+    state.notesLevel = 'chapter';
+    state.notesUnit = ch.unit;
+    state.notesChapter = ch.idx;
+    state.visitedChapters.add(ch.idx);
+    root.dataset.view = 'notes';
+    document.querySelectorAll('.ob-nav-btn').forEach(b => b.classList.toggle('on', b.dataset.nav === 'notes'));
+    renderNotes();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -1537,7 +2169,7 @@
     { en: '01  PHYSICS', zh: '物理', view: 'bank', subj: 'P', fig: '09 / 23', sub: 'PHYSICA · 物理已練' },
     { en: '02  CHEMISTRY', zh: '化學', view: 'bank', subj: 'C', fig: '07 / 22', sub: 'CHEMIA · 化學已練' },
     { en: '03  BIOLOGY', zh: '生物', view: 'bank', subj: 'B', fig: '06 / 28', sub: 'BIOLOGIA · 生物已練' },
-    { en: '04  EARTH', zh: '地科', view: 'notes', subj: '', fig: '28 篇', sub: 'TERRA · 地科筆記' },
+    { en: '04  EARTH', zh: '地科', view: 'notes', subj: '', fig: '33 篇', sub: 'TERRA · 地科筆記' },
     { en: '05  ARCHIVE', zh: '全部題庫', view: 'bank', subj: '', fig: '24 / 81', sub: 'ARCHIVE · 全部題庫' },
     { en: '06  PRACTICA', zh: '開始練習', view: 'quiz', subj: '', fig: '10 題', sub: 'PRACTICA · 四科混合' },
     { en: '07  ANALYSIS', zh: '學習分析', view: 'analysis', subj: '', fig: '82%', sub: 'ANALYSIS · 整題正確率' },
@@ -1626,7 +2258,7 @@
       <div class="ob-home-clock">${pad(d.getHours())}:${pad(d.getMinutes())}<span>${wk} · ${pad(d.getDate())} ${mo}</span></div>
       <div id="obWheel"></div>
       <div class="ob-home-shortcuts">
-        <button type="button" class="ob-short-btn" onclick="setView('notes')">學測地科筆記 · 28 篇</button>
+        <button type="button" class="ob-short-btn" onclick="openNotesThemes()">學測地科筆記 · 33 篇（主題三層版）</button>
         <button type="button" class="ob-short-btn" onclick="setView('bank')">全部題庫 · 兩欄細線版 ↗</button>
         <button type="button" class="ob-short-btn" onclick="setView('analysis')">學習分析與進度總覽 ↗</button>
       </div>
@@ -1832,47 +2464,319 @@
     });
   }
 
-  function renderNotes() {
-    const ch = OB_CHAPTERS.find(x => x.id === state.chapter) || OB_CHAPTERS[0];
+  function getThemeById(unitId) {
+    return OB_THEMES.find(t => t.id === Number(unitId)) || OB_THEMES[0];
+  }
+
+  function getChaptersForTheme(unitId) {
+    return OB_NOTES_CATALOG.filter(c => c.unit === Number(unitId));
+  }
+
+  function renderNotesThemes() {
+    const total = OB_NOTES_CATALOG.length;
+    const readCount = state.visitedChapters.size;
+    const pct = total ? Math.max(8, Math.round((readCount / total) * 100)) : 0;
+
+    app.innerHTML = `<div class="ob-page">
+      <div class="ob-main">
+        <span class="ob-eyebrow">TERRA <span>·</span> 03</span>
+        <h1 class="ob-h1">地科筆記</h1>
+        <p class="ob-count">${total} 篇　·　7 大單元與總整理　·　附原頁講義</p>
+        <div class="ob-lead">
+          依照 Oblivaria（<em>Musica Universalis</em>）的「主題 → 章節 → 內文」三層結構重排全冊學測地科筆記。先選一個主題打開章節目錄，再點選想複習的篇目，進入內文後右側提供 VOLUMEN 卷目與講義原頁檢視。
+        </div>
+
+        <div class="ob-themata-head">
+          <span class="ob-themata-label">THEMATA · 主題</span>
+        </div>
+
+        <div class="ob-themata" role="list" aria-label="地科筆記主題目錄">
+          ${OB_THEMES.map(theme => {
+            const count = getChaptersForTheme(theme.id).length;
+            return `<button type="button" class="ob-theme-row" role="listitem" data-open-theme="${theme.id}">
+              <span class="ob-theme-latin">${theme.latin}</span>
+              <span class="ob-theme-title">${theme.name}</span>
+              <span class="ob-theme-count">${count} 篇</span>
+            </button>`;
+          }).join('')}
+        </div>
+
+        <div class="ob-themata-foot">
+          <button type="button" class="ob-ghost-link" id="obOpenScans">翻閱全部 215 張講義原頁 ↗</button>
+          <button type="button" class="ob-ghost-link" id="obQuickCh6">快速試讀：恆星的亮度、光度與顏色 →</button>
+        </div>
+      </div>
+
+      <aside class="ob-rail-col" aria-label="迷你進度星盤">
+        <button type="button" class="ob-mini-dial" onclick="setView('home')" title="回到星盤首頁" aria-label="回到星盤首頁">
+          ${miniDialSvg(pct)}
+        </button>
+        <div class="ob-dial-meta">
+          <b>${pad(readCount)} / ${total}</b>
+          TERRA · 已閱篇數
+        </div>
+      </aside>
+    </div>`;
+
+    app.querySelectorAll('[data-open-theme]').forEach(btn => {
+      btn.addEventListener('click', () => openNotesUnit(btn.dataset.openTheme));
+    });
+    const scansBtn = document.getElementById('obOpenScans');
+    if (scansBtn) scansBtn.addEventListener('click', () => openScan(1));
+    const quickBtn = document.getElementById('obQuickCh6');
+    if (quickBtn) quickBtn.addEventListener('click', () => openNotesChapter(6));
+  }
+
+  function renderNotesUnit() {
+    const theme = getThemeById(state.notesUnit);
+    const allInUnit = getChaptersForTheme(theme.id);
+    const q = state.notesQuery.trim().toLowerCase();
+    const list = allInUnit.filter(ch => {
+      if (!q) return true;
+      return (ch.title + ' ' + ch.ps + ' ' + getChapterExcerpt(ch)).toLowerCase().includes(q);
+    });
+    const readInUnit = allInUnit.filter(c => state.visitedChapters.has(c.idx)).length;
+    const pct = allInUnit.length ? Math.max(12, Math.round((readInUnit / allInUnit.length) * 100)) : 20;
+
+    app.innerHTML = `<div class="ob-page">
+      <div class="ob-main">
+        <div class="ob-eyebrow ob-eyebrow-nav">
+          <button type="button" class="ob-crumb" onclick="openNotesThemes()">TERRA · 03</button>
+          <span class="ob-crumb-sep">/</span>
+          <span class="ob-crumb-cur">${theme.name}</span>
+        </div>
+        <h1 class="ob-h1">${theme.name}</h1>
+        <div class="ob-unit-meta">
+          <span>${allInUnit.length} 篇　·　${theme.pages}</span>
+          <button type="button" class="ob-ghost-link" onclick="openNotesThemes()">← 返回全部主題</button>
+        </div>
+        <div class="ob-lead">${theme.lead}</div>
+
+        <div class="ob-toolbar">
+          <label class="ob-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="obNotesSearch" type="search" placeholder="搜尋「${theme.name}」章節或關鍵字" value="${state.notesQuery.replace(/"/g, '&quot;')}">
+          </label>
+        </div>
+
+        <div class="ob-list">
+          ${list.length ? list.map(ch => {
+            const seen = state.visitedChapters.has(ch.idx);
+            return `<div class="ob-row">
+              <div class="ob-row-code">${ch.ps}</div>
+              <button type="button" class="ob-row-main" data-open-ch="${ch.idx}">
+                <span class="ob-row-title">${ch.title}</span>
+                <p class="ob-row-excerpt">${getChapterExcerpt(ch)}</p>
+              </button>
+              <div class="ob-row-aside">
+                <span class="ob-status ${seen ? 'ok' : ''}">${seen ? '已閱' : '閱讀 →'}</span>
+              </div>
+            </div>`;
+          }).join('') : `<p style="padding:36px 0;color:var(--mut);font-family:var(--sans);font-size:14px;">「${theme.name}」內沒有符合「${state.notesQuery}」的章節。</p>`}
+        </div>
+      </div>
+
+      <aside class="ob-rail-col" aria-label="迷你進度星盤">
+        <button type="button" class="ob-mini-dial" onclick="openNotesThemes()" title="返回全部主題" aria-label="返回全部主題">
+          ${miniDialSvg(pct)}
+        </button>
+        <div class="ob-dial-meta">
+          <b>${pad(readInUnit)} / ${pad(allInUnit.length)}</b>
+          ${theme.latin}
+        </div>
+      </aside>
+    </div>`;
+
+    const input = document.getElementById('obNotesSearch');
+    if (input) {
+      input.addEventListener('input', e => {
+        state.notesQuery = e.target.value;
+        renderNotesUnit();
+        const next = document.getElementById('obNotesSearch');
+        if (next) { next.focus(); next.setSelectionRange(state.notesQuery.length, state.notesQuery.length); }
+      });
+    }
+    app.querySelectorAll('[data-open-ch]').forEach(btn => {
+      btn.addEventListener('click', () => openNotesChapter(btn.dataset.openCh));
+    });
+  }
+
+  function renderNotesChapter() {
+    const ch = OB_NOTES_CATALOG.find(x => x.idx === state.notesChapter) || OB_NOTES_CATALOG[0];
+    const theme = getThemeById(ch.unit);
+    const unitChapters = getChaptersForTheme(theme.id);
+    const posInUnit = unitChapters.findIndex(x => x.idx === ch.idx);
+    const prevCh = posInUnit > 0 ? unitChapters[posInUnit - 1] : null;
+    const nextCh = posInUnit >= 0 && posInUnit < unitChapters.length - 1 ? unitChapters[posInUnit + 1] : null;
+
+    const pages = (typeof atlasData !== 'undefined' && atlasData.pages) ? atlasData.pages : [];
+    const firstPage = ch.ps ? ch.ps.split('–')[0] : '';
+    const pageIdx = firstPage ? pages.indexOf(firstPage) + 1 : 0;
+    const climateScans = ({ 14: 223, 25: 238, 29: 211, 30: 224, 32: 234, 33: 238 })[ch.idx];
+    const defaultScanNum = pageIdx > 0 ? pageIdx : (climateScans ? 1200 + OB_SCANS.indexOf(climateScans) : (ch.idx === 1 ? 204 : ch.idx === 2 ? 1136 : 0));
+
+    const pct = OB_NOTES_CATALOG.length ? Math.max(15, Math.round((state.visitedChapters.size / OB_NOTES_CATALOG.length) * 100)) : 50;
+
     app.innerHTML = `<div class="ob-page is-reading">
       <article class="ob-main">
-        <span class="ob-eyebrow">${ch.code} <span>·</span> ${ch.pages}</span>
+        <div class="ob-eyebrow ob-eyebrow-nav">
+          <button type="button" class="ob-crumb" onclick="openNotesThemes()">TERRA · 03</button>
+          <span class="ob-crumb-sep">/</span>
+          <button type="button" class="ob-crumb" onclick="openNotesUnit(${theme.id})">${theme.name}</button>
+          <span class="ob-crumb-sep">/</span>
+          <span class="ob-crumb-cur">${ch.ps}</span>
+        </div>
+
         <h1 class="ob-h1">${ch.title}</h1>
-        <div class="ob-lead">${ch.lead}</div>
-        <div class="ob-prose">${ch.body}</div>
+
+        <div class="ob-read-meta">
+          <div class="ob-read-meta-left">
+            <strong>${theme.name}</strong>
+            <span>${ch.ps}</span>
+          </div>
+          ${defaultScanNum ? `<button type="button" class="ob-ghost-link" id="obChapterScan">翻閱本章原頁 ↗</button>` : ''}
+        </div>
+
+        <div id="obCapitaSlot"></div>
+        <div class="ob-prose" id="obProse">${ch.html}</div>
+
+        <footer class="ob-ch-foot">
+          <div>
+            ${prevCh ? `<button type="button" class="ob-ch-nav" data-open-ch="${prevCh.idx}"><small>← 上一篇</small><span>${prevCh.title}</span></button>` : ''}
+          </div>
+          <button type="button" class="ob-ghost-link" onclick="openNotesUnit(${theme.id})">回「${theme.name}」目錄</button>
+          <div style="display:flex;justify-content:flex-end;">
+            ${nextCh ? `<button type="button" class="ob-ch-nav is-next" data-open-ch="${nextCh.idx}"><small>下一篇 →</small><span>${nextCh.title}</span></button>` : ''}
+          </div>
+        </footer>
       </article>
 
       <aside class="ob-volumen-wrap" aria-label="卷目與星盤">
-        <nav class="ob-volumen">
+        <nav class="ob-volumen" aria-label="VOLUMEN 卷目">
           <div class="ob-vol-head">VOLUMEN · 卷目</div>
-          <div class="ob-vol-unit">單元 2 · 天文</div>
-          <div class="ob-vol-list">
-            <button type="button" class="ob-vol-item ${ch.id === 'ch6' ? 'on' : ''}" data-ch="ch6">恆星的亮度、光度與顏色</button>
-            <button type="button" class="ob-vol-item" onclick="showToast('Demo 收錄三篇示範，實裝時會串接全 28 篇')">太陽系</button>
-            <button type="button" class="ob-vol-item" onclick="showToast('Demo 收錄三篇示範，實裝時會串接全 28 篇')">四季變化</button>
-          </div>
-          <div class="ob-vol-unit">單元 3 · 地質</div>
-          <div class="ob-vol-list">
-            <button type="button" class="ob-vol-item ${ch.id === 'ch15' ? 'on' : ''}" data-ch="ch15">固體地球的結構</button>
-            <button type="button" class="ob-vol-item" onclick="showToast('Demo 收錄三篇示範，實裝時會串接全 28 篇')">板塊運動</button>
-          </div>
-          <div class="ob-vol-unit">單元 7 · 氣候與永續</div>
-          <div class="ob-vol-list">
-            <button type="button" class="ob-vol-item ${ch.id === 'ch30' ? 'on' : ''}" data-ch="ch30">全球暖化與能量收支</button>
-          </div>
+          ${OB_THEMES.map(t => {
+            const items = getChaptersForTheme(t.id);
+            const activeUnit = t.id === theme.id;
+            return `<div class="ob-vol-group">
+              <button type="button" class="ob-vol-unit ${activeUnit ? 'on' : ''}" data-open-theme="${t.id}">
+                <span>${t.name}</span>
+                <span class="ob-vol-unit-cnt">${items.length}</span>
+              </button>
+              ${activeUnit ? `<div class="ob-vol-list">
+                ${items.map(item => `<button type="button" class="ob-vol-item ${item.idx === ch.idx ? 'on' : ''}" data-open-ch="${item.idx}">${item.title}</button>`).join('')}
+              </div>` : ''}
+            </div>`;
+          }).join('')}
         </nav>
 
-        <button type="button" class="ob-compact-dial" onclick="setView('home')" title="回到星盤首頁" aria-label="回到星盤首頁">
-          ${miniDialSvg(75, true)}
+        <button type="button" class="ob-compact-dial" onclick="openNotesThemes()" title="返回全部主題" aria-label="返回全部主題">
+          ${miniDialSvg(pct, true)}
         </button>
       </aside>
     </div>`;
 
-    app.querySelectorAll('[data-ch]').forEach(b => b.addEventListener('click', () => {
-      state.chapter = b.dataset.ch;
-      renderNotes();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }));
+    const prose = document.getElementById('obProse');
+    if (prose) {
+      if (typeof atlasFigure === 'function') {
+        const fig = atlasFigure(ch.idx);
+        const firstH2 = prose.querySelector('h2');
+        if (fig && firstH2) firstH2.insertAdjacentHTML('afterend', fig);
+      }
+      if (OB_SUPPLEMENTS.notesByIdx[ch.idx]) {
+        const target = prose.querySelector('[id="隨堂練習"]');
+        if (target) target.insertAdjacentHTML('beforebegin', OB_SUPPLEMENTS.notesByIdx[ch.idx]);
+        else prose.insertAdjacentHTML('beforeend', OB_SUPPLEMENTS.notesByIdx[ch.idx]);
+      }
+      prose.querySelectorAll('table').forEach(tbl => {
+        if (tbl.parentElement && tbl.parentElement.classList.contains('ob-table-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'ob-table-wrap';
+        tbl.replaceWith(wrap);
+        wrap.append(tbl);
+      });
+      prose.querySelectorAll('[data-input]').forEach(d => {
+        const j = d.dataset.input;
+        d.innerHTML = `<textarea aria-label="第 ${j} 題答案" rows="2" placeholder="寫下你的推理（Demo 試寫區）"></textarea><select aria-label="第 ${j} 題信心"><option value="">作答信心</option><option>確定</option><option>不確定</option><option>猜</option></select>`;
+      });
+
+      /* Auto-generate Oblivaria CAPITA in-page section TOC (step_32.png) */
+      const headings = [...prose.querySelectorAll('h2, h3')];
+      const capitaSlot = document.getElementById('obCapitaSlot');
+      if (capitaSlot && headings.length > 0) {
+        const itemsHtml = headings.map((h, i) => {
+          if (!h.id) h.id = `ob-sec-${ch.idx}-${i}`;
+          const cls = h.tagName === 'H3' ? 'ob-cap-h3' : 'ob-cap-h2';
+          return `<button type="button" class="${cls}" data-jump="${h.id}">${h.textContent.trim()}</button>`;
+        }).join('');
+        capitaSlot.innerHTML = `<nav class="ob-capita" aria-label="章節小標題目錄">
+          <span class="ob-capita-label">CAPITA</span>
+          <div class="ob-capita-list">${itemsHtml}</div>
+        </nav>`;
+        capitaSlot.querySelectorAll('[data-jump]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.dataset.jump);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      /* Interactive step diagram, scan reader, and internal #earth/N links */
+      prose.addEventListener('click', e => {
+        const step = e.target.closest('[data-step]');
+        if (step) {
+          const n = Number(step.dataset.step);
+          prose.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed', String(b === step)));
+          prose.querySelectorAll('[data-draw]').forEach(g => g.classList.toggle('qOff', Number(g.dataset.draw) > n));
+          prose.querySelectorAll('[data-exact]').forEach(g => {
+            g.classList.toggle('qOn', Number(g.dataset.exact) === n);
+            g.classList.toggle('qOff', Number(g.dataset.exact) !== n);
+          });
+          return;
+        }
+        const imgBtn = e.target.closest('[data-img]');
+        if (imgBtn) {
+          e.preventDefault();
+          openScan(Number(imgBtn.dataset.img));
+          return;
+        }
+        const link = e.target.closest('a[href]');
+        if (link) {
+          const href = link.getAttribute('href') || '';
+          const m = href.match(/^#earth\/(\d+)/);
+          if (m) {
+            e.preventDefault();
+            openNotesChapter(Number(m[1]));
+            return;
+          }
+          if (href === '#earth') {
+            e.preventDefault();
+            openNotesThemes();
+            return;
+          }
+          if (href.startsWith('#')) {
+            e.preventDefault();
+            window.open('./' + href, '_blank', 'noopener');
+          }
+        }
+      });
+    }
+
+    const chScanBtn = document.getElementById('obChapterScan');
+    if (chScanBtn && defaultScanNum) {
+      chScanBtn.addEventListener('click', () => openScan(defaultScanNum));
+    }
+    app.querySelectorAll('[data-open-theme]').forEach(btn => {
+      btn.addEventListener('click', () => openNotesUnit(btn.dataset.openTheme));
+    });
+    app.querySelectorAll('[data-open-ch]').forEach(btn => {
+      btn.addEventListener('click', () => openNotesChapter(btn.dataset.openCh));
+    });
+  }
+
+  function renderNotes() {
+    if (state.notesLevel === 'unit') renderNotesUnit();
+    else if (state.notesLevel === 'chapter') renderNotesChapter();
+    else renderNotesThemes();
   }
 
   function renderAnalysis() {
@@ -1920,7 +2824,7 @@
             <p>一、<em>單行細線頁首</em>：左為斜體標題與圓點，中間為斜體編號＋中文分頁，右側僅留極簡圖示與深淺色切換。</p>
             <p>二、<em>克制的 700px 閱讀主欄＋右側留白星盤</em>：不再左右撐滿 1140px，內頁右側固定懸浮迷你進度星盤，視線更集中。</p>
             <p>三、<em>兩欄細線題庫列表</em>：左欄放題號科目，右欄放標題與摘要，只用 1px 細線隔開，拿掉厚重方框與雜亂色塊。</p>
-            <p>四、<em>VOLUMEN 卷目側欄</em>：地科筆記把目錄移到右側並以細直線與迷你星盤隔開，閱讀體驗像翻書一樣乾淨。</p>
+            <p>四、<em>三層地科筆記＋VOLUMEN 卷目</em>：地科筆記先以 <code>THEMATA</code> 一主題一欄呈現，點開單元後呈現兩欄細線章節列表，進閱讀頁再附 <code>CAPITA</code> 章內目錄與右側 <code>VOLUMEN</code> 卷目。</p>
           </div>
         </div>
       </div>
