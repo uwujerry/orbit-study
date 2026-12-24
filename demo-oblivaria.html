@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星軌 Orbit｜Oblivaria 排版風格 Demo</title>
+  <meta name="description" content="星軌學測自然練習室的 Oblivaria 排版風格獨立 Demo：保留原站不覆蓋，展示極簡頁首、右側浮動迷你進度星盤、兩欄細線題庫列表、VOLUMEN 卷目側欄與靜謐刷題版面。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    @font-face {
+      font-family: "Bodoni Moda";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("fonts/bodoni-moda-latin-700-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Bodoni Moda";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/bodoni-moda-latin-400-italic.woff2") format("woff2");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 0; background: #eeebe4; }
+
+    /* Scoped Oblivaria-inspired theme tokens (never on :root) */
+    .ob-root[data-theme="light"] {
+      --bg: #eeebe4;
+      --bg-bar: rgba(238, 235, 228, 0.94);
+      --surface: #e5e1d8;
+      --surface-soft: #e9e5dc;
+      --card: #f4f1ea;
+      --txt: #1b1a20;
+      --txt-body: #34323a;
+      --mut: #7c7772;
+      --mut-2: #9b958e;
+      --line: rgba(27, 26, 32, 0.13);
+      --line-strong: rgba(27, 26, 32, 0.28);
+      --primary: #1f30ad;
+      --primary-hover: #16248c;
+      --primary-soft: rgba(31, 48, 173, 0.08);
+      --paper: #f6f3ec;
+      --good: #16795a;
+      --bad: #bc3d4b;
+      --btn-txt: #ffffff;
+      --pill-bg: #1b1a20;
+      --pill-fg: #f6f3ec;
+      color-scheme: light;
+    }
+
+    .ob-root[data-theme="dark"] {
+      --bg: #121218;
+      --bg-bar: rgba(18, 18, 24, 0.93);
+      --surface: #1b1b24;
+      --surface-soft: #171720;
+      --card: #181821;
+      --txt: #f0ebe2;
+      --txt-body: #d3cdc3;
+      --mut: #948e86;
+      --mut-2: #6f6a64;
+      --line: rgba(240, 235, 226, 0.13);
+      --line-strong: rgba(240, 235, 226, 0.28);
+      --primary: #7c93ff;
+      --primary-hover: #9db0ff;
+      --primary-soft: rgba(124, 147, 255, 0.12);
+      --paper: #f0ebe2;
+      --good: #62d4a8;
+      --bad: #f08488;
+      --btn-txt: #0f1018;
+      --pill-bg: #f0ebe2;
+      --pill-fg: #121218;
+      color-scheme: dark;
+    }
+
+    .ob-root {
+      --serif: "Bodoni Moda", "Bodoni 72", "Bodoni MT", "Didot", "Songti TC", "Noto Serif CJK TC", "Noto Serif TC", "PMingLiU", serif;
+      --sans: "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--txt);
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.75;
+      letter-spacing: 0.025em;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: clip;
+    }
+
+    .ob-root button,
+    .ob-root a,
+    .ob-root input {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+    }
+    .ob-root button {
+      border: 0;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ob-root button:focus-visible,
+    .ob-root a:focus-visible,
+    .ob-root input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .ob-root button:disabled { opacity: 0.38; cursor: default; }
+    .ob-root svg { flex-shrink: 0; vertical-align: middle; }
+    .ob-root sup, .ob-root sub { line-height: 0; }
+
+    /* ============================================================
+       1. OBLIVARIA SINGLE-LINE HAIRLINE HEADER
+       ============================================================ */
+    .ob-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-bar);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .ob-root[data-view="home"] .ob-header {
+      position: fixed;
+      left: 0;
+      right: 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom-color: transparent;
+    }
+    .ob-bar {
+      width: min(1320px, 94%);
+      margin: 0 auto;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .ob-root[data-view="home"] .ob-bar {
+      justify-content: flex-end;
+    }
+    .ob-root[data-view="home"] .ob-brand,
+    .ob-root[data-view="home"] .ob-nav {
+      display: none;
+    }
+
+    .ob-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ob-brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+    .ob-brand em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 19px;
+      letter-spacing: 0.01em;
+      color: var(--txt);
+    }
+
+    .ob-nav {
+      display: flex;
+      align-items: stretch;
+      gap: clamp(14px, 2vw, 28px);
+      height: 62px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ob-nav::-webkit-scrollbar { display: none; }
+    .ob-root button.ob-nav-btn {
+      position: relative;
+      height: 62px;
+      padding: 0 2px;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--mut);
+      white-space: nowrap;
+      gap: 6px;
+      transition: color 0.18s ease;
+    }
+    .ob-root button.ob-nav-btn i {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--mut-2);
+      letter-spacing: 0.03em;
+    }
+    .ob-root button.ob-nav-btn:hover {
+      color: var(--txt);
+    }
+    .ob-root button.ob-nav-btn.on {
+      color: var(--txt);
+    }
+    .ob-root button.ob-nav-btn.on i {
+      color: var(--mut);
+    }
+    .ob-root button.ob-nav-btn.on::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    .ob-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ob-util-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--line-strong);
+      margin: 0 4px;
+    }
+    .ob-root button.ob-icon-btn,
+    .ob-root a.ob-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: var(--txt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .ob-root button.ob-icon-btn:hover,
+    .ob-root a.ob-icon-btn:hover {
+      background: var(--surface);
+      color: var(--primary);
+    }
+    .ob-root button.ob-icon-btn.solid {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      width: 36px;
+      height: 36px;
+    }
+    .ob-root button.ob-icon-btn.solid:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .ob-demo-tag {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--mut);
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+    .ob-root a.ob-back-link {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--mut);
+      padding: 4px 8px;
+      border-bottom: 1px solid transparent;
+      white-space: nowrap;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .ob-root a.ob-back-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* ============================================================
+       2. VIEW 00: OBLIVARIA HOME STAR DIAL (step_2.png fidelity)
+       ============================================================ */
+    .ob-home {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 580px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    #obSky {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .ob-home-mark {
+      position: absolute;
+      left: 3.6%;
+      top: 7.5%;
+      margin: 0;
+      width: clamp(130px, 13.5vw, 220px);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .ob-home-mark svg { display: block; width: 100%; overflow: visible; }
+    .ob-home-mark text {
+      fill: var(--txt);
+      font-family: var(--serif);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .ob-home-clock {
+      position: absolute;
+      right: 3.6%;
+      top: 76px;
+      text-align: right;
+      line-height: 1.05;
+      font-size: clamp(28px, 3vw, 48px);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      z-index: 2;
+    }
+    .ob-home-clock span {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      color: var(--mut);
+      margin-top: 8px;
+    }
+    #obWheel {
+      position: absolute;
+      left: 41.5%;
+      top: 53%;
+      transform: translate(-50%, -50%);
+      width: min(86vw, 112svh);
+      aspect-ratio: 1200 / 1056;
+      z-index: 1;
+    }
+    #obWheel > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .ob-paths, .ob-trace, .ob-mesh { fill: none; stroke: currentColor; pointer-events: none; }
+    .ob-dashed { stroke-dasharray: 1.1 5.6; opacity: 0.45; stroke-width: 1.15; }
+    .ob-seg { stroke-width: 0.95; opacity: 0.72; }
+    .ob-axis { stroke-width: 1.05; opacity: 0.7; }
+    .ob-rail { cursor: pointer; outline: none; color: var(--txt); }
+    .ob-rail .hit { fill: none; stroke: transparent; stroke-width: 64; pointer-events: stroke; }
+    .ob-rail text {
+      fill: currentColor;
+      font-family: var(--serif);
+      paint-order: stroke;
+      stroke: var(--bg);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+    .ob-rail .en { font-size: 15px; letter-spacing: 2.8px; fill: var(--mut); }
+    .ob-rail .zh { font-size: 19px; letter-spacing: 4px; font-weight: 500; }
+    .ob-trace {
+      stroke: var(--primary);
+      opacity: 0;
+      stroke-width: 1.6;
+      stroke-dasharray: 2200;
+      stroke-dashoffset: 2200;
+      transition: opacity 0.2s ease, stroke-dashoffset 0.72s ease;
+    }
+    .ob-mesh { opacity: 0; stroke: var(--txt); stroke-width: 0.75; transition: opacity 0.35s ease; }
+    #obWheel.lit .ob-mesh { opacity: 0.16; }
+    .ob-rail:hover, .ob-rail:focus-visible { color: var(--primary); }
+    .ob-rail:hover .en, .ob-rail:focus-visible .en { fill: var(--primary); }
+    .ob-rail:hover .ob-trace, .ob-rail:focus-visible .ob-trace { opacity: 1; stroke-dashoffset: 0; }
+    .ob-disk { transition: transform 0.3s ease; }
+    #obWheel:has(.ob-ignite:hover, .ob-ignite:focus-visible) .ob-disk { transform: scale(1.045); }
+    .ob-drift { animation: obSpin var(--dur, 60s) linear infinite; }
+    @keyframes obSpin { to { transform: rotate(360deg); } }
+    .ob-ignite {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 24.4%;
+      height: 24.4%;
+      border-radius: 50%;
+    }
+    .ob-home-shortcuts {
+      position: absolute;
+      left: 3.6%;
+      bottom: 34px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .ob-root button.ob-short-btn {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: var(--mut);
+      padding: 4px 0 4px 11px;
+      border-left: 1px solid var(--line-strong);
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .ob-root button.ob-short-btn:hover {
+      color: var(--primary);
+      border-left-color: var(--primary);
+    }
+    .ob-root button.ob-readout {
+      position: absolute;
+      right: 3.6%;
+      bottom: 34px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      text-align: right;
+      line-height: 1;
+    }
+    .ob-readout strong {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(32px, 3.2vw, 54px);
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      color: var(--txt);
+    }
+    .ob-readout strong i {
+      font-style: italic;
+      font-size: 0.78em;
+      color: var(--mut);
+      margin: 0 2px;
+    }
+    .ob-readout small {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: var(--mut);
+      text-transform: uppercase;
+    }
+    .ob-readout:hover strong { color: var(--primary); }
+
+    /* ============================================================
+       3. INNER PAGE SHELL: SERENE 680px MAIN + RIGHT FLOATING RAIL
+       ============================================================ */
+    .ob-page {
+      width: min(1180px, 90%);
+      margin: 0 auto;
+      padding: clamp(52px, 6.2vw, 84px) 0 110px;
+      display: grid;
+      grid-template-columns: minmax(0, 700px) minmax(210px, 1fr);
+      column-gap: clamp(40px, 7vw, 110px);
+      align-items: start;
+    }
+    .ob-page.is-reading {
+      width: min(1240px, 92%);
+      grid-template-columns: minmax(0, 700px) minmax(260px, 340px);
+      column-gap: clamp(36px, 5.5vw, 88px);
+    }
+
+    .ob-main { min-width: 0; }
+
+    /* Editorial Masthead (exact Oblivaria step_28 / step_38 / final_step_40 rhythm) */
+    .ob-eyebrow {
+      display: block;
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      color: var(--mut);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .ob-eyebrow span { margin: 0 6px; color: var(--mut-2); }
+    .ob-h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: 0.06em;
+      color: var(--txt);
+    }
+    .ob-count {
+      margin: 14px 0 0;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      color: var(--mut);
+      letter-spacing: 0.08em;
+    }
+    .ob-lead {
+      margin: 30px 0 36px;
+      padding: 2px 0 2px 22px;
+      border-left: 1px solid var(--line-strong);
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.95;
+      color: var(--mut);
+      max-width: 640px;
+    }
+    .ob-hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 34px 0;
+    }
+
+    /* Right Floating Mini Progress Star Dial Rail */
+    .ob-rail-col {
+      position: sticky;
+      top: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-self: center;
+      gap: 14px;
+    }
+    .ob-root button.ob-mini-dial {
+      position: relative;
+      width: clamp(190px, 18vw, 240px);
+      aspect-ratio: 1 / 1;
+      color: var(--txt);
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ob-root button.ob-mini-dial:hover {
+      transform: rotate(10deg);
+    }
+    .ob-mini-dial svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .ob-dial-meta {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--mut);
+    }
+    .ob-dial-meta b {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      color: var(--txt);
+      margin-bottom: 3px;
+    }
+
+    /* ============================================================
+       4. VIEW 01: TWO-COLUMN HAIRLINE QUESTION BANK (step_30.png)
+       ============================================================ */
+    .ob-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .ob-search {
+      position: relative;
+      width: min(270px, 100%);
+    }
+    .ob-search svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--mut);
+      pointer-events: none;
+    }
+    .ob-search input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px 0 38px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--txt);
+      transition: border-color 0.18s, background-color 0.18s;
+    }
+    .ob-search input::placeholder { color: var(--mut); }
+    .ob-search input:focus {
+      border-color: var(--line-strong);
+      background: var(--card);
+      outline: none;
+    }
+
+    .ob-tabs {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ob-root button.ob-tab {
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--mut);
+      padding: 6px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .ob-root button.ob-tab:hover { color: var(--txt); }
+    .ob-root button.ob-tab.on {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Two-column hairline rows (Date/Code | Title + Excerpt) */
+    .ob-list {
+      border-top: 1px solid var(--line);
+    }
+    .ob-row {
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr) auto;
+      column-gap: 24px;
+      align-items: start;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.18s ease;
+    }
+    .ob-row-code {
+      font-family: var(--serif);
+      font-size: 13px;
+      color: var(--mut);
+      letter-spacing: 0.1em;
+      font-variant-numeric: tabular-nums;
+      padding-top: 4px;
+      white-space: nowrap;
+    }
+    .ob-row-code em {
+      font-style: normal;
+      color: var(--mut-2);
+      margin: 0 5px;
+    }
+    .ob-root button.ob-row-main {
+      display: block;
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+    }
+    .ob-row-title {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 18.5px;
+      font-weight: 500;
+      color: var(--txt);
+      line-height: 1.4;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .ob-row:hover .ob-row-title {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .ob-row-excerpt {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 7px 0 0;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--mut);
+    }
+    .ob-row-aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      padding-top: 3px;
+    }
+    .ob-status {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--mut);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .ob-status.ok { color: var(--good); }
+    .ob-status.bad { color: var(--bad); }
+    .ob-status.due { color: var(--primary); }
+    .ob-root button.ob-star {
+      width: 28px;
+      height: 28px;
+      color: var(--mut-2);
+      border-radius: 50%;
+      transition: color 0.18s, background-color 0.18s;
+    }
+    .ob-root button.ob-star:hover { color: var(--primary); background: var(--surface); }
+    .ob-root button.ob-star.saved { color: var(--primary); }
+
+    /* ============================================================
+       5. VIEW 02: SERENE QUIZ PAGE (final_step_40 soft surface feel)
+       ============================================================ */
+    .ob-quiz-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .ob-quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--mut);
+      margin-bottom: 18px;
+    }
+    .ob-quiz-meta strong {
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .ob-quiz-stem {
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.95;
+      color: var(--txt);
+      margin: 0 0 24px;
+    }
+    .ob-opt-stack {
+      display: grid;
+      gap: 10px;
+    }
+    .ob-root button.ob-opt {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 13px 16px;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--txt-body);
+      transition: border-color 0.18s, background-color 0.18s, color 0.18s;
+    }
+    .ob-root button.ob-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--txt);
+    }
+    .ob-opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--mut);
+      flex-shrink: 0;
+    }
+    .ob-opt-txt { flex: 1; min-width: 0; }
+    .ob-root button.ob-opt.chosen {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--txt);
+    }
+    .ob-root button.ob-opt.chosen .ob-opt-key {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--btn-txt);
+    }
+    .ob-root button.ob-opt.ok {
+      border-color: var(--good);
+      background: color-mix(in srgb, var(--good) 9%, transparent);
+      color: var(--txt);
+    }
+    .ob-root button.ob-opt.ok .ob-opt-key {
+      background: var(--good);
+      border-color: var(--good);
+      color: #ffffff;
+    }
+    .ob-root button.ob-opt.bad {
+      border-color: var(--bad);
+      background: color-mix(in srgb, var(--bad) 9%, transparent);
+      color: var(--txt);
+    }
+    .ob-root button.ob-opt.bad .ob-opt-key {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #ffffff;
+    }
+    .ob-root button.ob-opt:disabled { opacity: 1; }
+
+    .ob-quiz-bar {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .ob-conf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ob-conf small {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--mut);
+      margin-right: 4px;
+    }
+    .ob-root button.ob-soft-btn {
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 6px 13px;
+      min-height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--txt-body);
+      transition: border-color 0.18s, color 0.18s, background-color 0.18s;
+    }
+    .ob-root button.ob-soft-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .ob-root button.ob-soft-btn.on {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .ob-root button.ob-primary-btn {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      padding: 8px 22px;
+      min-height: 36px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: var(--btn-txt);
+      transition: background-color 0.18s ease;
+    }
+    .ob-root button.ob-primary-btn:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .ob-feedback {
+      margin-top: 22px;
+      padding: 18px 22px;
+      background: var(--surface-soft);
+      border-left: 2px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.9;
+      color: var(--txt-body);
+    }
+    .ob-feedback-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .ob-feedback-head b.ok { color: var(--good); }
+    .ob-feedback-head b.bad { color: var(--bad); }
+    .ob-feedback-head span { font-family: var(--mono); font-size: 12.5px; color: var(--mut); }
+    .ob-feedback p { margin: 0; }
+
+    /* ============================================================
+       6. VIEW 03: NOTES + VOLUMEN SIDEBAR (exact step_34.png layout)
+       ============================================================ */
+    .ob-prose {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 2.05;
+      color: var(--txt-body);
+    }
+    .ob-prose h2 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--txt);
+      margin: 2.2em 0 0.8em;
+    }
+    .ob-prose h2:first-child { margin-top: 0; }
+    .ob-prose p { margin: 0 0 1.2em; }
+    .ob-prose strong { color: var(--txt); font-weight: 600; }
+    .ob-prose a.ob-inline-link {
+      color: var(--txt);
+      border-bottom: 1px solid var(--primary);
+      padding-bottom: 1px;
+    }
+    .ob-prose a.ob-inline-link:hover { color: var(--primary); }
+    .ob-prose ul {
+      list-style: none;
+      padding-left: 1.4em;
+      margin: 0.6em 0 1.4em;
+    }
+    .ob-prose ul li {
+      position: relative;
+      margin-bottom: 0.7em;
+    }
+    .ob-prose ul li::before {
+      content: "○";
+      position: absolute;
+      left: -1.35em;
+      top: 0;
+      color: var(--mut);
+      font-size: 0.85em;
+    }
+    .ob-table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 26px;
+    }
+    .ob-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+    .ob-prose th, .ob-prose td {
+      text-align: left;
+      padding: 11px 12px 11px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .ob-prose th {
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--primary);
+      font-family: var(--serif);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .ob-formula {
+      margin: 22px 0;
+      padding: 14px 18px;
+      border-block: 1px solid var(--line);
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      overflow-x: auto;
+    }
+    .ob-prose details {
+      margin: 18px 0 24px;
+      border-block: 1px solid var(--line);
+      padding: 12px 0;
+    }
+    .ob-prose summary {
+      cursor: pointer;
+      color: var(--primary);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      list-style: none;
+    }
+    .ob-prose summary::-webkit-details-marker { display: none; }
+    .ob-prose summary::after {
+      content: "＋";
+      float: right;
+      color: var(--mut);
+    }
+    .ob-prose details[open] summary::after { content: "－"; }
+    .ob-prose details p {
+      margin: 12px 0 2px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      color: var(--txt-body);
+    }
+
+    /* VOLUMEN Right Sidebar + Vertical Hairline + Compact Mini Dial (step_34.png!) */
+    .ob-volumen-wrap {
+      position: sticky;
+      top: 96px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      column-gap: 20px;
+      align-items: start;
+    }
+    .ob-volumen {
+      padding-right: 18px;
+      border-right: 1px solid var(--line);
+    }
+    .ob-vol-head {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      letter-spacing: 0.26em;
+      color: var(--mut);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .ob-vol-unit {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      color: var(--txt);
+      margin: 16px 0 6px;
+      letter-spacing: 0.05em;
+    }
+    .ob-vol-unit:first-of-type { margin-top: 0; }
+    .ob-vol-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-left: 8px;
+    }
+    .ob-root button.ob-vol-item {
+      justify-content: flex-start;
+      text-align: left;
+      width: 100%;
+      padding: 5px 0 5px 12px;
+      border-left: 2px solid transparent;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--mut);
+      line-height: 1.55;
+      transition: color 0.16s, border-color 0.16s;
+    }
+    .ob-root button.ob-vol-item:hover { color: var(--txt); }
+    .ob-root button.ob-vol-item.on {
+      color: var(--txt);
+      font-weight: 500;
+      border-left-color: var(--primary);
+    }
+    .ob-root button.ob-compact-dial {
+      width: 82px;
+      height: 82px;
+      color: var(--txt);
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .ob-root button.ob-compact-dial:hover { transform: rotate(15deg); }
+    .ob-compact-dial svg { display: block; width: 100%; height: 100%; }
+
+    /* ============================================================
+       7. VIEW 04: EDITORIAL ANALYSIS & OVERVIEW (step_22.png)
+       ============================================================ */
+    .ob-kv-section {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      column-gap: 24px;
+      align-items: start;
+    }
+    .ob-kv-label {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--txt);
+      letter-spacing: 0.08em;
+      padding-top: 3px;
+    }
+    .ob-kv-body { min-width: 0; }
+    .ob-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ob-stat-cell small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--mut);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .ob-stat-cell strong {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--txt);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .ob-bar-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) 74px;
+      align-items: center;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ob-bar-row:last-child { border-bottom: 0; }
+    .ob-bar-name {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--txt);
+    }
+    .ob-track {
+      height: 2px;
+      background: var(--line);
+      width: 100%;
+      overflow: hidden;
+    }
+    .ob-track > div {
+      height: 100%;
+      background: var(--primary);
+    }
+    .ob-bar-num {
+      text-align: right;
+      font-family: var(--serif);
+      font-size: 13px;
+      color: var(--mut);
+      font-variant-numeric: tabular-nums;
+    }
+    .ob-note-block p {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 15.5px;
+      line-height: 1.95;
+      color: var(--txt-body);
+    }
+    .ob-note-block p:last-child { margin-bottom: 0; }
+    .ob-note-block em {
+      font-style: normal;
+      border-bottom: 1px solid var(--primary);
+      padding-bottom: 1px;
+    }
+
+    /* Toast */
+    #obToast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+      max-width: 92vw;
+    }
+    #obToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       8. RESPONSIVE (Tablet & Mobile 390px)
+       ============================================================ */
+    @media (max-width: 980px) {
+      .ob-page,
+      .ob-page.is-reading {
+        grid-template-columns: 1fr;
+        row-gap: 44px;
+      }
+      .ob-rail-col {
+        position: static;
+        order: -1;
+        flex-direction: row;
+        justify-content: flex-start;
+        justify-self: start;
+        gap: 18px;
+      }
+      .ob-root button.ob-mini-dial { width: 88px; }
+      .ob-dial-meta { text-align: left; }
+      .ob-volumen-wrap {
+        position: static;
+        grid-template-columns: 1fr;
+      }
+      .ob-volumen {
+        padding-right: 0;
+        border-right: 0;
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+      }
+      .ob-root button.ob-compact-dial { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .ob-bar { height: auto; padding: 8px 0; flex-wrap: wrap; gap: 6px 12px; }
+      .ob-nav { order: 3; width: 100%; height: 42px; border-top: 1px solid var(--line); padding-top: 2px; gap: 0; justify-content: space-between; }
+      .ob-root button.ob-nav-btn { height: 40px; font-size: 12.5px; gap: 3px; }
+      .ob-root button.ob-nav-btn i { font-size: 11px; }
+      .ob-demo-tag { display: none; }
+      .ob-home-mark { top: 64px; left: 4%; width: 112px; }
+      .ob-home-clock { top: 64px; right: 4%; font-size: 24px; }
+      #obWheel { left: 50%; top: 50%; width: 108vw; }
+      .ob-rail .zh { font-size: 28px; }
+      .ob-home-shortcuts { left: 4%; bottom: 20px; }
+      .ob-root button.ob-readout { right: 4%; bottom: 20px; }
+      .ob-readout strong { font-size: 28px; }
+      .ob-page { padding: 28px 0 72px; }
+      .ob-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        row-gap: 4px;
+        padding: 18px 0;
+      }
+      .ob-row-code { grid-column: 1 / -1; padding-top: 0; font-size: 12px; }
+      .ob-kv-section { grid-template-columns: 1fr; row-gap: 14px; }
+      .ob-stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ob-drift { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="ob-root" id="obRoot" data-theme="light" data-view="bank">
+
+  <!-- Single-line Oblivaria Header -->
+  <header class="ob-header">
+    <div class="ob-bar">
+      <button type="button" class="ob-brand" onclick="setView('home')" aria-label="Orbit 回到首頁">
+        <span class="ob-brand-dot" aria-hidden="true"></span>
+        <em>Orbit Study</em>
+      </button>
+
+      <nav class="ob-nav" aria-label="Demo 頁面切換">
+        <button type="button" class="ob-nav-btn" data-nav="home"><i>00</i> 首頁</button>
+        <button type="button" class="ob-nav-btn on" data-nav="bank"><i>01</i> 題庫</button>
+        <button type="button" class="ob-nav-btn" data-nav="quiz"><i>02</i> 練習</button>
+        <button type="button" class="ob-nav-btn" data-nav="notes"><i>03</i> 地科筆記</button>
+        <button type="button" class="ob-nav-btn" data-nav="analysis"><i>04</i> 學習分析</button>
+      </nav>
+
+      <div class="ob-utils">
+        <span class="ob-demo-tag">排版 Demo · 未覆蓋原站</span>
+        <a class="ob-back-link" href="./">回原站</a>
+        <span class="ob-util-sep" aria-hidden="true"></span>
+        <button type="button" class="ob-icon-btn solid" title="開始隨機練習" aria-label="開始練習" onclick="setView('quiz')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <a class="ob-icon-btn" href="./#library" title="前往原站圖書館" aria-label="圖書館">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5h4v14M10 19V5h4v14M16 19l3-14 3 .7-3 14"/></svg>
+        </a>
+        <span class="ob-util-sep" aria-hidden="true"></span>
+        <button type="button" class="ob-icon-btn" id="obThemeBtn" title="切換淺色／深色" aria-label="切換深淺模式" onclick="toggleTheme()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="obApp"></main>
+  <div id="obToast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+  const OB_SUBJECTS = { P: '物理', C: '化學', B: '生物', E: '地科' };
+  const OB_LETTERS = 'ABCDE';
+
+  const OB_BANK = [
+    {
+      id: 'E07', s: 'E', unit: '氣流、海溫與日照', page: 20, num: 35, m: 1, key: 'C',
+      status: '待複習', statusCls: 'due',
+      stem: '接近地面的空氣流動受氣壓梯度力、科氏力與地面摩擦力影響。北半球某處有一南北向海岸線，正吹著東風風向的海風。假設從海面到陸地的等壓線分布相同，只考慮上述三力。當空氣流動到陸地上並再次達到作用力平衡時，風向會如何變化？',
+      opts: ['維持東風不變', '轉為東南風', '轉為東北風', '轉為南風', '轉為北風'],
+      why: '東風向西吹，科氏力向北，摩擦力向東，氣壓梯度力垂直等壓線向西南。上陸後風速下降，科氏力減弱，風更斜穿等壓線向西南吹，故稱東北風。'
+    },
+    {
+      id: 'P01', s: 'P', unit: '都卜勒效應', page: 1, num: 3, m: 2, key: 'BD',
+      status: '答錯', statusCls: 'bad',
+      stem: 'F1 賽車在直線跑道維持極速（等速率），經過看臺第一排靜止的小明。已知空氣中聲速為 340 m/s，下列敘述哪些正確？',
+      opts: [
+        '在直線跑道上，賽車距離小明愈近時，小明聽到的聲音頻率會愈來愈高',
+        '賽車遠離小明時，小明測到的聲波波長比原始波長（賽車靜止時引擎的波長）長',
+        '若引擎原始頻率為 340 Hz，賽車向小明接近時的聲波波長大於 1 m',
+        '賽車駛近與駛離時，小明聽到的聲音頻率會改變外，音量也會改變',
+        '小明聽到的聲音頻率變化，是因為聲速隨賽車的速度改變所造成'
+      ],
+      why: '聲源遠離，波長拉長。賽車經過時，聽到的頻率與音量都會改變。靠近時音調偏高，不代表愈近就愈高。'
+    },
+    {
+      id: 'C04', s: 'C', unit: '濃度與酸鹼', page: 5, num: 12, m: 3, key: 'ABD',
+      status: '待複習', statusCls: 'due',
+      stem: '表層海水平均 pH 由約 8.2 降至 8.1。模擬實驗於 25°C 將 CO₂ 通入含少量未溶固體的 CaCO₃ 飽和水溶液，杯底固體逐漸減少。反應式 CaCO₃(s) ＋ CO₂(aq) ＋ H₂O(l) → Ca²⁺(aq) ＋ HCO₃⁻(aq)（未平衡）。已知 10⁰·¹ ≈ 1.26，哪些正確？',
+      opts: [
+        '近代表層海水的平均 pH 約為 8.1，因此仍呈鹼性',
+        'pH 由 8.2 降至 8.1 時，[H⁺] 約變為原來的 1.26 倍',
+        '上述反應涉及多種含氧物質間的轉換，因此屬於氧化還原反應',
+        '通入 CO₂ 前，溫度不變且杯底仍有固體，移除部分未溶解的 CaCO₃ 不會改變飽和溶液的濃度',
+        '將上述反應式平衡後，1 莫耳 CaCO₃ 會消耗 2 莫耳 CO₂'
+      ],
+      why: 'pH 8.1 仍呈鹼性，氫離子濃度升為 10 的 0.1 次方倍。溫度不變且仍有固體，飽和濃度不變。反應中 CaCO₃ 和 CO₂ 消耗比為 1 比 1。'
+    },
+    {
+      id: 'B07', s: 'B', unit: '核酸與胞器功能', page: 10, num: 23, m: 3, key: 'ABD',
+      status: '已熟練', statusCls: 'ok',
+      stem: '細胞分裂前會先進行 DNA 複製。關於真核細胞 DNA 複製，下列哪些敘述正確？',
+      opts: [
+        'DNA 複製主要發生在細胞週期的間期，此時遺傳物質呈現細絲狀的染色質形態',
+        'DNA 複製為半保留複製，複製後的每條 DNA 中必含有一股舊股與一股新股',
+        'DNA 複製的過程中，遵循鹼基互補配對原則，由 RNA 聚合酶負責催化核苷酸聚合',
+        '新加入的去氧核糖核苷酸，是依照鹼基互補配對原則（A-T、C-G）連接形成新股',
+        'DNA 複製完成後，細胞核內的染色體數目與套數皆會增加一倍'
+      ],
+      why: '間期 S 期進行半保留複製，由 DNA 聚合酶延長新股。DNA 量加倍，但染色體數與套數不變。'
+    },
+    {
+      id: 'P07', s: 'P', unit: '光子與光電流', page: 3, num: 6, m: 1, key: 'C',
+      status: '已熟練', statusCls: 'ok',
+      stem: '以發光功率相同的紅光（700 nm）與紫光（400 nm）光源，分別照射同一片金屬板相同時間，皆有光電子逸出。已知光子能量 E＝hf＝hc/λ。下列何者正確？',
+      opts: [
+        '「光電子」與「電子」性質不同，是不同的粒子',
+        '兩光源的功率相同，故相同時間內兩者逸出的光電子數目也相同',
+        '相同時間內，紅光因光電效應導致的光電流比紫光大',
+        '只要紅光的功率夠大，必定能從各種金屬板中打出光電子',
+        '紅光與紫光同為可見光，兩者照射金屬板後，逸出的電子能量相同'
+      ],
+      why: '同功率、同時間總能量相同。紅光單顆光子能量較小，光子數較多，故光電流較大。'
+    },
+    {
+      id: 'E01', s: 'E', unit: '定年與地球內部', page: 11, num: 30, m: 1, key: 'C',
+      status: '未作答', statusCls: '',
+      stem: '鋯石結晶時將鈾納入晶格並排除鉛，初始鉛含量幾乎為零。鈾-238 衰變成鉛-206 的半衰期為 44.7 億年。某斑狀安山岩中的鋯石，其鉛-206 與鈾-238 原子個數比約為 0.0702，岩石年代最接近何者？',
+      opts: ['22.3 億年', '11.2 億年', '4.5 億年', '2.2 億年', '1.1 億年'],
+      why: '剩餘母元素占原本 1/(1＋0.0702) ≈ 0.934，相當於 0.1 個半衰期，約 4.47 億年。'
+    }
+  ];
+
+  const OB_CHAPTERS = [
+    {
+      id: 'ch6', unit: '單元 2 · 天文', code: 'TERRA · II / 06', title: '恆星的亮度、光度與顏色', pages: 'P.20–24',
+      lead: '把「看起來多亮（視星等 m）」與「本身多會發光（絕對星等 M）」分開圈出來，再搭配距離與表面溫度四次方，就能解開所有恆星題。',
+      body: `
+        <h2>先圈題目在比什麼</h2>
+        <div class="ob-table-wrap"><table>
+          <thead><tr><th>已知條件</th><th>要用的關係</th></tr></thead>
+          <tbody>
+            <tr><td>視星等 <em>m</em></td><td>比地球收到的亮度 <em>F = L / (4πd²)</em>（講義記作 <em>B ∝ L / d²</em>）</td></tr>
+            <tr><td>絕對星等 <em>M</em></td><td>統一移到 10 秒差距（約 32.6 光年），比同一波段的光度</td></tr>
+            <tr><td>用 <em>m</em> 與 <em>M</em> 判距離</td><td>距離 &lt; 32.6 光年時 <em>m &lt; M</em>；等於時 <em>m = M</em>；大於時 <em>m &gt; M</em>（<em>m − M</em> 愈大愈遠）</td></tr>
+            <tr><td>表面溫度與半徑</td><td>恆星總光度 <em>L = 4πR²σT⁴</em>，溫度用絕對溫度 K</td></tr>
+          </tbody>
+        </table></div>
+        <p>同類星等數字愈小愈強：視星等愈小看起來愈亮，絕對星等愈小代表本身光度愈高，差 5 等皆差 100 倍。行星可見光主要來自反射，因此火星與參宿四雖都偏紅，發光機制並不相同。</p>
+        <h2>P.24 第 12 題｜核對你的紅字訂正（2.5 倍）</h2>
+        <p>依題意用絕對星等換光度。A 比 B 小 5 等，所以 <em>L<sub>A</sub> / L<sub>B</sub> = 100</em>（不是 5 倍）。溫度比為 2，四次方已經貢獻了 16 倍。</p>
+        <div class="ob-formula">100 = (R<sub>A</sub> / R<sub>B</sub>)² × 16 &nbsp;&nbsp;⇒&nbsp;&nbsp; R<sub>A</sub> / R<sub>B</sub> = √(100 / 16) = 2.5</div>
+        <ul>
+          <li>右欄紅字寫 10/4 = 2.5 倍是正確的；當時鉛筆算成 2 倍與劃掉的 L<sub>A</sub> = 5 L<sub>B</sub> 才是易錯點。</li>
+          <li>高溫藍星<strong>單位面積</strong>在各波段輻射都較強，但<strong>總光度</strong>還要乘上表面積，因此低溫紅超巨星的光度仍可高於高溫白矮星。</li>
+          <li>恆星由熱到冷依序是藍、白、黃、橘（橙）、紅。</li>
+        </ul>
+        <details>
+          <summary>隨堂練習：同一顆恆星移到原距離的 10 倍，視星等和絕對星等怎麼變？</summary>
+          <p>收到的亮度降為 1/100，視星等增加 5；恆星本身沒變，絕對星等不變。</p>
+        </details>
+      `
+    },
+    {
+      id: 'ch15', unit: '單元 3 · 地質', code: 'TERRA · III / 15', title: '固體地球的結構', pages: 'P.74–77',
+      lead: '讀地球內部曲線前先分清「按成分」與「按力學性質」兩種切法，並牢記外核液態、內核固態。',
+      body: `
+        <h2>分層要先選標準</h2>
+        <ul>
+          <li><strong>成分分層</strong>：地殼、地函、地核。莫氏不連續面分隔地殼與地函。</li>
+          <li><strong>力學分層</strong>：岩石圈含地殼及上部地函最上方的剛性部分，下方為可緩慢變形的軟流圈。</li>
+          <li><strong>波的傳遞</strong>：P 波可通過固、液體；S 波無法在液態外核中傳遞。</li>
+        </ul>
+        <h2>用三條線找地球內部界面</h2>
+        <p>約 2,900 公里深為核函邊界（古氏不連續面），約 5,150 公里深由<strong>液態外核</strong>進入<strong>固態內核</strong>（留意 P.248 下表把內核誤寫成液態，記得改為固態）。</p>
+        <p>地函整體以固態矽酸鹽為主，但在地質時間尺度上可緩慢流動；地核以金屬鐵、鎳為主。</p>
+        <details>
+          <summary>隨堂練習：若一層內仍能傳播 S 波，波速卻略降，能直接說它整層是液體嗎？</summary>
+          <p>不能。仍能傳播 S 波表示仍有剪切剛性，屬於較軟的固態物質（如軟流圈低速帶）。</p>
+        </details>
+      `
+    },
+    {
+      id: 'ch30', unit: '單元 7 · 氣候與永續', code: 'TERRA · VII / 30', title: '全球暖化與能量收支', pages: 'P.213–214',
+      lead: '算地球與大氣整體能量收支時，只計穿過大氣層頂端最外側邊界的進出總量。',
+      body: `
+        <h2>以地球和大氣為整體算收支</h2>
+        <p>把太陽入射設為 100 單位。依 P.213 講義圖，反射 31、大氣吸收 20、地表吸收 49。整個系統吸收 69，達到長期平衡時，向太空放出的長波也要有 69。</p>
+        <ul>
+          <li><strong>水氣和二氧化碳</strong>：水氣對自然溫室效應貢獻大；人為排放增加 CO₂ 後升溫，使水氣增加而進一步增暖。</li>
+          <li><strong>冰雪反照率</strong>：變暖 → 冰雪減少 → 反照率下降 → 吸收更多太陽能 → 更暖（正回饋）。</li>
+          <li><strong>海平面</strong>：陸地冰融水與海水熱膨脹使海平面上升；浮冰融化在簡化模型下海平面幾乎不變，表層鹽度下降。</li>
+        </ul>
+        <details>
+          <summary>隨堂練習：只考海面浮冰融化，最直接能判斷的局部變化是什麼？</summary>
+          <p>表層海水被淡水稀釋，鹽度下降。判斷海平面前先看冰原本在陸地還是海上。</p>
+        </details>
+      `
+    }
+  ];
+
+  const root = document.getElementById('obRoot');
+  const app = document.getElementById('obApp');
+  const state = {
+    theme: 'light',
+    view: 'bank',
+    subject: '',
+    term: '',
+    stars: new Set(['E07', 'C04']),
+    qid: 'E07',
+    ans: '',
+    conf: '',
+    submitted: false,
+    chapter: 'ch6',
+    answeredCount: 24
+  };
+
+  const pad = n => String(n).padStart(2, '0');
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById('obToast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = state.theme;
+    if (state.view === 'home') requestAnimationFrame(drawSky);
+    showToast(state.theme === 'light' ? '已切換：米白鈷藍（淺色）' : '已切換：深夜墨藍（深色）');
+  }
+
+  function setView(v) {
+    state.view = v;
+    root.dataset.view = v;
+    document.querySelectorAll('.ob-nav-btn').forEach(b => b.classList.toggle('on', b.dataset.nav === v));
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /* ============================================================
+     SVG MINI PROGRESS DIAL (Oblivaria step_28 / step_30 / step_34)
+     ============================================================ */
+  function miniDialSvg(pct = 30, compact = false) {
+    const rOuter = 112;
+    const circ = 2 * Math.PI * rOuter;
+    const dash = ((pct / 100) * circ).toFixed(1);
+    let dots = '';
+    for (let ring = 0; ring < (compact ? 4 : 6); ring++) {
+      const r = compact ? (52 + ring * 13) : (48 + ring * 10);
+      const count = 24 + ring * 6;
+      for (let k = 0; k < count; k++) {
+        const a = (k * 2 * Math.PI) / count + ring * 0.4;
+        dots += `<circle cx="${(r * Math.cos(a)).toFixed(1)}" cy="${(r * Math.sin(a)).toFixed(1)}" r="${k % 5 === 0 ? 1.05 : 0.6}" fill="currentColor" opacity="0.28"/>`;
+      }
+    }
+    let coreRings = '';
+    for (let j = 0; j < 5; j++) {
+      const r = 13 + j * 5.2;
+      coreRings += `<circle r="${r}" fill="none" stroke="#f6f3ec" stroke-width="0.6" opacity="0.72"/>`;
+    }
+    return `<svg viewBox="-126 -126 252 252" aria-hidden="true">
+      ${dots}
+      <circle r="112" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.24"/>
+      <circle r="112" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-90)" stroke-linecap="round"/>
+      <ellipse rx="96" ry="56" transform="rotate(-38)" fill="none" stroke="currentColor" stroke-width="0.95" opacity="0.72"/>
+      <circle r="66" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.65"/>
+      <line x1="0" y1="0" x2="96" y2="-74" stroke="var(--primary)" stroke-width="1.6"/>
+      <circle cx="52" cy="-40" r="3.4" fill="var(--primary)"/>
+      <circle cx="74" cy="-57" r="2.4" fill="var(--primary)"/>
+      <circle cx="-46" cy="-47" r="2.5" fill="currentColor"/>
+      <circle cx="24" cy="61" r="2.2" fill="currentColor"/>
+      <circle r="39" fill="var(--primary)"/>
+      ${coreRings}
+      <circle r="10" fill="#f6f3ec"/>
+      <circle r="3.2" fill="var(--primary)"/>
+    </svg>`;
+  }
+
+  /* ============================================================
+     HOME STAR DIAL (step_2.png proportions)
+     ============================================================ */
+  const polar = (r, a) => [r * Math.cos(a), 0.88 * r * Math.sin(a)];
+  const arcPath = (r, a, b) => {
+    const p1 = polar(r, a), p2 = polar(r, b);
+    return `M${p1[0].toFixed(2)} ${p1[1].toFixed(2)} A${r} ${(0.88 * r).toFixed(2)} 0 ${Math.abs(a - b) > Math.PI ? 1 : 0} ${a < b ? 1 : 0} ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
+  };
+  const dot = (r, a, s) => {
+    const [x, y] = polar(r, a);
+    return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${s}"/>`;
+  };
+
+  function drawSky() {
+    const sky = document.getElementById('obSky');
+    if (!sky) return;
+    const w = sky.clientWidth, h = sky.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    sky.width = w * dpr;
+    sky.height = h * dpr;
+    const c = sky.getContext('2d');
+    c.scale(dpr, dpr);
+    const st = getComputedStyle(root);
+    const ink = st.getPropertyValue('--txt').trim() || '#1b1a20';
+    const pri = st.getPropertyValue('--primary').trim() || '#1f30ad';
+    let s = 617;
+    const rand = () => { s = (48271 * s) % 2147483647; return s / 2147483647; };
+    const scatter = () => rand() + rand() + rand() + rand() - 2;
+    const drawDot = (x, y, r, a, col) => { c.fillStyle = col; c.globalAlpha = a; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+    for (let i = 0; i < (w * h) / 760; i++) drawDot(rand() * w, rand() * h, 0.22 + Math.pow(rand(), 5) * 1.25, 0.14 + rand() * 0.6, rand() < 0.96 ? ink : pri);
+    const small = w < 720 || h > w;
+    for (let j = 0; j < (small ? 2400 : 5200); j++) {
+      const t = rand(), u = t - 0.43, belt = rand() < 0.25 ? 1 : 0;
+      const z = (h * 0.115 * (1 - t) + 10) * (belt ? 0.39 : 1) * scatter();
+      const x = w * (0.45 + 0.75 * t - 0.18 * u * u) + z + (belt ? 26 : 0);
+      const y = h * (-0.06 + 0.7 * t + 0.8 * t * t) - z * 0.42 + (small ? -0.06 * h : 0);
+      drawDot(x, y, 0.24 + rand() * rand() * 0.85, 0.18 + rand() * 0.62, rand() < 0.94 ? ink : pri);
+    }
+  }
+
+  const HOME_RINGS = [
+    { en: '01  PHYSICS', zh: '物理', view: 'bank', subj: 'P', fig: '09 / 23', sub: 'PHYSICA · 物理已練' },
+    { en: '02  CHEMISTRY', zh: '化學', view: 'bank', subj: 'C', fig: '07 / 22', sub: 'CHEMIA · 化學已練' },
+    { en: '03  BIOLOGY', zh: '生物', view: 'bank', subj: 'B', fig: '06 / 28', sub: 'BIOLOGIA · 生物已練' },
+    { en: '04  EARTH', zh: '地科', view: 'notes', subj: '', fig: '28 篇', sub: 'TERRA · 地科筆記' },
+    { en: '05  ARCHIVE', zh: '全部題庫', view: 'bank', subj: '', fig: '24 / 81', sub: 'ARCHIVE · 全部題庫' },
+    { en: '06  PRACTICA', zh: '開始練習', view: 'quiz', subj: '', fig: '10 題', sub: 'PRACTICA · 四科混合' },
+    { en: '07  ANALYSIS', zh: '學習分析', view: 'analysis', subj: '', fig: '82%', sub: 'ANALYSIS · 整題正確率' },
+    { en: '08  LIBRARY', zh: '圖書館', view: 'notes', subj: '', fig: '34 頁', sub: 'BIBLIOTHECA · 原始筆記' }
+  ];
+
+  function buildHomeWheel() {
+    const wheel = document.getElementById('obWheel');
+    if (!wheel) return;
+    const small = wheel.clientWidth < 700;
+    const theta = -0.748;
+    let orbits = '', beads = '', labels = '', net = '', coreLines = '';
+    for (let i = 0; i < 8; i++) {
+      const lower = i >= 4;
+      const r = 540 - 42 * ((i % 4) * 2 + (lower ? 1 : 0));
+      const a = lower ? Math.PI - 0.43 : Math.PI + 0.66;
+      const b = small ? (lower ? Math.PI - 0.88 : Math.PI + 0.97) : a;
+      const letterR = r + (lower ? -1 : 1) * (small ? 14 : 10);
+      const from = b + (lower ? 0.68 : -0.68), to = b + (lower ? -0.68 : 0.68);
+      orbits += `<ellipse class="ob-dashed" rx="${r}" ry="${(r * 0.88).toFixed(2)}"/><path d="${arcPath(r, theta, 0.024)}" class="ob-seg"/>`;
+      beads += dot(r, theta, i % 2 ? 3.2 : 4.2);
+      const enSpan = small ? '' : `<tspan class="en">${HOME_RINGS[i].en}　</tspan>`;
+      labels += `<g class="ob-rail" tabindex="0" role="button" aria-label="${HOME_RINGS[i].zh}" data-ring="${i}">`
+        + `<path class="hit" d="${arcPath(r + (lower ? -1 : 1) * (small ? 24 : 13), b - 135 / r, b + 135 / r)}"/>`
+        + `<path class="ob-trace" d="${arcPath(r, Math.PI, lower ? 0 : Math.PI * 2)}"/>`
+        + `<path id="obArc${i}" fill="none" d="${arcPath(letterR, from, to)}"/>`
+        + `<text text-anchor="middle"><textPath href="#obArc${i}" startOffset="50%">${enSpan}<tspan class="zh">${HOME_RINGS[i].zh}</tspan></textPath></text>`
+        + `</g>`;
+    }
+    for (let i = 0; i < 27; i++) {
+      const p1 = polar(235, (i * 2 * Math.PI) / 27), p2 = polar(235, ((i + 7) * 2 * Math.PI) / 27);
+      net += `<path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}L${p2[0].toFixed(1)} ${p2[1].toFixed(1)}"/>`;
+    }
+    for (let j = 0; j < 6; j++) {
+      const r = 72 + j * 13;
+      let pts = '';
+      for (let k = 0; k < 19 + j * 2; k++) pts += dot(r, (k * 2 * Math.PI) / (19 + j * 2) + j * 0.7, k % 7 === 1 ? 2.7 : k % 4 === 0 ? 1.9 : 1.1);
+      coreLines += `<ellipse rx="${r}" ry="${(r * 0.88).toFixed(2)}" stroke="#f6f3ec" opacity="0.65" stroke-width="0.68" fill="none"/><g transform="scale(1 .88)"><g class="ob-drift" style="--dur:${48 + j * 10}s;animation-direction:${j % 2 ? 'reverse' : 'normal'}"><g transform="scale(1 1.13636)">${pts}</g></g></g>`;
+    }
+    const rayEnd = polar(2200, theta), rayHi = polar(560, theta);
+    wheel.innerHTML = `<svg role="group" aria-label="星軌首頁選單" viewBox="-600 -528 1200 1056">`
+      + `<g class="ob-paths">${orbits}<path class="ob-axis" d="M0 0L${rayEnd[0].toFixed(1)} ${rayEnd[1].toFixed(1)}"/><path d="M0 0L${rayHi[0].toFixed(1)} ${rayHi[1].toFixed(1)}" stroke="var(--primary)" stroke-width="1.8"/></g>`
+      + `<g fill="var(--primary)">${beads}</g><g class="ob-mesh">${net}</g>${labels}`
+      + `<g class="ob-disk" aria-hidden="true"><ellipse rx="146" ry="128.5" fill="var(--primary)"/><g fill="#f6f3ec">${coreLines}<ellipse rx="54" ry="48"/></g><g fill="var(--primary)"><path d="M-10 -16 Q-14 -18 -14 -12V12 Q-14 18 -9 15 L15 3 Q21 0 15 -3Z"/><path d="M22 -25l1.8 6 6 1.8-6 1.8-1.8 6-1.8-6-6-1.8 6-1.8z"/></g></g>`
+      + `</svg>`
+      + `<button type="button" class="ob-ignite" aria-label="開始練習" onclick="setView('quiz')"></button>`;
+
+    const readout = document.getElementById('obReadout');
+    wheel.querySelectorAll('.ob-rail').forEach(el => {
+      const idx = Number(el.dataset.ring);
+      const item = HOME_RINGS[idx];
+      const show = on => {
+        wheel.classList.toggle('lit', on);
+        if (!readout) return;
+        readout.innerHTML = on
+          ? `<strong>${item.fig.replace('/', '<i>/</i>')}</strong><small>${item.sub}</small>`
+          : `<strong>${pad(state.answeredCount)} <i>/</i> 81</strong><small>PROGRESSUS · 學習進度</small>`;
+      };
+      el.addEventListener('pointerenter', () => show(true));
+      el.addEventListener('pointerleave', () => show(false));
+      el.addEventListener('focus', () => show(true));
+      el.addEventListener('blur', () => show(false));
+      el.addEventListener('click', () => {
+        if (item.subj !== undefined) state.subject = item.subj;
+        setView(item.view);
+      });
+    });
+    drawSky();
+  }
+
+  /* ============================================================
+     RENDERERS FOR ALL 5 VIEWS
+     ============================================================ */
+  function renderHome() {
+    const d = new Date();
+    const wk = d.toLocaleDateString('en-GB', { weekday: 'short' }).toUpperCase();
+    const mo = d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase();
+    app.innerHTML = `<section class="ob-home" aria-label="星軌首頁">
+      <canvas id="obSky" aria-hidden="true"></canvas>
+      <h1 class="ob-home-mark" aria-label="Orbit Study">
+        <svg viewBox="0 0 190 130" aria-hidden="true">
+          <path id="obTitleArc" d="M10 124 Q82 54 182 14" fill="none"/>
+          <text text-anchor="middle" font-size="30"><textPath href="#obTitleArc" startOffset="50%">ORBIT</textPath></text>
+        </svg>
+      </h1>
+      <div class="ob-home-clock">${pad(d.getHours())}:${pad(d.getMinutes())}<span>${wk} · ${pad(d.getDate())} ${mo}</span></div>
+      <div id="obWheel"></div>
+      <div class="ob-home-shortcuts">
+        <button type="button" class="ob-short-btn" onclick="setView('notes')">學測地科筆記 · 28 篇</button>
+        <button type="button" class="ob-short-btn" onclick="setView('bank')">全部題庫 · 兩欄細線版 ↗</button>
+        <button type="button" class="ob-short-btn" onclick="setView('analysis')">學習分析與進度總覽 ↗</button>
+      </div>
+      <button type="button" class="ob-readout" id="obReadout" onclick="setView('analysis')">
+        <strong>${pad(state.answeredCount)} <i>/</i> 81</strong>
+        <small>PROGRESSUS · 學習進度</small>
+      </button>
+    </section>`;
+    buildHomeWheel();
+  }
+
+  function renderBank() {
+    const filtered = OB_BANK.filter(q =>
+      (!state.subject || q.s === state.subject) &&
+      (!state.term.trim() || (q.id + q.unit + q.stem + OB_SUBJECTS[q.s]).toLowerCase().includes(state.term.trim().toLowerCase()))
+    );
+    const pct = Math.round((state.answeredCount / 81) * 100);
+    app.innerHTML = `<div class="ob-page">
+      <div class="ob-main">
+        <span class="ob-eyebrow">ARCHIVE <span>·</span> 01 ${state.subject ? `<span>/</span> ${OB_SUBJECTS[state.subject]}` : ''}</span>
+        <h1 class="ob-h1">${state.subject ? OB_SUBJECTS[state.subject] + '題庫' : '全部題庫'}</h1>
+        <p class="ob-count">${filtered.length} 題示範 · 全站收錄 81 題</p>
+        <div class="ob-lead">
+          依 Oblivaria 的「靜謐兩欄細線」方式重排：拿掉多餘的外框與彩色大標籤，左欄固定放題號與科目，右欄放標題與兩行題幹摘要，留出足夠的呼吸留白。點擊任一列即可直接進入練習。
+        </div>
+
+        <div class="ob-toolbar">
+          <label class="ob-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="obSearchInput" type="search" placeholder="搜尋題號、單元或關鍵字" value="${state.term.replace(/"/g, '&quot;')}">
+          </label>
+          <div class="ob-tabs" role="tablist" aria-label="科目篩選">
+            ${Object.entries({ '': '全科', ...OB_SUBJECTS }).map(([k, v]) =>
+              `<button type="button" class="ob-tab ${state.subject === k ? 'on' : ''}" data-subj="${k}">${v}</button>`
+            ).join('')}
+          </div>
+        </div>
+
+        <div class="ob-list">
+          ${filtered.length ? filtered.map(q => {
+            const saved = state.stars.has(q.id);
+            return `<div class="ob-row">
+              <div class="ob-row-code">${q.id}<em>·</em>${OB_SUBJECTS[q.s]}</div>
+              <button type="button" class="ob-row-main" data-open-q="${q.id}">
+                <span class="ob-row-title">${q.unit}</span>
+                <p class="ob-row-excerpt">${q.stem}</p>
+              </button>
+              <div class="ob-row-aside">
+                <span class="ob-status ${q.statusCls}">${q.status}</span>
+                <button type="button" class="ob-star ${saved ? 'saved' : ''}" data-star="${q.id}" aria-label="${saved ? '取消收藏' : '收藏'} ${q.id}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+                </button>
+              </div>
+            </div>`;
+          }).join('') : `<p style="padding:36px 0;color:var(--mut);font-family:var(--sans);font-size:14px;">沒有符合「${state.term}」的題目。</p>`}
+        </div>
+      </div>
+
+      <aside class="ob-rail-col" aria-label="迷你進度星盤">
+        <button type="button" class="ob-mini-dial" onclick="setView('home')" title="回到星盤首頁" aria-label="回到星盤首頁">
+          ${miniDialSvg(pct)}
+        </button>
+        <div class="ob-dial-meta">
+          <b>${pad(state.answeredCount)} / 81</b>
+          ORBITA · ${pct}%
+        </div>
+      </aside>
+    </div>`;
+
+    const input = document.getElementById('obSearchInput');
+    if (input) {
+      input.addEventListener('input', e => {
+        state.term = e.target.value;
+        renderBank();
+        const next = document.getElementById('obSearchInput');
+        if (next) { next.focus(); next.setSelectionRange(state.term.length, state.term.length); }
+      });
+    }
+    app.querySelectorAll('[data-subj]').forEach(btn => btn.addEventListener('click', () => {
+      state.subject = btn.dataset.subj;
+      renderBank();
+    }));
+    app.querySelectorAll('[data-open-q]').forEach(btn => btn.addEventListener('click', () => {
+      openQuestion(btn.dataset.openQ);
+    }));
+    app.querySelectorAll('[data-star]').forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset.star;
+      if (state.stars.has(id)) { state.stars.delete(id); showToast(`已取消收藏 ${id}`); }
+      else { state.stars.add(id); showToast(`已收藏 ${id}`); }
+      renderBank();
+    }));
+  }
+
+  function openQuestion(id) {
+    state.qid = id;
+    state.ans = '';
+    state.conf = '';
+    state.submitted = false;
+    setView('quiz');
+  }
+
+  function renderQuiz() {
+    const q = OB_BANK.find(x => x.id === state.qid) || OB_BANK[0];
+    const ok = state.submitted && state.ans === q.key;
+    const progress = state.submitted ? 100 : Math.max(15, Math.round((state.ans.length / q.m) * 75));
+    app.innerHTML = `<div class="ob-page">
+      <div class="ob-main">
+        <span class="ob-eyebrow">PRACTICA <span>·</span> 02 <span>/</span> ${OB_SUBJECTS[q.s]}</span>
+        <h1 class="ob-h1">${q.unit}</h1>
+
+        <div class="ob-quiz-switch" style="margin-top:24px;">
+          <div class="ob-tabs" aria-label="切換示範題">
+            ${['E07', 'P01', 'C04', 'B07'].map(id => {
+              const item = OB_BANK.find(x => x.id === id);
+              return `<button type="button" class="ob-tab ${q.id === id ? 'on' : ''}" data-pick-q="${id}">${id} ${OB_SUBJECTS[item.s]}</button>`;
+            }).join('')}
+          </div>
+          <button type="button" class="ob-tab" onclick="setView('bank')">← 回題庫列表</button>
+        </div>
+
+        <div class="ob-quiz-meta">
+          <strong>${q.id}</strong>
+          <span>${q.m === 1 ? '單選題' : '多選 · 應選 ' + q.m + ' 項'}</span>
+          <span>原筆記第 ${q.page} 頁 · 第 ${q.num} 題</span>
+        </div>
+
+        <p class="ob-quiz-stem">${q.stem}</p>
+
+        <div class="ob-opt-stack">
+          ${q.opts.map((opt, idx) => {
+            const c = OB_LETTERS[idx];
+            const chosen = state.ans.includes(c);
+            const right = q.key.includes(c);
+            const cls = state.submitted ? (right ? 'ok' : chosen ? 'bad' : '') : (chosen ? 'chosen' : '');
+            return `<button type="button" class="ob-opt ${cls}" data-opt="${c}" ${state.submitted ? 'disabled' : ''}>
+              <span class="ob-opt-key">${c}</span>
+              <span class="ob-opt-txt">${opt}</span>
+            </button>`;
+          }).join('')}
+        </div>
+
+        ${state.submitted ? `
+          <div class="ob-feedback">
+            <div class="ob-feedback-head">
+              <b class="${ok ? 'ok' : 'bad'}">${ok ? '答對了' : '再看一下這題'}</b>
+              <span>作答 ${state.ans}　·　參考 ${q.key}</span>
+            </div>
+            <p>${q.why}</p>
+          </div>
+          <div class="ob-quiz-bar">
+            <button type="button" class="ob-soft-btn" id="obRetry">重新作答</button>
+            <button type="button" class="ob-primary-btn" id="obNext">下一題 →</button>
+          </div>
+        ` : `
+          <div class="ob-quiz-bar">
+            <div class="ob-conf">
+              <small>把握度</small>
+              ${['確定', '不確定', '猜'].map(c =>
+                `<button type="button" class="ob-soft-btn ${state.conf === c ? 'on' : ''}" data-conf="${c}">${c}</button>`
+              ).join('')}
+            </div>
+            <button type="button" class="ob-primary-btn" id="obSubmit" ${!state.conf || state.ans.length !== q.m ? 'disabled' : ''}>送出答案</button>
+          </div>
+        `}
+      </div>
+
+      <aside class="ob-rail-col" aria-label="作答進度星盤">
+        <button type="button" class="ob-mini-dial" onclick="setView('home')" title="回到星盤首頁" aria-label="回到星盤首頁">
+          ${miniDialSvg(progress)}
+        </button>
+        <div class="ob-dial-meta">
+          <b>${state.ans.length} / ${q.m}</b>
+          ${state.submitted ? (ok ? 'RECTE · 答對' : 'REVISIO · 待複習') : 'PRACTICA · 作答中'}
+        </div>
+      </aside>
+    </div>`;
+
+    app.querySelectorAll('[data-pick-q]').forEach(b => b.addEventListener('click', () => openQuestion(b.dataset.pickQ)));
+    app.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => {
+      const c = b.dataset.opt;
+      if (state.ans.includes(c)) state.ans = state.ans.replace(c, '');
+      else if (q.m === 1) state.ans = c;
+      else if (state.ans.length < q.m) state.ans = (state.ans + c).split('').sort().join('');
+      else return showToast(`已選滿 ${q.m} 項，先點已選項目取消`);
+      renderQuiz();
+    }));
+    app.querySelectorAll('[data-conf]').forEach(b => b.addEventListener('click', () => {
+      state.conf = b.dataset.conf;
+      renderQuiz();
+    }));
+    const sub = document.getElementById('obSubmit');
+    if (sub) sub.addEventListener('click', () => {
+      state.submitted = true;
+      if (state.ans === q.key) state.answeredCount = Math.min(81, state.answeredCount + 1);
+      renderQuiz();
+    });
+    const retry = document.getElementById('obRetry');
+    if (retry) retry.addEventListener('click', () => openQuestion(q.id));
+    const next = document.getElementById('obNext');
+    if (next) next.addEventListener('click', () => {
+      const order = ['E07', 'P01', 'C04', 'B07'];
+      openQuestion(order[(order.indexOf(q.id) + 1) % order.length]);
+    });
+  }
+
+  function renderNotes() {
+    const ch = OB_CHAPTERS.find(x => x.id === state.chapter) || OB_CHAPTERS[0];
+    app.innerHTML = `<div class="ob-page is-reading">
+      <article class="ob-main">
+        <span class="ob-eyebrow">${ch.code} <span>·</span> ${ch.pages}</span>
+        <h1 class="ob-h1">${ch.title}</h1>
+        <div class="ob-lead">${ch.lead}</div>
+        <div class="ob-prose">${ch.body}</div>
+      </article>
+
+      <aside class="ob-volumen-wrap" aria-label="卷目與星盤">
+        <nav class="ob-volumen">
+          <div class="ob-vol-head">VOLUMEN · 卷目</div>
+          <div class="ob-vol-unit">單元 2 · 天文</div>
+          <div class="ob-vol-list">
+            <button type="button" class="ob-vol-item ${ch.id === 'ch6' ? 'on' : ''}" data-ch="ch6">恆星的亮度、光度與顏色</button>
+            <button type="button" class="ob-vol-item" onclick="showToast('Demo 收錄三篇示範，實裝時會串接全 28 篇')">太陽系</button>
+            <button type="button" class="ob-vol-item" onclick="showToast('Demo 收錄三篇示範，實裝時會串接全 28 篇')">四季變化</button>
+          </div>
+          <div class="ob-vol-unit">單元 3 · 地質</div>
+          <div class="ob-vol-list">
+            <button type="button" class="ob-vol-item ${ch.id === 'ch15' ? 'on' : ''}" data-ch="ch15">固體地球的結構</button>
+            <button type="button" class="ob-vol-item" onclick="showToast('Demo 收錄三篇示範，實裝時會串接全 28 篇')">板塊運動</button>
+          </div>
+          <div class="ob-vol-unit">單元 7 · 氣候與永續</div>
+          <div class="ob-vol-list">
+            <button type="button" class="ob-vol-item ${ch.id === 'ch30' ? 'on' : ''}" data-ch="ch30">全球暖化與能量收支</button>
+          </div>
+        </nav>
+
+        <button type="button" class="ob-compact-dial" onclick="setView('home')" title="回到星盤首頁" aria-label="回到星盤首頁">
+          ${miniDialSvg(75, true)}
+        </button>
+      </aside>
+    </div>`;
+
+    app.querySelectorAll('[data-ch]').forEach(b => b.addEventListener('click', () => {
+      state.chapter = b.dataset.ch;
+      renderNotes();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+  }
+
+  function renderAnalysis() {
+    const pct = Math.round((state.answeredCount / 81) * 100);
+    app.innerHTML = `<div class="ob-page">
+      <div class="ob-main">
+        <span class="ob-eyebrow">ANALYSIS <span>·</span> 04</span>
+        <h1 class="ob-h1">學習分析</h1>
+        <p class="ob-count">已練習 ${state.answeredCount} / 81 題 · 整題正確率 82%</p>
+
+        <div class="ob-kv-section" style="margin-top:36px;">
+          <div class="ob-kv-label">總覽指標</div>
+          <div class="ob-kv-body">
+            <div class="ob-stat-strip">
+              <div class="ob-stat-cell"><small>已練習</small><strong>${state.answeredCount}</strong></div>
+              <div class="ob-stat-cell"><small>完成率</small><strong>${pct}%</strong></div>
+              <div class="ob-stat-cell"><small>正確率</small><strong>82%</strong></div>
+              <div class="ob-stat-cell"><small>待複習</small><strong>11</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-kv-section">
+          <div class="ob-kv-label">各科進度</div>
+          <div class="ob-kv-body">
+            ${[
+              ['物理', 9, 23],
+              ['化學', 7, 22],
+              ['生物', 6, 28],
+              ['地科', 2, 8]
+            ].map(([name, done, total]) => `
+              <div class="ob-bar-row">
+                <span class="ob-bar-name">${name}</span>
+                <div class="ob-track"><div style="width:${Math.round((done / total) * 100)}%"></div></div>
+                <span class="ob-bar-num">${pad(done)} / ${pad(total)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="ob-kv-section">
+          <div class="ob-kv-label">版面重點</div>
+          <div class="ob-kv-body ob-note-block">
+            <p>這份 Demo 對齊 Oblivaria（<em>Musica Universalis</em>）的四個核心排版原則：</p>
+            <p>一、<em>單行細線頁首</em>：左為斜體標題與圓點，中間為斜體編號＋中文分頁，右側僅留極簡圖示與深淺色切換。</p>
+            <p>二、<em>克制的 700px 閱讀主欄＋右側留白星盤</em>：不再左右撐滿 1140px，內頁右側固定懸浮迷你進度星盤，視線更集中。</p>
+            <p>三、<em>兩欄細線題庫列表</em>：左欄放題號科目，右欄放標題與摘要，只用 1px 細線隔開，拿掉厚重方框與雜亂色塊。</p>
+            <p>四、<em>VOLUMEN 卷目側欄</em>：地科筆記把目錄移到右側並以細直線與迷你星盤隔開，閱讀體驗像翻書一樣乾淨。</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="ob-rail-col" aria-label="迷你進度星盤">
+        <button type="button" class="ob-mini-dial" onclick="setView('home')" title="回到星盤首頁" aria-label="回到星盤首頁">
+          ${miniDialSvg(pct)}
+        </button>
+        <div class="ob-dial-meta">
+          <b>${pct}%</b>
+          ANALYSIS · 整題進度
+        </div>
+      </aside>
+    </div>`;
+  }
+
+  function render() {
+    if (state.view === 'home') renderHome();
+    else if (state.view === 'bank') renderBank();
+    else if (state.view === 'quiz') renderQuiz();
+    else if (state.view === 'notes') renderNotes();
+    else renderAnalysis();
+  }
+
+  document.querySelectorAll('.ob-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => setView(btn.dataset.nav));
+  });
+
+  let resizeJob;
+  window.addEventListener('resize', () => {
+    if (state.view !== 'home') return;
+    cancelAnimationFrame(resizeJob);
+    resizeJob = requestAnimationFrame(buildHomeWheel);
+  });
+
+  render();
+</script>
+</body>
+</html>
