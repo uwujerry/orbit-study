@@ -9,8 +9,8 @@ function theme(){document.body.classList.toggle('dark',db.dark);$('#theme').inne
 function head(){
   document.body.dataset.page=view
   theme()
-  const menu=view==='home'?{overview:'練習總覽',...navs}:navs
-  $('nav').innerHTML=Object.entries(menu).map(([k,v],i)=>`<button class="${(view===k||view==='earth'&&k==='notes')?'active':''}" aria-label="${v}" title="${v}" onclick="go('${k}')">${icon(k==='overview'?'grid':k)}<i>${pad(i)}</i><span>${v}</span></button>`).join('')
+  const menu=view==='home'?{overview:'練習總覽',...navs}:{...navs,earth:'地科筆記'}
+  $('nav').innerHTML=Object.entries(menu).map(([k,v],i)=>`<button class="${view===k?'active':''}" aria-label="${v}" title="${v}" onclick="${k==='earth'?"location.hash='#earth';if(view==='earth')atlas.render()":"go('"+k+"')"}">${icon(k==='overview'?'grid':k==='earth'?'book':k)}<i>${pad(i)}</i><span>${v}</span></button>`).join('')
 }
 const latest=q=>db.hist.findLast(h=>h.id===q.id),done=q=>!!latest(q),miss=q=>latest(q)?.ok===false,weak=q=>done(q)&&latest(q).conf!=='確定',star=q=>db.stars.includes(q.id),due=q=>latest(q)?.due!=null&&latest(q).due<=day(),practice=q=>miss(q)||weak(q)||due(q),cnt=(l,fn)=>l.filter(fn).length,sub=s=>Q.filter(q=>q.s===s),rate=l=>{const h=l.filter(x=>typeof x.ok==='boolean');return h.length?Math.round(100*cnt(h,x=>x.ok)/h.length)+'%':'—'},pct=l=>Math.round(cnt(l,done)*100/l.length),tag=q=>'<span class="tag '+q.s+'">'+subjects[q.s]+'</span>',track=p=>'<div class="track"><div style="width:'+p+'%"></div></div>',esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),text=q=>q.stem.split('<table')[0].replace(/<[^>]+>/g,'')
 function go(v,s='',m=''){
@@ -36,38 +36,162 @@ function home(){
  buildWheel();updateClock();spot()
 }
 function overview(){
-const pending=db.run&&!db.run.finished,p=pct(Q),h=db.hist,focus=Q.filter(practice).sort((a,b)=>+miss(b)-+miss(a)||+due(b)-+due(a)),rec=focus.length?focus.slice(0,4):['P14','C15','B16','E07'].map(qBy)
-app.innerHTML=`<section id="details">
-<div class="row title"><h2>練習總覽</h2><button class="btn" onclick="${pending?"go('quiz')":"mix()"}">${icon('play',true)} ${pending?'繼續練習':'四科混合練習'}</button></div>
-<div class="metrics">${[['已練習',cnt(Q,done)+' / '+Q.length,'book'],['完成率',p+'%','chart'],['正確率',rate(h),'chart'],['待複習',focus.length+' 題','review'],['今日作答',cnt(h,x=>x.day===day())+' 題次','chart']].map(([title,n,v])=>`<button onclick="go('${v}')"><small>${title}</small><b>${n}</b></button>`).join('')}</div>
-<div class="row sec"><h2>分科練習</h2><button class="link" onclick="go('book')">${icon('grid')} 全部 81 題</button></div>
-<div class="list">${Object.entries(subjects).map(([s,v],i)=>`<button class="item course" onclick="go('book','${s}')"><span class="latin">${courses[i]}</span><b>${v}</b><span class="grow">${track(pct(sub(s)))}</span><small>已練 ${cnt(sub(s),done)} / ${sub(s).length} 題</small></button>`).join('')}</div>
-<div class="row sec"><h2>${focus.length?'優先複習':'建議先練'}</h2><button class="link" onclick="start(['${rec.map(q=>q.id).join("','")}'].map(qBy),'重點練習')">${icon('play')} 練習這 ${rec.length} 題</button></div>
-<div class="panel list">${rec.map(q=>`<button class="item" onclick="single('${q.id}')">${tag(q)}<span class="grow clip"><b>${q.t}</b>　<small>${q.id}</small></span><small class="hide">原筆記第 ${q.p} 頁 · 第 ${q.q} 題</small><span class="pill">${focus.length?statusOf(q):q.m===1?'單選':'選 '+q.m+' 項'}</span></button>`).join('')}</div><p class="hint spacer">收錄你筆記中的 81 題，含同題組題目。作答紀錄僅儲存在這個瀏覽器。</p></section>`}
+ const pending=db.run&&!db.run.finished,p=pct(Q),h=db.hist,focus=Q.filter(practice).sort((a,b)=>+miss(b)-+miss(a)||+due(b)-+due(a)),rec=focus.length?focus.slice(0,4):['P14','C15','B16','E07'].map(qBy)
+ app.innerHTML=`<section class="obPage">
+  <div class="obMain">
+   <div class="obEyebrow"><span>INDEX</span><span class="obCrumbSep">·</span><span>00</span></div>
+   <h1 class="obH1">練習總覽</h1>
+   <div class="obMetaRow">
+    <div class="obMetaLeft"><span>已練習 ${cnt(Q,done)} / ${Q.length} 題 · 正確率 ${rate(h)}</span></div>
+    <button class="btn" onclick="${pending?"go('quiz')":"mix()"}">${icon('play',true)} ${pending?'繼續練習':'四科混合練習'}</button>
+   </div>
+   <div class="obKv" style="margin-top:32px;">
+    <div class="obKvLabel">總覽指標</div>
+    <div class="obKvBody"><div class="obStatStrip">
+     <div class="obStatCell"><small>已練習</small><strong>${cnt(Q,done)}</strong></div>
+     <div class="obStatCell"><small>完成率</small><strong>${p}%</strong></div>
+     <div class="obStatCell"><small>正確率</small><strong>${rate(h)}</strong></div>
+     <div class="obStatCell"><small>待複習</small><strong>${focus.length}</strong></div>
+    </div></div>
+   </div>
+   <div class="obKv">
+    <div class="obKvLabel">分科練習</div>
+    <div class="obKvBody">
+     ${Object.entries(subjects).map(([s,v])=>`<button class="obBarRow" onclick="go('book','${s}')"><span class="obBarName">${v}</span><span class="obBarTrack"><div style="width:${pct(sub(s))}%"></div></span><span class="obBarNum">${pad(cnt(sub(s),done))} / ${pad(sub(s).length)}</span></button>`).join('')}
+    </div>
+   </div>
+   <div class="obKv">
+    <div class="obKvLabel">${focus.length?'優先複習':'建議先練'}</div>
+    <div class="obKvBody">
+     <div class="obListBar"><span>${rec.length} 題精選</span><button class="obGhostLink" onclick="start(['${rec.map(q=>q.id).join("','")}'].map(qBy),'重點練習')">練習這 ${rec.length} 題 →</button></div>
+     <div class="obList">${rec.map(q=>`<div class="obRow"><div class="obRowCode">${q.id}<em>·</em>${subjects[q.s]}</div><button class="obRowMain" onclick="single('${q.id}')"><span class="obRowTitle">${q.t}</span><p class="obRowExcerpt">${esc(text(q))}</p></button><div class="obRowAside"><span class="obStatus ${miss(q)?'bad':due(q)?'due':''}">${focus.length?statusOf(q):q.m===1?'單選':'選 '+q.m+' 項'}</span></div></div>`).join('')}</div>
+     <p class="hint spacer">收錄你筆記中的 81 題，含同題組題目。作答紀錄僅儲存在這個瀏覽器。</p>
+    </div>
+   </div>
+  </div>
+  <aside class="obRail" aria-label="迷你進度星盤">
+   <button class="obDialBtn" aria-label="回到星盤首頁" onclick="go('home')">${obDial(p)}</button>
+   <div class="obDialMeta"><b>${pad(cnt(Q,done))} / ${Q.length}</b>ORBITA · ${p}%</div>
+  </aside>
+ </section>`
+}
 function statusOf(q){return !done(q)?'未作答':miss(q)?'答錯':weak(q)?latest(q).conf:due(q)?'已到期':q.manual?'已核對':'答對'}
-const examJump=`<a class="eJump" href="#climate">12.23　／　地科 · 氣候與天文錯題本</a><a class="eJump" href="#hazards">12.22　／　地科 · 天然災害錯題本</a><a class="eJump" href="#earth">地科　／　學測地科筆記</a><button class="eJump" onclick="go('ocean')">12.21　／　地科 · 海洋錯題本 ↗</button><button class="eJump" onclick="go('exam')">113 學測自然　／　估分與錯題重練 ↗</button>`
+function statusCls(q){return !done(q)?'':miss(q)?'bad':weak(q)||due(q)?'due':'ok'}
+const examJump=`<div class="obJumpStrip"><a href="#earth">地科筆記 · 三層主題版 ↗</a><a href="#climate">12.23 氣候與天文錯題本</a><a href="#hazards">12.22 天然災害錯題本</a><button onclick="go('ocean')">12.21 海洋錯題本</button><button onclick="go('exam')">113 學測自然估分</button></div>`
 function heading(){
  const i=Object.keys(navs).indexOf(view)
  return `<div class="pageName"><small>${sections[i]} · ${pad(i)}</small><h1>${navs[view]}</h1></div><button class="backStar" aria-label="回到星盤" onclick="go('home')">${medallion()}</button>`
 }
 function bank(){
-const rev=view==='review',modes=rev?{'':'待複習',due:'今天到期',miss:'答錯',weak:'不確定或猜',star:'收藏',future:'尚未到期'}:{'':'全部',fresh:'未作答',past:'已作答',manual:'自我核對',star:'收藏'}
-app.innerHTML=`<div class="row title">${heading()}<button class="btn" id="random" onclick="start(shuffle(lastList).slice(0,10),'隨機練習')"></button></div>${examJump}<p class="mut spacer">${rev?'答錯、猜或不確定的題目可立即重練。確定答對後，依序間隔 1、3、7 天再測。':'依原筆記整理，部分題幹已精簡。選好科目與單元，或直接點題目練習。'}</p>
-<div class="actions tools">${Object.entries({'':'全科',...subjects}).map(([s,v])=>`<button class="chip ${s===filter?'on':''}" onclick="filter='${s}';topic='';bank()">${v}</button>`).join('')}</div>
-<div class="actions tools"><input type="search" aria-label="搜尋題目" placeholder="搜尋題號、單元或關鍵字" value="${esc(term)}" oninput="term=this.value;results()"><select aria-label="單元" onchange="topic=this.value;results()"><option value="">全部單元</option>${[...new Set(Q.filter(q=>!filter||q.s===filter).map(q=>q.t))].map(t=>'<option '+(topic===t?'selected':'')+'>'+t+'</option>').join('')}</select><select aria-label="作答狀態" onchange="mode=this.value;results()">${Object.entries(modes).map(([k,v])=>`<option value="${k}" ${k===mode?'selected':''}>${v}</option>`).join('')}</select></div><div id="results"></div>`
-results()}
-function results(){let rev=view==='review';let f={due,miss,weak,star,future:q=>latest(q)?.due>day(),fresh:q=>!done(q),past:done,manual:q=>q.manual}[mode]||(rev?practice:()=>true)
-lastList=Q.filter(q=>(!filter||q.s===filter)&&(!topic||q.t===topic)&&f(q)&&(q.id+q.t+text(q)+q.opts.join('')).toLowerCase().includes(term.trim().toLowerCase()))
-let n=lastList.length;$('#random').disabled=!n;$('#random').innerHTML=icon('shuffle')+' 隨機練習'+(n?' '+Math.min(10,n)+' 題':'')
-$('#results').innerHTML=`<div class="row"><small>共 ${n} 題</small>${n?'<button class="link" onclick="start(lastList,\'依序練習\')">依序練習</button>':''}</div><div class="panel list">${n?lastList.map(q=>`<div class="row bankRow"><button class="item grow" onclick="single('${q.id}')">${tag(q)}<span class="grow clip"><b>${q.id}　${q.t}</b><span class="subline clip">${esc(text(q))}</span></span><small class="hide">原頁 ${q.p} · 第 ${q.q} 題</small><small class="${miss(q)?'bad':''}">${mode==='future'?latest(q).due-day()+' 天後':statusOf(q)}</small></button>${bookmark(q)}</div>`).join(''):`<div class="empty"><h3>${rev&&!mode&&!term&&!filter&&!topic?'目前沒有待複習的題目':'沒有符合的題目'}</h3><button class="outline" onclick="go('book')">查看全部題庫</button></div>`}</div>`}
+ const rev=view==='review',i=Object.keys(navs).indexOf(view),p=pct(Q)
+ const modes=rev?{'':'待複習',due:'今天到期',miss:'答錯',weak:'不確定或猜',star:'收藏',future:'尚未到期'}:{'':'全部',fresh:'未作答',past:'已作答',manual:'自我核對',star:'收藏'}
+ app.innerHTML=`<section class="obPage">
+  <div class="obMain">
+   <div class="obEyebrow"><span>${sections[i]}</span><span class="obCrumbSep">·</span><span>${pad(i)}</span>${filter?`<span class="obCrumbSep">/</span><span>${subjects[filter]}</span>`:''}</div>
+   <h1 class="obH1">${filter?subjects[filter]+(rev?'複習':'題庫'):navs[view]}</h1>
+   <div class="obMetaRow">
+    <div class="obMetaLeft"><span id="bankCount">全站收錄 ${Q.length} 題 · 已練 ${cnt(Q,done)} 題</span></div>
+    <button class="btn" id="random" onclick="start(shuffle(lastList).slice(0,10),'隨機練習')"></button>
+   </div>
+   ${examJump}
+   <div class="obLead">${rev?'答錯、猜或不確定的題目可立即重練。確定答對後，依序間隔 1、3、7 天再測。':'依原筆記整理，部分題幹已精簡。選好科目與單元，或直接點任一列進入練習。'}</div>
+   <div class="obToolbar">
+    <label class="obSearch">
+     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+     <input type="search" aria-label="搜尋題目" placeholder="搜尋題號、單元或關鍵字" value="${esc(term)}" oninput="term=this.value;results()">
+    </label>
+    <div class="obTabs" role="tablist" aria-label="科目篩選">
+     ${Object.entries({'':'全科',...subjects}).map(([s,v])=>`<button class="obTab ${s===filter?'on':''}" onclick="filter='${s}';topic='';bank()">${v}</button>`).join('')}
+    </div>
+   </div>
+   <div class="obFilterRow">
+    <select aria-label="單元" onchange="topic=this.value;results()"><option value="">全部單元</option>${[...new Set(Q.filter(q=>!filter||q.s===filter).map(q=>q.t))].map(t=>'<option '+(topic===t?'selected':'')+'>'+t+'</option>').join('')}</select>
+    <select aria-label="作答狀態" onchange="mode=this.value;results()">${Object.entries(modes).map(([k,v])=>`<option value="${k}" ${k===mode?'selected':''}>${v}</option>`).join('')}</select>
+   </div>
+   <div id="results"></div>
+  </div>
+  <aside class="obRail" aria-label="迷你進度星盤">
+   <button class="obDialBtn" aria-label="回到星盤首頁" title="回到星盤首頁" onclick="go('home')">${obDial(p)}</button>
+   <div class="obDialMeta"><b>${pad(cnt(Q,done))} / ${Q.length}</b>ORBITA · ${p}%</div>
+  </aside>
+ </section>`
+ results()
+}
+function results(){
+ const rev=view==='review'
+ const f={due,miss,weak,star,future:q=>latest(q)?.due>day(),fresh:q=>!done(q),past:done,manual:q=>q.manual}[mode]||(rev?practice:()=>true)
+ lastList=Q.filter(q=>(!filter||q.s===filter)&&(!topic||q.t===topic)&&f(q)&&(q.id+q.t+text(q)+q.opts.join('')).toLowerCase().includes(term.trim().toLowerCase()))
+ const n=lastList.length
+ $('#random').disabled=!n
+ $('#random').innerHTML=icon('shuffle')+' 隨機練習'+(n?' '+Math.min(10,n)+' 題':'')
+ if($('#bankCount'))$('#bankCount').textContent=`符合 ${n} 題 · 全站收錄 ${Q.length} 題`
+ $('#results').innerHTML=`<div class="obListBar"><span>共 ${n} 題</span>${n?`<button class="obGhostLink" onclick="start(lastList,'依序練習')">依序練習 →</button>`:''}</div>
+  <div class="obList">${n?lastList.map(q=>`<div class="obRow">
+   <div class="obRowCode">${q.id}<em>·</em>${subjects[q.s]}</div>
+   <button class="obRowMain" onclick="single('${q.id}')">
+    <span class="obRowTitle">${q.t}</span>
+    <p class="obRowExcerpt">${esc(text(q))}</p>
+   </button>
+   <div class="obRowAside">
+    <span class="obStatus ${statusCls(q)}">${mode==='future'?latest(q).due-day()+' 天後':statusOf(q)}</span>
+    ${bookmark(q)}
+   </div>
+  </div>`).join(''):`<div class="empty"><h3>${rev&&!mode&&!term&&!filter&&!topic?'目前沒有待複習的題目':'沒有符合的題目'}</h3><button class="outline" onclick="go('book')">查看全部題庫</button></div>`}</div>`
+}
 function bookmark(q){return `<button class="square ${star(q)?'saved':''}" aria-label="${star(q)?'取消收藏':'收藏'}" aria-pressed="${star(q)}" onclick="mark('${q.id}',this)">${icon('bookmark',star(q))}</button>`}
 function mark(id,el){let q=qBy(id);db.stars=star(q)?db.stars.filter(i=>i!==id):db.stars.concat(id);save();el.outerHTML=bookmark(q);if(view==='review'||view==='book')results();toast(star(q)?'已收藏':'已取消收藏')}
 function pop(title,html){modal.innerHTML=`<div class="row"><b>${title}</b><button class="square" aria-label="關閉" onclick="modal.close()">${icon('close')}</button></div>${html}`;modal.showModal();modal.scrollTo(0,0)}
 function photo(url,label){pop(label+' · 點圖縮放','<img class="noteimg" alt="'+label+'" src="'+url+'" onclick="this.classList.toggle(\'zoom\')">')}
 function note(p){photo('note/'+p+'.jpg','原筆記第 '+p+' 頁')}
 function noteGrid(){app.innerHTML=heading()+'<p class="mut spacer"><button class="link" onclick="notes()">回到環形書架</button>　34 頁原始筆記，點選即可翻閱。</p><div class="notes">'+Array.from({length:34},(_,i)=>`<button class="panel" onclick="readBook(${i+1})"><img ${i<8?'':'loading="lazy" '}decoding="async" alt="筆記縮圖" src="note/${i+1}.jpg">第 ${i+1} 頁<small>${Q.filter(q=>q.p===i+1).map(q=>q.id).join(' · ')||'補充筆記'}</small></button>`).join('')+'</div>'}
-function chart(){let h=db.hist,counts={},errors={};h.forEach(x=>{if(x.ok===false){let t=x.reason||'未標記';counts[t]=(counts[t]||0)+1;let key=qBy(x.id).t;errors[key]=(errors[key]||0)+1}})
-app.innerHTML=heading()+examJump+`<p class="mut spacer">紀錄 ${h.length} 次作答，已練 ${cnt(Q,done)} / 81 題。正確率依每次整題全對計算，排除 4 題自我核對題。</p><div class="cards">${Object.entries(subjects).map(([s,v])=>{let hist=h.filter(x=>x.id[0]===s);return `<div class="panel ${s}"><div class="row"><h2>${v}</h2><button onclick="go('book','${s}')" class="link">分科練習</button></div><div class="stat">${rate(hist)} <small>正確率</small></div>${track(pct(sub(s)))}<div class="row"><small>已練 ${cnt(sub(s),done)} / ${sub(s).length} 題</small><small>目前答錯 ${cnt(sub(s),miss)} 題</small></div></div>`}).join('')}</div><div class="cards sec">${[errors,counts].map((o,i)=>`<div class="panel"><h2>${i?'錯因統計':'失分單元'}</h2>${Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row spacer"><span>${k}</span><b>${v} 次</b></div>`).join('')||'<p class="mut spacer">目前沒有答錯紀錄。</p>'}</div>`).join('')}</div><div class="row sec"><h2>近期作答</h2><button class="link" onclick="go('review')">複習清單</button></div><div class="panel list">${h.slice(0).reverse().slice(0,30).map(x=>`<button class="item" onclick="single('${x.id}')">${tag(qBy(x.id))}<span class="grow clip">${x.id}　${qBy(x.id).t}</span><small class="hide">${x.ans}　${x.conf}　${x.sec} 秒</small><small class="${x.ok===false?'bad':''}">${x.ok===null?'自行核對':x.ok?'答對':'答錯'}</small></button>`).join('')||'<p class="empty">完成第一題後，這裡會顯示作答紀錄。</p>'}</div>`}
+function chart(){
+ const h=db.hist,counts={},errors={},p=pct(Q)
+ h.forEach(x=>{if(x.ok===false){let t=x.reason||'未標記';counts[t]=(counts[t]||0)+1;let k=qBy(x.id).t;errors[k]=(errors[k]||0)+1}})
+ app.innerHTML=`<section class="obPage">
+  <div class="obMain">
+   <div class="obEyebrow"><span>ANALYSIS</span><span class="obCrumbSep">·</span><span>03</span></div>
+   <h1 class="obH1">學習分析</h1>
+   <div class="obMetaRow"><div class="obMetaLeft"><span>紀錄 ${h.length} 次作答 · 已練 ${cnt(Q,done)} / ${Q.length} 題 · 正確率 ${rate(h)}</span></div></div>
+   ${examJump}
+   <div class="obLead">正確率依每次整題全對計算，排除 4 題自我核對題。點擊下方科目即可進入該科題庫加強練習。</div>
+   <div class="obKv">
+    <div class="obKvLabel">總覽指標</div>
+    <div class="obKvBody"><div class="obStatStrip">
+     <div class="obStatCell"><small>已練習</small><strong>${cnt(Q,done)}</strong></div>
+     <div class="obStatCell"><small>完成率</small><strong>${p}%</strong></div>
+     <div class="obStatCell"><small>正確率</small><strong>${rate(h)}</strong></div>
+     <div class="obStatCell"><small>待複習</small><strong>${cnt(Q,practice)}</strong></div>
+    </div></div>
+   </div>
+   <div class="obKv">
+    <div class="obKvLabel">各科進度</div>
+    <div class="obKvBody">
+     ${Object.entries(subjects).map(([s,v])=>{
+      const hist=h.filter(x=>x.id[0]===s)
+      return `<button class="obBarRow" onclick="go('book','${s}')"><span class="obBarName">${v}</span><span class="obBarTrack"><div style="width:${pct(sub(s))}%"></div></span><span class="obBarNum">${pad(cnt(sub(s),done))}/${pad(sub(s).length)} · ${rate(hist)}</span></button>`
+     }).join('')}
+    </div>
+   </div>
+   <div class="obKv">
+    <div class="obKvLabel">失分與錯因</div>
+    <div class="obKvBody">
+     <div class="cards">${[errors,counts].map((o,i)=>`<div class="panel" style="border-top:0;padding:0 0 8px"><h3 style="margin-bottom:10px">${i?'錯因統計':'失分單元'}</h3>${Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line-soft)"><span>${k}</span><b>${v} 次</b></div>`).join('')||'<p class="mut">目前沒有答錯紀錄。</p>'}</div>`).join('')}</div>
+    </div>
+   </div>
+   <div class="obKv">
+    <div class="obKvLabel">近期作答</div>
+    <div class="obKvBody">
+     <div class="obListBar"><span>最近 ${Math.min(30,h.length)} 筆</span><button class="obGhostLink" onclick="go('review')">前往複習清單 →</button></div>
+     <div class="obList">${h.slice(0).reverse().slice(0,30).map(x=>`<div class="obRow"><div class="obRowCode">${x.id}<em>·</em>${subjects[qBy(x.id).s]}</div><button class="obRowMain" onclick="single('${x.id}')"><span class="obRowTitle">${qBy(x.id).t}</span><p class="obRowExcerpt">作答 ${x.ans} · ${x.conf} · ${x.sec} 秒${x.reason?' · '+x.reason:''}</p></button><div class="obRowAside"><span class="obStatus ${x.ok===false?'bad':x.ok?'ok':'due'}">${x.ok===null?'自行核對':x.ok?'答對':'答錯'}</span></div></div>`).join('')||'<p class="mut">完成第一題後，這裡會顯示作答紀錄。</p>'}</div>
+    </div>
+   </div>
+  </div>
+  <aside class="obRail" aria-label="迷你進度星盤">
+   <button class="obDialBtn" aria-label="回到星盤首頁" title="回到星盤首頁" onclick="go('home')">${obDial(p)}</button>
+   <div class="obDialMeta"><b>${p}%</b>ANALYSIS · 完成率</div>
+  </aside>
+ </section>`
+}
 function single(id){start([qBy(id)],'單題練習')}
 function start(list,name){
  if(!list.length)return
@@ -100,15 +224,61 @@ function reason(r){db.hist[current().h-1].reason=r;save();quiz()}
 function nextQ(){let run=db.run,i=run.items.findIndex((x,j)=>j>run.pos&&!x.h);if(i<0)i=run.items.findIndex(x=>!x.h);if(i>=0)return jump(i);run.finished=true;save();go('summary')}
 function quiz(){
  const run=db.run,x=current(),q=qBy(x.id),h=x.h?db.hist[x.h-1]:null,total=run.items.length,complete=run.items.filter(x=>x.h).length
- app.innerHTML=`<div class="quiz"><div class="row"><button class="outline" onclick="exitQuiz()">${icon('close')} 暫停離開</button><button class="link" onclick="navQ()">${icon('grid')}${run.pos+1} / ${total} 題</button><div class="flex tally">${icon('timer')}<span id="clock">${time(x.sec)}</span></div></div>${track(complete*100/total)}
- <div class="panel"><div class="row"><div class="actions">${tag(q)}<b>${q.id}</b><span class="pill">${q.m===1?'單選':'選 '+q.m+' 項'}</span>${q.manual?'<small>自我核對 · 不計分</small>':''}</div><div class="actions"><button class="link" onclick="note(${q.p})">${icon('book')} 原頁 ${q.p} · 第 ${q.q} 題</button>${bookmark(q)}</div></div>
- <div class="stem">${q.stem}</div>${q.img?`<button class="pic" aria-label="放大題圖" onclick="photo('${q.img}','${q.id} 題圖')"><img src="${q.img}" alt="${q.t} 題圖"></button>`:''}
- ${q.opts.map((a,i)=>{let c=letters[i],on=x.ans.includes(c),right=q.key.includes(c);return `<button class="ans ${on?'chosen':''} ${h&&!q.manual?(right?'ok':on?'bad':''):''}" ${h?'disabled':''} aria-pressed="${on}" onclick="pick('${c}')"><span>${c}</span><span class="grow">${a}</span>${h&&!q.manual&&(right||on)?icon(right?'check':'close'):''}</button>`}).join('')}
- ${h?`<div class="feedback" id="feedback"><div class="row"><b class="${q.manual?'saved':h.ok?'ok':'bad'}">${q.manual?'自我核對':h.ok?'答對了':'再看一下這題'}</b><span>作答 ${x.ans}　參考 ${q.key}</span></div><p><b>${q.t}</b>　${q.why}</p>${h.ok===false?`<small>哪一步卡住了？</small><div class="actions">${['觀念不熟','讀錯題意','列式錯誤','計算粗心','看錯圖表'].map(r=>`<button class="chip ${h.reason===r?'on':''}" onclick="reason('${r}')">${r}</button>`).join('')}</div>`:''}</div><div class="row end"><button class="link" onclick="note(${q.p})">查看手寫訂正</button><button class="btn" onclick="nextQ()">${complete===total?'查看結果':'下一題'}</button></div>`:`<div class="row divider"><div class="actions"><small>把握度</small>${['確定','不確定','猜'].map(c=>`<button class="outline ${x.conf===c?'on':''}" onclick="confidence('${c}')">${c}</button>`).join('')}</div><button class="btn" ${!x.conf||x.ans.length!==q.m?'disabled':''} onclick="submit()">${q.manual?'核對答案':'送出答案'}</button></div><div class="hint end">已選 ${x.ans.length} / ${q.m} 項　${x.conf?'':'選好答案及把握度後送出。'}原筆記含訂正。</div>`}
- </div></div>`}
+ const dialPct=total?Math.max(10,Math.round(complete*100/total)):10
+ app.innerHTML=`<section class="obPage">
+  <div class="obMain quiz">
+   <div class="obEyebrow"><span>PRACTICA</span><span class="obCrumbSep">·</span><span>${subjects[q.s]}</span><span class="obCrumbSep">/</span><span>${run.name}</span></div>
+   <h1 class="obH1" style="font-size:clamp(26px,3.2vw,40px)">${q.t}</h1>
+   <div class="obQuizTop" style="margin-top:20px;">
+    <button class="obGhostLink" onclick="exitQuiz()">← 暫停離開</button>
+    <button class="obGhostLink" onclick="navQ()">${run.pos+1} / ${total} 題 · 題號總覽</button>
+    <div class="flex tally" style="font-size:14px;color:var(--mut)">${icon('timer')}<span id="clock">${time(x.sec)}</span></div>
+   </div>
+   ${track(complete*100/total)}
+   <div class="panel" style="padding-top:6px;">
+    <div class="obQuizMeta">
+     <div class="actions"><strong>${q.id}</strong><span>${q.m===1?'單選題':'多選 · 應選 '+q.m+' 項'}</span>${q.manual?'<small>自我核對 · 不計分</small>':''}</div>
+     <div class="actions"><button class="obGhostLink" onclick="note(${q.p})">原頁 ${q.p} · 第 ${q.q} 題 ↗</button>${bookmark(q)}</div>
+    </div>
+    <div class="stem">${q.stem}</div>${q.img?`<button class="pic" aria-label="放大題圖" onclick="photo('${q.img}','${q.id} 題圖')"><img src="${q.img}" alt="${q.t} 題圖"></button>`:''}
+    ${q.opts.map((a,i)=>{let c=letters[i],on=x.ans.includes(c),right=q.key.includes(c);return `<button class="ans ${on?'chosen':''} ${h&&!q.manual?(right?'ok':on?'bad':''):''}" ${h?'disabled':''} aria-pressed="${on}" onclick="pick('${c}')"><span>${c}</span><span class="grow">${a}</span>${h&&!q.manual&&(right||on)?icon(right?'check':'close'):''}</button>`}).join('')}
+    ${h?`<div class="feedback" id="feedback"><div class="row"><b class="${q.manual?'saved':h.ok?'ok':'bad'}">${q.manual?'自我核對':h.ok?'答對了':'再看一下這題'}</b><span>作答 ${x.ans}　參考 ${q.key}</span></div><p><b>${q.t}</b>　${q.why}</p>${h.ok===false?`<small>哪一步卡住了？</small><div class="actions">${['觀念不熟','讀錯題意','列式錯誤','計算粗心','看錯圖表'].map(r=>`<button class="chip ${h.reason===r?'on':''}" onclick="reason('${r}')">${r}</button>`).join('')}</div>`:''}</div><div class="obQuizBar"><button class="obGhostLink" onclick="note(${q.p})">查看手寫訂正 ↗</button><button class="btn" onclick="nextQ()">${complete===total?'查看結果':'下一題 →'}</button></div>`:`<div class="obQuizBar"><div class="actions"><small>把握度</small>${['確定','不確定','猜'].map(c=>`<button class="outline ${x.conf===c?'on':''}" onclick="confidence('${c}')">${c}</button>`).join('')}</div><button class="btn" ${!x.conf||x.ans.length!==q.m?'disabled':''} onclick="submit()">${q.manual?'核對答案':'送出答案'}</button></div><div class="hint end">已選 ${x.ans.length} / ${q.m} 項　${x.conf?'':'選好答案及把握度後送出。'}原筆記含訂正。</div>`}
+   </div>
+  </div>
+  <aside class="obRail" aria-label="作答進度星盤">
+   <button class="obDialBtn" aria-label="題號總覽" title="開啟題號總覽" onclick="navQ()">${obDial(dialPct)}</button>
+   <div class="obDialMeta"><b>${complete} / ${total}</b>PRACTICA · 本輪進度</div>
+  </aside>
+ </section>`
+}
 function summary(){
- let r=db.run,h=r.items.map(x=>db.hist[x.h-1]),again=h.filter(x=>x.ok===false||x.conf!=='確定')
- app.innerHTML=`<div class="quiz"><h1>練習完成</h1><div class="panel"><div class="row"><div><small>整題正確率</small><div class="stat">${rate(h)}</div></div><div><small>作答時間</small><div class="stat">${time(h.reduce((s,v)=>s+v.sec,0))}</div></div></div><p class="spacer">答對 ${cnt(h,x=>x.ok)} 題　答錯 ${cnt(h,x=>x.ok===false)} 題　自行核對 ${cnt(h,x=>x.ok===null)} 題</p><div class="actions"><button class="outline" onclick="exitQuiz()">返回${r.from?navs[r.from.view]:'首頁'}</button>${again.length?`<button class="btn" onclick="start(['${again.map(x=>x.id).join("','")}'].map(qBy),'加強練習')">重練錯題與不確定題 · ${again.length}</button>`:'<button class="btn" onclick="mix()">再抽 10 題</button>'}</div></div><h2 class="sec">本次訂正</h2><div class="panel list">${h.map((x,i)=>`<button class="item" onclick="jump(${i})">${tag(qBy(x.id))}<span class="grow">${x.id}　${qBy(x.id).t}<small class="subline">${x.conf} · ${x.sec} 秒　${x.reason}</small></span><b class="${x.ok===null?'saved':x.ok?'ok':'bad'}">${x.ok===null?'核對':x.ok?'答對':'答錯'}</b></button>`).join('')}</div></div>`}
+ const r=db.run,h=r.items.map(x=>db.hist[x.h-1]),again=h.filter(x=>x.ok===false||x.conf!=='確定')
+ app.innerHTML=`<section class="obPage">
+  <div class="obMain">
+   <div class="obEyebrow"><span>PRACTICA</span><span class="obCrumbSep">/</span><span>完成</span></div>
+   <h1 class="obH1">練習完成</h1>
+   <div class="obMetaRow"><div class="obMetaLeft"><span>答對 ${cnt(h,x=>x.ok)} 題 · 答錯 ${cnt(h,x=>x.ok===false)} 題 · 自行核對 ${cnt(h,x=>x.ok===null)} 題</span></div></div>
+   <div class="obKv" style="margin-top:28px;">
+    <div class="obKvLabel">本次表現</div>
+    <div class="obKvBody">
+     <div class="obStatStrip" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px;">
+      <div class="obStatCell"><small>整題正確率</small><strong>${rate(h)}</strong></div>
+      <div class="obStatCell"><small>作答時間</small><strong>${time(h.reduce((s,v)=>s+v.sec,0))}</strong></div>
+     </div>
+     <div class="actions"><button class="outline" onclick="exitQuiz()">返回${r.from?navs[r.from.view]:'首頁'}</button>${again.length?`<button class="btn" onclick="start(['${again.map(x=>x.id).join("','")}'].map(qBy),'加強練習')">重練錯題與不確定題 · ${again.length}</button>`:'<button class="btn" onclick="mix()">再抽 10 題</button>'}</div>
+    </div>
+   </div>
+   <div class="obKv">
+    <div class="obKvLabel">本次訂正</div>
+    <div class="obKvBody"><div class="obList">${h.map((x,i)=>`<div class="obRow"><div class="obRowCode">${x.id}<em>·</em>${subjects[qBy(x.id).s]}</div><button class="obRowMain" onclick="jump(${i})"><span class="obRowTitle">${qBy(x.id).t}</span><p class="obRowExcerpt">${x.conf} · ${x.sec} 秒${x.reason?' · '+x.reason:''}</p></button><div class="obRowAside"><span class="obStatus ${x.ok===null?'due':x.ok?'ok':'bad'}">${x.ok===null?'核對':x.ok?'答對':'答錯'}</span></div></div>`).join('')}</div></div>
+   </div>
+  </div>
+  <aside class="obRail" aria-label="迷你進度星盤">
+   <button class="obDialBtn" aria-label="回到星盤首頁" onclick="go('home')">${obDial(100)}</button>
+   <div class="obDialMeta"><b>${rate(h)}</b>COMPLETUM</div>
+  </aside>
+ </section>`
+}
 
 addEventListener('hashchange',()=>{
  if(modal.open)modal.close()

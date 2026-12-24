@@ -132,3 +132,17 @@ addEventListener('resize',()=>{
     else paperSky()
   },orbitTouch.matches?120:50)
 })
+function obDial(pct=30,compact=false){
+  const rOuter=112,circ=2*Math.PI*rOuter,dash=(Math.max(4,Math.min(100,pct))/100*circ).toFixed(1)
+  let dots='',coreRings=''
+  for(let ring=0;ring<(compact?4:6);ring++){
+    const r=compact?(52+ring*13):(48+ring*10),count=24+ring*6
+    for(let k=0;k<count;k++){
+      const a=k*2*Math.PI/count+ring*.4
+      dots+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="${k%5===0?1.05:.6}" fill="currentColor" opacity=".28"/>`
+    }
+  }
+  for(let j=0;j<5;j++)coreRings+=`<circle r="${13+j*5.2}" fill="none" stroke="#f6f3ec" stroke-width=".6" opacity=".72"/>`
+  return `<svg viewBox="-126 -126 252 252" aria-hidden="true">${dots}<circle r="112" fill="none" stroke="currentColor" stroke-width=".7" opacity=".24"/><circle r="112" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-90)" stroke-linecap="round"/><ellipse rx="96" ry="56" transform="rotate(-38)" fill="none" stroke="currentColor" stroke-width=".95" opacity=".72"/><circle r="66" fill="none" stroke="currentColor" stroke-width=".9" opacity=".65"/><line x1="0" y1="0" x2="96" y2="-74" stroke="var(--primary)" stroke-width="1.6"/><circle cx="52" cy="-40" r="3.4" fill="var(--primary)"/><circle cx="74" cy="-57" r="2.4" fill="var(--primary)"/><circle cx="-46" cy="-47" r="2.5" fill="currentColor"/><circle cx="24" cy="61" r="2.2" fill="currentColor"/><circle r="39" fill="var(--primary)"/>${coreRings}<circle r="10" fill="#f6f3ec"/><circle r="3.2" fill="var(--primary)"/></svg>`
+}
+

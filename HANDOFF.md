@@ -53,13 +53,14 @@
 - `atlas.css`：學測地科筆記圖鑑樣式
 - `lab.css`：地科筆記章節「自訂筆記卡／AI 共讀」樣式
 - `sync.css`：頁首備份同步按鈕與本機備份／還原彈窗樣式
+- `oblivaria.css`：正式主站 Oblivaria 編輯風格版面（單行細線 `Orbit` 頁首、700px 主欄＋右側懸浮進度星盤、兩欄細線題庫、三層地科筆記 `THEMATA`/`CAPITA`/`VOLUMEN`；嚴格排除首頁與圖書館環形書架）
 - `preview-blackgold.html`：獨立黑金古典破碎感視覺預覽頁（不影響原站與 `localStorage`，支援即時切換色調與破碎感強度）
-- `demo-oblivaria.html`：獨立 Oblivaria 排版風格 Demo（不覆蓋原站與 `localStorage`，展示單行細線頁首、右側浮動迷你進度星盤、兩欄細線題庫、`VOLUMEN` 卷目側欄與靜謐刷題頁）
+- `demo-oblivaria.html`：獨立 Oblivaria 排版風格 Demo（不覆蓋原站與 `localStorage`，展示單行細線頁首、右側浮動迷你進度星盤、兩欄細線題庫、三層地科筆記 `THEMATA`/`CAPITA`/`VOLUMEN` 與靜謐刷題頁）
 
 ### JavaScript 模組（依 `index.html` 載入順序）
 - `data.js`：主題庫 81 題資料（物理 23、化學 22、生物 28、地科 8，含 4 題 `manual` 自我核對題與 `figure/` 圖片參照）
 - `art.js`：SVG 圖示與視覺裝飾元件
-- `orbit.js`：星盤首頁（同心圓軌道、時鐘、進度讀數、錯題本捷徑）
+- `orbit.js`：星盤首頁（同心圓軌道、時鐘、進度讀數、錯題本捷徑）與內頁迷你進度星盤產生器 `obDial`
 - `library.js`：五層環形圖書館（地科筆記 30 篇＋四科原筆記 34 頁、上方快捷列、渾天儀圓台、`#libCatalog` 書目彈窗與閱讀器）
 - `timer.js`：全域讀書計時器（倒數／碼錶、響鈴、跨分頁同步）
 - `exam.js`：113 學測自然錯題本（28 題、`gsat113/` 原卷與手寫原答、計分邏輯）
@@ -68,7 +69,7 @@
 - `atlas-data.js`：學測地科筆記內容資料（含 215 頁講義頁碼表 `pages`）
 - `atlas-fig.js`：地科筆記 SVG 示意圖產生器
 - `climate.js`：氣候與天文錯題本、地科筆記觸類旁通兩章及章內補充，載於 atlas-data.js 之後、atlas.js 之前。
-- `atlas.js`：學測地科筆記閱讀介面與原頁縮放瀏覽（`#earth`、`#earth/<idx>`）
+- `atlas.js`：學測地科筆記三層閱讀介面（`#earth` 主題列表 → `#earth/unit/<id>` 單元章節 → `#earth/<idx>` 閱讀頁含 `CAPITA` 與 `VOLUMEN` 卷目）與原頁縮放瀏覽
 - `app.js`：核心路由（hash / view 切換）、主題庫篩選與練習流程、間隔複習與統計分析
 - `lab.js`：地科筆記單章延伸筆記卡（`#earth/<idx>`，含複製提示詞與本機卡片儲存）
 - `sync.js`：本機 `localStorage` 備份、還原與舊站（`chatgpt.site`）進度搬家彈窗
@@ -115,6 +116,16 @@
 ---
 
 ## 7. 最新進度日誌
+
+### 2026-12-24｜Antigravity（正式套用 Oblivaria 排版與三層式地科筆記至主站）
+- **目的**：依使用者確認正式將 Oblivaria 風格排版與三層式地科筆記套用至主站（左上標題維持極簡 `• Orbit`），並完整保留首頁星盤、五層環形圖書館、所有錯題本與 `localStorage` 結構。
+- **新增／修改檔案**：
+  - `oblivaria.css`（新增）：單行細線固定頁首（嚴格限定於非首頁、非圖書館環形書架頁）、`700px` 閱讀主欄＋右側懸浮迷你進度星盤、兩欄細線題庫列表、三層地科筆記（`THEMATA` / `CAPITA` / `VOLUMEN`）、靜謐刷題區與編輯感分析表；支援淺深雙色與手機無溢版自適應。
+  - `orbit.js`：新增可重用的內頁迷你進度星盤 SVG 產生器 `obDial(pct, compact)`。
+  - `atlas.js`：正式改為三層式路由與介面——`#earth`（第一層 `THEMATA · 主題` 8 列）、`#earth/unit/<id>`（第二層單元章節與即時搜尋）、`#earth/<idx>`（第三層閱讀頁含 `CAPITA` 小標題目錄、`.atBody` 完整保留 `lab.js` 掛載點與 `db.atlasLast`/`db.atlasFields`/`atlas.scan`/`earthSupplements`/`atlasFigure`、底部原頁縮圖與延伸閱讀，以及右側固定 `VOLUMEN · 卷目`＋精簡星盤）。
+  - `app.js`：內頁導覽列新增 `05 地科筆記` 快捷入口（不改動首頁 8 軌 `navs` 結構），並將 `book`、`review`、`quiz`、`summary`、`chart`、`overview` 統一套用 Oblivaria 排版。
+  - `index.html`、`demo-oblivaria.html`、`HANDOFF.md`：載入 `oblivaria.css?v=1224b` 並更新版本號；Demo 左上標題同步改為 `Orbit`。
+- **驗證**：全部 `.js` 通過 `node --check`；本機瀏覽器雙回合 QA（`1280×712` 淺／深色與手機 `390×844`）實測首頁星盤、`#earth` → `#earth/unit/2` → `#earth/6`、`01 全部題庫`、刷題交卷與回饋、`03 學習分析`、`#library` 圖書館皆 0 console 錯誤、無水平捲軸（第一輪發現並修正 `<nav>` 樣式外洩至 `CAPITA`/`VOLUMEN`、`#library` 頁首隔離、`#random` 右緣對齊及手機 6 分頁間距，第二輪複驗全數通過）。未更動任何 `localStorage` 資料格式。
 
 ### 2026-12-24｜Antigravity（Oblivaria 三層式地科筆記 Demo 升級）
 - **目的**：依使用者需求將 `demo-oblivaria.html` 的 `03 地科筆記` 升級為與 Oblivaria（`rothmary.com`）一致的三層式結構（一主題一欄 → 點開選取章節 → 閱讀內文），保留原站 `#earth`（`atlas.js` / `atlas.css`）不覆蓋。
