@@ -117,6 +117,15 @@
 
 ## 7. 最新進度日誌
 
+### 2026-12-25｜Antigravity（單一色調切換鈕與霧面黑金 3D 環形圖書館）
+- **目的**：依使用者需求將三顆色調膠囊收斂為單一循環切換按鈕（`米白 → 墨藍 → 霧面黑金`），並讓 `#library` 3D 環形圖書館與手機書架在 `霧面黑金` 模式下同步呈純霧面黑金風格（`米白`／`墨藍` 維持原始鈷藍不動）。
+- **修改檔案**：
+  - `index.html`、`app.js`：移除頁首三顆膠囊 `#themeSwitch`，全站統一以單一 `#theme` 圖示按鈕循環切換三色並更新圖示（月／日／星芒）與提示文字；更新版本號（`oblivaria.css?v=1225b`、`library.js?v=20261225a`、`app.js?v=1225b`）。
+  - `library.js`：將 3D 穹頂中央講台、漸層 `#lib-blueGrad`、渾天儀核心與軌道行星點的寫死鈷藍色值改為 CSS 變數並保留完全相同的原始鈷藍 fallback，使切換色調時即時變色且零重建。
+  - `oblivaria.css`：移除未使用的 `.obThemeSwitch` 樣式；新增嚴格限定於 `body.blackgold[data-page=notes]` 的霧面黑金圖書館變數與對比樣式（黑底霧金第四層陽台、黑字微雕霧金講台與 `ORBIT · BIBLIOTHECA` 銘文、霧金書脊懸停與提示卡標題列、手機 `.shelfStrip`／`.smallShelf` 霧金書架）。
+  - `demo-oblivaria.html`、`HANDOFF.md`：同步將 Demo 改為單一 `#obThemeBtn` 循環切色按鈕並更新進度日誌。
+- **驗證**：全部 `.js` 與 Demo 內嵌 JS 通過 `node --check`；本機瀏覽器 `1280×712` 與手機 `390×844` 實測 `#earth` 單鈕循環三色、`#library` 霧面黑金 3D 穹頂與書脊提示卡、切回 `米白` 即時恢復原鈷藍、`demo-oblivaria.html` 單鈕切換皆 0 console 錯誤、視覺檢核通過。
+
 ### 2026-12-25｜Antigravity（正式主站新增「霧面黑金」第三色調與靠左頁首選單）
 - **目的**：依使用者確認將純霧面黑金正式加入主站成為第三個可切換色調（保留原本米白／墨藍，並透過 `localStorage` 記憶偏好），同時依 Oblivaria 排版將上方導覽列靠左對齊 `• Orbit`。
 - **修改檔案**：

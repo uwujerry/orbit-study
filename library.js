@@ -90,12 +90,12 @@ function libPerson(x, y, s = 1, flip = false) {
 
 function telescope() {
   return `<g class="libDais" role="button" tabindex="0" transform="translate(${LIB_CX} 577) scale(1.1)"><title></title><ellipse rx="97" ry="100" cy="-90" fill="transparent"/>
-    <path d="M-168 0V22 A168 74 0 0 0 168 22 V0Z" fill="#2936b9" stroke="#5362e7"/>
+    <path d="M-168 0V22 A168 74 0 0 0 168 22 V0Z" fill="var(--lib-ped-side,#2936b9)" stroke="var(--lib-ped-side-stroke,#5362e7)"/>
     <path id="lib-daisArc" fill="none" d="M-168 15 A168 74 0 0 0 168 15"/>
     <text class="daisInscription" text-anchor="middle"><textPath href="#lib-daisArc" startOffset="50%">ORBIT · BIBLIOTHECA</textPath></text>
-    <ellipse rx="168" ry="74" fill="#303ed0" stroke="#6372ed"/>
-    ${[61,93,115,139,156].map((r,i)=>`<ellipse rx="${r}" ry="${r*.44}" fill="none" stroke="#f6f2e9" stroke-width=".6" opacity=".55"/>`).join('')}
-    <g transform="scale(1 .44)" fill="#f5f2ec">${Array.from({length:108},(_,i)=>{
+    <ellipse rx="168" ry="74" fill="var(--lib-ped-top,#303ed0)" stroke="var(--lib-ped-top-stroke,#6372ed)"/>
+    ${[61,93,115,139,156].map((r,i)=>`<ellipse rx="${r}" ry="${r*.44}" fill="none" stroke="var(--lib-ped-ink,#f6f2e9)" stroke-width=".6" opacity=".55"/>`).join('')}
+    <g transform="scale(1 .44)" fill="var(--lib-ped-ink,#f5f2ec)">${Array.from({length:108},(_,i)=>{
       const a=i*2.4, r=[93,115,139,156][i%4]
       return `<circle cx="${r*Math.cos(a)}" cy="${r*Math.sin(a)}" r="${i%3+1}"/>`
     }).join('')}</g>
@@ -115,9 +115,9 @@ function telescope() {
             <path d="M0 -84V84M-78 0H78" stroke-width=".85" opacity=".65"/>
             <ellipse rx="86" ry="24" transform="rotate(-15)" stroke="url(#lib-blueGrad)" stroke-width="2.7"/>
           </g>
-          <circle r="6" fill="#3447e2" stroke="#0c0c11" stroke-width="1"/>
+          <circle r="6" fill="var(--lib-orb-core,#3447e2)" stroke="#0c0c11" stroke-width="1"/>
           <circle cx="71" cy="-30" r="4.6" fill="url(#lib-blueGrad)"/>
-          <circle cx="-57" cy="24" r="3" fill="var(--paper)"/>
+          <circle cx="-57" cy="24" r="3" fill="var(--lib-highlight,#efebe4)"/>
           <circle cy="-84" r="3.6" fill="var(--lib-highlight)"/>
           <circle cy="84" r="2.8" fill="var(--lib-accent)"/>
         </g>
@@ -166,7 +166,7 @@ function dome() {
       const ang = fgStart + ((k + rnd() * .85) / beadCount) * 2 * Math.PI
       const [bx, by] = libPt(rx, ry, cy, ang)
       const br = k % 9 === 0 ? 4.1 : 1.25 + rnd() * 1.45
-      fgOrbits += `<circle class="orbitDot" data-row="${i}" data-angle="${ang}" opacity="${ang > fgEnd ? 0 : 1}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(2)}" fill="${k % 9 === 0 ? '#596fff' : '#394ad9'}" stroke="#dcdfff" stroke-width=".34"/>`
+      fgOrbits += `<circle class="orbitDot" data-row="${i}" data-angle="${ang}" opacity="${ang > fgEnd ? 0 : 1}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(2)}" fill="${k % 9 === 0 ? 'var(--lib-dot-hi,#596fff)' : 'var(--lib-dot,#394ad9)'}" stroke="var(--lib-dot-rim,#dcdfff)" stroke-width=".34"/>`
     }
 
     // Built gallery ribbons
@@ -255,7 +255,7 @@ function dome() {
         <stop stop-color="white"/><stop offset="1" stop-color="black"/>
       </linearGradient>
       <mask id="wallFade"><rect x="-150" y="375" width="450" height="265" fill="url(#wallLight)"/></mask>
-      <linearGradient id="lib-blueGrad"><stop stop-color="#2839c9"/><stop offset="1" stop-color="#3544d7"/></linearGradient>
+      <linearGradient id="lib-blueGrad"><stop stop-color="var(--lib-grad-a,#2839c9)"/><stop offset="1" stop-color="var(--lib-grad-b,#3544d7)"/></linearGradient>
       <linearGradient id="lib-whiteRim"><stop stop-color="#efebe4"/><stop offset="1" stop-color="#cccad3"/></linearGradient>
     </defs>
     ${wall}

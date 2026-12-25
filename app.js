@@ -14,7 +14,6 @@ function theme(){
   document.body.classList.toggle('blackgold',t==='blackgold')
   $('#theme').innerHTML=icon(t==='light'?'moon':t==='dark'?'sun':'spark')
   $('#theme').title='切換色調（目前：'+themeLabels[t]+'）'
-  document.querySelectorAll('[data-theme-opt]').forEach(b=>b.classList.toggle('on',b.dataset.themeOpt===t))
   paperSky()
 }
 function head(){

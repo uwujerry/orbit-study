@@ -74,71 +74,105 @@ body.blackgold #toast:not(:empty) {
   border: 1px solid var(--line-strong);
 }
 
-/* 3-Theme Pill Switcher (shown on inner pages; #theme button shown on #home & #library) */
-.obThemeSwitch {
-  display: none;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid var(--line-soft);
-  background: var(--surface-soft);
+/* Matte Black & Gold 3D Library Dome (strictly scoped to body.blackgold) */
+body.blackgold[data-page=notes] .library,
+body.blackgold[data-page=notes]:has(.library) :is(.library, header) {
+  color: #efe7d6;
+  --lib-accent: #c9a556;
+  --lib-highlight: #efe7d6;
+  --lib-slab: #e6dcc8;
+  --lib-niche: #141318;
+  --lib-shadow: #c9a556;
+  --lib-ped-side: #8d6f32;
+  --lib-ped-side-stroke: #b59247;
+  --lib-ped-top: #b89549;
+  --lib-ped-top-stroke: #d4b264;
+  --lib-ped-ink: #0b0b0e;
+  --lib-grad-a: #a8863d;
+  --lib-grad-b: #c9a556;
+  --lib-orb-core: #c9a556;
+  --lib-dot-hi: #e0bf72;
+  --lib-dot: #c9a556;
+  --lib-dot-rim: #0b0b0e;
 }
 
-body:not([data-page=home]):not(:has(.library)) .obThemeSwitch {
-  display: inline-flex;
-}
-
-body:not([data-page=home]):not(:has(.library)) #theme {
-  display: none;
-}
-
-.obThemeSwitch button {
-  min-height: 26px;
-  height: 26px;
-  font-family: var(--sans);
-  font-size: 11.5px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: var(--mut);
-  padding: 0 8px;
-  border-radius: 999px;
-  gap: 5px;
-  white-space: nowrap;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.obThemeSwitch button:hover {
-  color: var(--txt);
-}
-
-.obThemeSwitch button.on {
-  background: var(--pill-bg);
-  color: var(--pill-fg);
-  font-weight: 500;
-}
-
-.obSwatch {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  display: inline-block;
-  border: 1px solid rgba(128, 128, 128, 0.35);
-  flex-shrink: 0;
-}
-
-.obSwatch.is-light { background: #2133aa; box-shadow: inset 0 0 0 1px #eee9e2; }
-.obSwatch.is-dark { background: #a0adff; box-shadow: inset 0 0 0 1px #14141c; }
-.obSwatch.is-bg { background: #c9a556; }
-.obThemeSwitch button.on .obSwatch.is-bg { background: #0b0b0e; border-color: rgba(11, 11, 14, 0.55); }
-
-/* Keep #library dome cleanly legible in matte blackgold */
 body.blackgold[data-page=notes] .library {
-  background: var(--bg);
+  background: #0b0b0e;
 }
-body.blackgold[data-page=notes] .libTopBtn,
-body.blackgold[data-page=notes] .pedestalTitle {
-  color: var(--txt);
+
+body.blackgold[data-page=notes]:has(.library) .brand::before {
+  background: #c9a556;
+}
+
+body.blackgold[data-page=notes]:has(.library) .libTools button:hover,
+body.blackgold[data-page=notes]:has(.library) header .utilities button:hover {
+  background: #c9a556;
+  color: #0b0b0e;
+}
+
+body.blackgold[data-page=notes] .daisInscription {
+  fill: #0b0b0e;
+  font-weight: 600;
+}
+
+body.blackgold[data-page=notes] .slabClick:focus-visible {
+  stroke: #e0bf72;
+}
+
+body.blackgold[data-page=notes] .libDais:focus-visible {
+  filter: none;
+}
+
+body.blackgold[data-page=notes] .volume .spine rect {
+  stroke: rgba(201, 165, 86, 0.56);
+}
+
+body.blackgold[data-page=notes] .volume .spine path,
+body.blackgold[data-page=notes] .volume.ivory .spine path {
+  stroke: rgba(201, 165, 86, 0.68);
+}
+
+body.blackgold[data-page=notes] .volume:is(:hover, :focus-visible) .spine rect {
+  fill: #c9a556;
+  stroke: #efe7d6;
+}
+
+body.blackgold[data-page=notes] .volume:is(:hover, :focus-visible) .spine text {
+  fill: #0b0b0e;
+}
+
+body.blackgold[data-page=notes] .library #bookLabel {
+  border-color: rgba(201, 165, 86, 0.55);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.68);
+}
+
+body.blackgold[data-page=notes] #bookLabel .tipTitle,
+body.blackgold[data-page=notes] .library .tipTitle button {
+  background: #c9a556;
+  color: #0b0b0e;
+}
+
+body.blackgold[data-page=notes] .shelfStrip {
+  border-bottom-color: var(--lib-slab);
+  box-shadow: 0 2px 0 var(--lib-accent), 0 6px 0 var(--bg), 0 7px 0 rgba(201, 165, 86, 0.34);
+  scrollbar-color: rgba(201, 165, 86, 0.45) transparent;
+}
+
+body.blackgold[data-page=notes] .smallShelf button {
+  border-color: rgba(201, 165, 86, 0.52);
+  box-shadow: inset 0 5px var(--card), inset 0 6px rgba(201, 165, 86, 0.52), inset 0 -5px var(--card), inset 0 -6px rgba(201, 165, 86, 0.52);
+}
+
+body.blackgold[data-page=notes] .smallShelf button:nth-child(3n+2) {
+  background: #e6dcc8;
+  color: #0b0b0e;
+  border-color: #0b0b0e;
+  box-shadow: inset 0 5px #e6dcc8, inset 0 6px #a8863d, inset 0 -5px #e6dcc8, inset 0 -6px #a8863d;
+}
+
+body.blackgold[data-page=notes] .smallShelf button:is(:hover, :focus-visible) {
+  background: #c9a556;
+  color: #0b0b0e;
 }
 
 /* 1. Single-Line Hairline Sticky Header (Inner Pages Only, excluding #home & #library dome) */
@@ -1410,12 +1444,6 @@ a.obCompactDial svg {
 
   body:not([data-page=home]):not(:has(.library)) header nav button i {
     display: none;
-  }
-
-  .obThemeSwitch button {
-    padding: 0 6px;
-    font-size: 11px;
-    gap: 3px;
   }
 
   body[data-page=book] #app,
