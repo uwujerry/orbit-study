@@ -117,6 +117,14 @@
 
 ## 7. 最新進度日誌
 
+### 2026-12-25｜Antigravity（全站 146 題總校稿與 Obsidian 複習筆記庫）
+- **目的**：依使用者需求針對全站尚未校對的 81 題四科主題庫（`data.js`）與四大錯題本（`exam.js`、`ocean.js`、`hazards.js`、`climate.js`，共 65 題）完成逐題重算與原圖比對，並將全站 33 篇地科筆記、81 題庫、65 題錯題本與校稿勘誤整合匯出為開箱即用的 Obsidian 筆記庫。
+- **新增／修改檔案**：
+  - `obsidian-vault/`（新增 48 份 `.md` 筆記）：含 `00-星軌學測自然-總目錄.md`、`01-全站校稿與勘誤總表.md`、`02-考前30分鐘高頻重點與公式速覽.md`、`03-地科筆記/`（全 33 篇，精確還原 KaTeX LaTeX 公式與章節 `[[雙向連結]]`）、`04-四科81題精選題庫/`、`05-四大錯題本複習/`（全題目內建可摺疊遮答案 `> [!success]-` Callout、核取方塊 `- [ ]` 與行內校稿提醒）及 `README-如何在Obsidian開啟與複習.md`。
+  - `orbit-study-obsidian.zip`（新增，約 113 KB）：提供使用者從 GitHub Pages 一鍵下載解壓即開的 Obsidian Vault 壓縮包。
+  - `HANDOFF.md`：更新最新進度日誌。（註：網站原題庫 JS 檔本次先保留不動，待使用者確認校稿清單後再統一套用修訂。）
+- **驗證**：全庫 48 份 Markdown 經自動化檢核為 0 斷鏈 `[[wikilink]]`、0 殘留 HTML 標籤、0 `undefined`，LaTeX 數學式與摺疊 Callout 格式抽檢通過。
+
 ### 2026-12-25｜Antigravity（頁首改為全寬真正靠左對齊）
 - **目的**：修正寬螢幕（如 `1920×1080`）下 `.bar` 因 `max-width: 1320px; margin: auto` 而整體偏中的問題，改為與 Oblivaria（`rothmary.com`）一致的全寬貼左對齊（`x = 48px`）。
 - **修改檔案**：
