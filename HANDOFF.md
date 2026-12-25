@@ -117,6 +117,13 @@
 
 ## 7. 最新進度日誌
 
+### 2026-12-25｜Antigravity（頁首改為全寬真正靠左對齊）
+- **目的**：修正寬螢幕（如 `1920×1080`）下 `.bar` 因 `max-width: 1320px; margin: auto` 而整體偏中的問題，改為與 Oblivaria（`rothmary.com`）一致的全寬貼左對齊（`x = 48px`）。
+- **修改檔案**：
+  - `oblivaria.css`、`index.html`：將內頁 `.bar` 改為 `width: 100%; max-width: none; margin: 0; padding: 0 clamp(18px, 2.5vw, 48px)`，手機版保留 `4%` 邊距並將導覽列改為 `justify-content: flex-start`；更新版本參數為 `oblivaria.css?v=1225c`。
+  - `demo-oblivaria.html`、`HANDOFF.md`：同步套用全寬貼左頁首並更新進度日誌。
+- **驗證**：本機瀏覽器 `1920×1080` 實測主站與 Demo 之 `.brand` 貼左於 `x = 48px`、選單緊跟在 `x = 156px`、右側工具列貼右於 `x = 1737px`；手機 `390×844` 無水平溢版。
+
 ### 2026-12-25｜Antigravity（單一色調切換鈕與霧面黑金 3D 環形圖書館）
 - **目的**：依使用者需求將三顆色調膠囊收斂為單一循環切換按鈕（`米白 → 墨藍 → 霧面黑金`），並讓 `#library` 3D 環形圖書館與手機書架在 `霧面黑金` 模式下同步呈純霧面黑金風格（`米白`／`墨藍` 維持原始鈷藍不動）。
 - **修改檔案**：
