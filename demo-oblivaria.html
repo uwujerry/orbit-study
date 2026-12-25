@@ -24,7 +24,7 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; padding: 0; background: #eeebe4; }
+    body { margin: 0; padding: 0; background: #0b0b0e; }
 
     /* Scoped Oblivaria-inspired theme tokens (never on :root) */
     .ob-root[data-theme="light"] {
@@ -43,6 +43,7 @@
       --primary-hover: #16248c;
       --primary-soft: rgba(31, 48, 173, 0.08);
       --paper: #f6f3ec;
+      --dial-fg: #f6f3ec;
       --good: #16795a;
       --bad: #bc3d4b;
       --btn-txt: #ffffff;
@@ -67,6 +68,7 @@
       --primary-hover: #9db0ff;
       --primary-soft: rgba(124, 147, 255, 0.12);
       --paper: #f0ebe2;
+      --dial-fg: #f0ebe2;
       --good: #62d4a8;
       --bad: #f08488;
       --btn-txt: #0f1018;
@@ -75,12 +77,40 @@
       color-scheme: dark;
     }
 
+    .ob-root[data-theme="blackgold"] {
+      --bg: #0b0b0e;
+      --bg-bar: rgba(11, 11, 14, 0.93);
+      --surface: #16151b;
+      --surface-soft: #121117;
+      --card: #17161d;
+      --txt: #f3ebd9;
+      --txt-body: #d8cdb7;
+      --mut: #a3957a;
+      --mut-2: #70644e;
+      --line: rgba(216, 178, 90, 0.19);
+      --line-strong: rgba(216, 178, 90, 0.42);
+      --primary: #d8b25a;
+      --primary-hover: #e8c77a;
+      --primary-soft: rgba(216, 178, 90, 0.12);
+      --paper: #0b0b0e;
+      --dial-fg: #0b0b0e;
+      --good: #6dd4a6;
+      --bad: #e67d80;
+      --btn-txt: #0b0b0e;
+      --pill-bg: #d8b25a;
+      --pill-fg: #0b0b0e;
+      color-scheme: dark;
+      background-image:
+        radial-gradient(ellipse 64% 42% at 84% 6%, rgba(216, 178, 90, 0.085), transparent 64%),
+        radial-gradient(ellipse 52% 38% at 14% 92%, rgba(186, 142, 62, 0.05), transparent 68%);
+    }
+
     .ob-root {
       --serif: "Bodoni Moda", "Bodoni 72", "Bodoni MT", "Didot", "Songti TC", "Noto Serif CJK TC", "Noto Serif TC", "PMingLiU", serif;
       --sans: "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       min-height: 100vh;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--txt);
       font-family: var(--serif);
       font-size: 16px;
@@ -89,6 +119,49 @@
       transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: clip;
     }
+
+    /* Minimal 3-Palette Switcher (米白 / 墨藍 / 黑金) */
+    .ob-theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+    .ob-root button.ob-theme-pill {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: var(--mut);
+      padding: 4px 9px;
+      border-radius: 999px;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .ob-root button.ob-theme-pill:hover { color: var(--txt); }
+    .ob-root button.ob-theme-pill.on {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      font-weight: 500;
+    }
+    .ob-swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      flex-shrink: 0;
+    }
+    .ob-swatch.is-light { background: #1f30ad; box-shadow: inset 0 0 0 1px #eeebe4; }
+    .ob-swatch.is-dark { background: #7c93ff; box-shadow: inset 0 0 0 1px #121218; }
+    .ob-swatch.is-bg { background: #d8b25a; box-shadow: 0 0 4px rgba(216, 178, 90, 0.55); }
+    .ob-root button.ob-theme-pill.on .ob-swatch.is-bg { background: #0b0b0e; box-shadow: none; border-color: rgba(11, 11, 14, 0.55); }
+    .ob-root[data-theme="blackgold"] .ob-themata { border-top-color: var(--primary); }
+    .ob-root[data-theme="blackgold"] .ob-h1 { text-shadow: 0 1px 24px rgba(216, 178, 90, 0.12); }
+    .ob-root[data-theme="blackgold"] .ob-brand-dot { box-shadow: 0 0 8px rgba(216, 178, 90, 0.65); }
 
     .ob-root button,
     .ob-root a,
@@ -1660,7 +1733,9 @@
       .ob-nav { order: 3; width: 100%; height: 42px; border-top: 1px solid var(--line); padding-top: 2px; gap: 0; justify-content: space-between; }
       .ob-root button.ob-nav-btn { height: 40px; font-size: 12.5px; gap: 3px; }
       .ob-root button.ob-nav-btn i { font-size: 11px; }
-      .ob-demo-tag { display: none; }
+      .ob-demo-tag, .ob-util-sep { display: none; }
+      .ob-root button.ob-theme-pill { padding: 3px 7px; font-size: 11px; gap: 4px; }
+      .ob-root a.ob-back-link { display: none; }
       .ob-home-mark { top: 64px; left: 4%; width: 112px; }
       .ob-home-clock { top: 64px; right: 4%; font-size: 24px; }
       #obWheel { left: 50%; top: 50%; width: 108vw; }
@@ -1695,7 +1770,7 @@
   </style>
 </head>
 <body>
-<div class="ob-root" id="obRoot" data-theme="light" data-view="notes">
+<div class="ob-root" id="obRoot" data-theme="blackgold" data-view="notes">
 
   <!-- Single-line Oblivaria Header -->
   <header class="ob-header">
@@ -1717,15 +1792,14 @@
         <span class="ob-demo-tag">排版 Demo · 未覆蓋原站</span>
         <a class="ob-back-link" href="./">回原站</a>
         <span class="ob-util-sep" aria-hidden="true"></span>
+        <div class="ob-theme-switch" role="group" aria-label="色調切換">
+          <button type="button" class="ob-theme-pill" data-set-theme="light" onclick="setTheme('light')"><span class="ob-swatch is-light" aria-hidden="true"></span>米白</button>
+          <button type="button" class="ob-theme-pill" data-set-theme="dark" onclick="setTheme('dark')"><span class="ob-swatch is-dark" aria-hidden="true"></span>墨藍</button>
+          <button type="button" class="ob-theme-pill on" data-set-theme="blackgold" onclick="setTheme('blackgold')"><span class="ob-swatch is-bg" aria-hidden="true"></span>黑金</button>
+        </div>
+        <span class="ob-util-sep" aria-hidden="true"></span>
         <button type="button" class="ob-icon-btn solid" title="開始隨機練習" aria-label="開始練習" onclick="setView('quiz')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <a class="ob-icon-btn" href="./#library" title="前往原站圖書館" aria-label="圖書館">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5h4v14M10 19V5h4v14M16 19l3-14 3 .7-3 14"/></svg>
-        </a>
-        <span class="ob-util-sep" aria-hidden="true"></span>
-        <button type="button" class="ob-icon-btn" id="obThemeBtn" title="切換淺色／深色" aria-label="切換深淺模式" onclick="toggleTheme()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
         </button>
       </div>
     </div>
@@ -2004,7 +2078,7 @@
   const root = document.getElementById('obRoot');
   const app = document.getElementById('obApp');
   const state = {
-    theme: 'light',
+    theme: 'blackgold',
     view: 'notes',
     subject: '',
     term: '',
@@ -2021,6 +2095,12 @@
     answeredCount: 24
   };
 
+  const THEME_META = {
+    light: { bg: '#eeebe4', label: '米白鈷藍（淺色）' },
+    dark: { bg: '#121218', label: '深夜墨藍（深色）' },
+    blackgold: { bg: '#0b0b0e', label: '黑金古典（Black & Gold）' }
+  };
+
   const pad = n => String(n).padStart(2, '0');
   let toastTimer;
   function showToast(msg) {
@@ -2031,11 +2111,19 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
   }
 
-  function toggleTheme() {
-    state.theme = state.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = state.theme;
+  function setTheme(t, silent = false) {
+    if (!THEME_META[t]) return;
+    state.theme = t;
+    root.dataset.theme = t;
+    document.body.style.background = THEME_META[t].bg;
+    document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('on', b.dataset.setTheme === t));
     if (state.view === 'home') requestAnimationFrame(drawSky);
-    showToast(state.theme === 'light' ? '已切換：米白鈷藍（淺色）' : '已切換：深夜墨藍（深色）');
+    if (!silent) showToast('已切換：' + THEME_META[t].label);
+  }
+
+  function toggleTheme() {
+    const order = ['light', 'dark', 'blackgold'];
+    setTheme(order[(order.indexOf(state.theme) + 1) % order.length]);
   }
 
   function setView(v) {
@@ -2104,7 +2192,7 @@
     let coreRings = '';
     for (let j = 0; j < 5; j++) {
       const r = 13 + j * 5.2;
-      coreRings += `<circle r="${r}" fill="none" stroke="#f6f3ec" stroke-width="0.6" opacity="0.72"/>`;
+      coreRings += `<circle r="${r}" fill="none" stroke="var(--dial-fg)" stroke-width="0.6" opacity="0.72"/>`;
     }
     return `<svg viewBox="-126 -126 252 252" aria-hidden="true">
       ${dots}
@@ -2119,7 +2207,7 @@
       <circle cx="24" cy="61" r="2.2" fill="currentColor"/>
       <circle r="39" fill="var(--primary)"/>
       ${coreRings}
-      <circle r="10" fill="#f6f3ec"/>
+      <circle r="10" fill="var(--dial-fg)"/>
       <circle r="3.2" fill="var(--primary)"/>
     </svg>`;
   }
@@ -2207,13 +2295,13 @@
       const r = 72 + j * 13;
       let pts = '';
       for (let k = 0; k < 19 + j * 2; k++) pts += dot(r, (k * 2 * Math.PI) / (19 + j * 2) + j * 0.7, k % 7 === 1 ? 2.7 : k % 4 === 0 ? 1.9 : 1.1);
-      coreLines += `<ellipse rx="${r}" ry="${(r * 0.88).toFixed(2)}" stroke="#f6f3ec" opacity="0.65" stroke-width="0.68" fill="none"/><g transform="scale(1 .88)"><g class="ob-drift" style="--dur:${48 + j * 10}s;animation-direction:${j % 2 ? 'reverse' : 'normal'}"><g transform="scale(1 1.13636)">${pts}</g></g></g>`;
+      coreLines += `<ellipse rx="${r}" ry="${(r * 0.88).toFixed(2)}" stroke="var(--dial-fg)" opacity="0.65" stroke-width="0.68" fill="none"/><g transform="scale(1 .88)"><g class="ob-drift" style="--dur:${48 + j * 10}s;animation-direction:${j % 2 ? 'reverse' : 'normal'}"><g transform="scale(1 1.13636)">${pts}</g></g></g>`;
     }
     const rayEnd = polar(2200, theta), rayHi = polar(560, theta);
     wheel.innerHTML = `<svg role="group" aria-label="星軌首頁選單" viewBox="-600 -528 1200 1056">`
       + `<g class="ob-paths">${orbits}<path class="ob-axis" d="M0 0L${rayEnd[0].toFixed(1)} ${rayEnd[1].toFixed(1)}"/><path d="M0 0L${rayHi[0].toFixed(1)} ${rayHi[1].toFixed(1)}" stroke="var(--primary)" stroke-width="1.8"/></g>`
       + `<g fill="var(--primary)">${beads}</g><g class="ob-mesh">${net}</g>${labels}`
-      + `<g class="ob-disk" aria-hidden="true"><ellipse rx="146" ry="128.5" fill="var(--primary)"/><g fill="#f6f3ec">${coreLines}<ellipse rx="54" ry="48"/></g><g fill="var(--primary)"><path d="M-10 -16 Q-14 -18 -14 -12V12 Q-14 18 -9 15 L15 3 Q21 0 15 -3Z"/><path d="M22 -25l1.8 6 6 1.8-6 1.8-1.8 6-1.8-6-6-1.8 6-1.8z"/></g></g>`
+      + `<g class="ob-disk" aria-hidden="true"><ellipse rx="146" ry="128.5" fill="var(--primary)"/><g fill="var(--dial-fg)">${coreLines}<ellipse rx="54" ry="48"/></g><g fill="var(--primary)"><path d="M-10 -16 Q-14 -18 -14 -12V12 Q-14 18 -9 15 L15 3 Q21 0 15 -3Z"/><path d="M22 -25l1.8 6 6 1.8-6 1.8-1.8 6-1.8-6-6-1.8 6-1.8z"/></g></g>`
       + `</svg>`
       + `<button type="button" class="ob-ignite" aria-label="開始練習" onclick="setView('quiz')"></button>`;
 
