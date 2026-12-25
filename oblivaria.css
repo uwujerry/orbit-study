@@ -10,6 +10,9 @@ body {
   --line-soft: rgba(25, 24, 32, 0.13);
   --line-strong: rgba(25, 24, 32, 0.28);
   --primary-soft: rgba(33, 51, 170, 0.08);
+  --dial-fg: #f6f3ec;
+  --pill-bg: #191820;
+  --pill-fg: #f6f3ec;
   --sans: "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -20,6 +23,122 @@ body.dark {
   --line-soft: rgba(241, 235, 224, 0.13);
   --line-strong: rgba(241, 235, 224, 0.28);
   --primary-soft: rgba(160, 173, 255, 0.12);
+  --dial-fg: #f1ebe0;
+  --pill-bg: #f1ebe0;
+  --pill-fg: #14141c;
+}
+
+/* Pure Matte Black & Gold (zero sheen, zero glow, zero gradients) */
+body.blackgold {
+  --bg: #0b0b0e;
+  --bg-bar: rgba(11, 11, 14, 0.96);
+  --surface: #15141a;
+  --surface-soft: #111016;
+  --card: #16151b;
+  --txt: #efe7d6;
+  --mut: #9c8f76;
+  --line: rgba(201, 165, 86, 0.22);
+  --line-soft: rgba(201, 165, 86, 0.18);
+  --line-strong: rgba(201, 165, 86, 0.38);
+  --primary: #c9a556;
+  --blue: #c9a556;
+  --tint: #1f1b13;
+  --paper: #0b0b0e;
+  --primary-soft: rgba(201, 165, 86, 0.11);
+  --dial-fg: #0b0b0e;
+  --good: #6dd4a6;
+  --bad: #e67d80;
+  --pill-bg: #c9a556;
+  --pill-fg: #0b0b0e;
+}
+
+body.blackgold .btn,
+body.blackgold .chip.on,
+body.blackgold .ans.chosen span:first-child {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #0b0b0e;
+}
+
+body.blackgold .btn:hover {
+  filter: brightness(1.08);
+}
+
+body.blackgold .obThemata {
+  border-top-color: var(--primary);
+}
+
+body.blackgold #toast:not(:empty) {
+  background: #171512;
+  color: var(--txt);
+  border: 1px solid var(--line-strong);
+}
+
+/* 3-Theme Pill Switcher (shown on inner pages; #theme button shown on #home & #library) */
+.obThemeSwitch {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-soft);
+}
+
+body:not([data-page=home]):not(:has(.library)) .obThemeSwitch {
+  display: inline-flex;
+}
+
+body:not([data-page=home]):not(:has(.library)) #theme {
+  display: none;
+}
+
+.obThemeSwitch button {
+  min-height: 26px;
+  height: 26px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--mut);
+  padding: 0 8px;
+  border-radius: 999px;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.obThemeSwitch button:hover {
+  color: var(--txt);
+}
+
+.obThemeSwitch button.on {
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+  font-weight: 500;
+}
+
+.obSwatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  flex-shrink: 0;
+}
+
+.obSwatch.is-light { background: #2133aa; box-shadow: inset 0 0 0 1px #eee9e2; }
+.obSwatch.is-dark { background: #a0adff; box-shadow: inset 0 0 0 1px #14141c; }
+.obSwatch.is-bg { background: #c9a556; }
+.obThemeSwitch button.on .obSwatch.is-bg { background: #0b0b0e; border-color: rgba(11, 11, 14, 0.55); }
+
+/* Keep #library dome cleanly legible in matte blackgold */
+body.blackgold[data-page=notes] .library {
+  background: var(--bg);
+}
+body.blackgold[data-page=notes] .libTopBtn,
+body.blackgold[data-page=notes] .pedestalTitle {
+  color: var(--txt);
 }
 
 /* 1. Single-Line Hairline Sticky Header (Inner Pages Only, excluding #home & #library dome) */
@@ -38,8 +157,8 @@ body:not([data-page=home]):not(:has(.library)) .bar {
   max-width: 1320px;
   min-height: 62px;
   height: 62px;
-  justify-content: space-between;
-  gap: clamp(14px, 2.4vw, 32px);
+  justify-content: flex-start;
+  gap: clamp(20px, 2.8vw, 44px);
 }
 
 body:not([data-page=home]):not(:has(.library)) .brand {
@@ -123,7 +242,7 @@ body:not([data-page=home]):not(:has(.library)) header nav button.active::after {
 
 body:not([data-page=home]):not(:has(.library)) .utilities {
   gap: 6px;
-  margin-left: 0;
+  margin-left: auto;
   flex-shrink: 0;
 }
 
@@ -1291,6 +1410,12 @@ a.obCompactDial svg {
 
   body:not([data-page=home]):not(:has(.library)) header nav button i {
     display: none;
+  }
+
+  .obThemeSwitch button {
+    padding: 0 6px;
+    font-size: 11px;
+    gap: 3px;
   }
 
   body[data-page=book] #app,

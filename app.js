@@ -4,8 +4,19 @@ function warn(){$('#warning').textContent='此瀏覽器無法儲存進度。關�
 try{Object.assign(db,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 function toast(msg){clearTimeout(alarm);$('#toast').textContent=msg;alarm=setTimeout(()=>$('#toast').textContent='',2200)}
-function toggle(){db.dark=!db.dark;save();theme()}
-function theme(){document.body.classList.toggle('dark',db.dark);$('#theme').innerHTML=icon(db.dark?'sun':'moon');paperSky()}
+const themeLabels={light:'米白鈷藍',dark:'深夜墨藍',blackgold:'霧面黑金'}
+function currentTheme(){return themeLabels[db.theme]?db.theme:(db.dark?'dark':'light')}
+function setTheme(t){if(!themeLabels[t])return;db.theme=t;db.dark=t!=='light';save();theme();toast('已切換：'+themeLabels[t])}
+function toggle(){const o=['light','dark','blackgold'];setTheme(o[(o.indexOf(currentTheme())+1)%o.length])}
+function theme(){
+  const t=currentTheme()
+  document.body.classList.toggle('dark',t!=='light')
+  document.body.classList.toggle('blackgold',t==='blackgold')
+  $('#theme').innerHTML=icon(t==='light'?'moon':t==='dark'?'sun':'spark')
+  $('#theme').title='切換色調（目前：'+themeLabels[t]+'）'
+  document.querySelectorAll('[data-theme-opt]').forEach(b=>b.classList.toggle('on',b.dataset.themeOpt===t))
+  paperSky()
+}
 function head(){
   document.body.dataset.page=view
   theme()

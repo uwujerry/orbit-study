@@ -214,8 +214,8 @@
       height: 62px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      justify-content: flex-start;
+      gap: clamp(20px, 2.8vw, 44px);
     }
     .ob-root[data-view="home"] .ob-bar {
       justify-content: flex-end;
@@ -298,6 +298,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      margin-left: auto;
       flex-shrink: 0;
     }
     .ob-util-sep {

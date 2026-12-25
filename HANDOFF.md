@@ -117,6 +117,16 @@
 
 ## 7. 最新進度日誌
 
+### 2026-12-25｜Antigravity（正式主站新增「霧面黑金」第三色調與靠左頁首選單）
+- **目的**：依使用者確認將純霧面黑金正式加入主站成為第三個可切換色調（保留原本米白／墨藍，並透過 `localStorage` 記憶偏好），同時依 Oblivaria 排版將上方導覽列靠左對齊 `• Orbit`。
+- **修改檔案**：
+  - `oblivaria.css`：新增純霧面 `body.blackgold` 色票（曜石黑 `#0b0b0e`＋霧面古銅金 `#c9a556`＋暖象牙字 `#efe7d6`，無任何光暈／漸層／反光；高對比黑字金按鈕與黑金 Toast）；將內頁頁首導覽調整為靠左緊貼 `• Orbit`（`justify-content: flex-start`＋`.utilities { margin-left: auto }`）；新增內頁三色切換膠囊 `.obThemeSwitch`（`米白`／`墨藍`／`黑金`）。
+  - `index.html`：內頁頁首 `.utilities` 加入 `#themeSwitch` 三色切換器，更新 `oblivaria.css?v=1225a`、`orbit.js?v=1225a`、`app.js?v=1225a`。
+  - `app.js`：擴充 `theme()`／`toggle()`／`setTheme()` 支援三色（向後相容 `db.dark` 並新增 `db.theme` 記憶；首頁與圖書館沿用圓形 `#theme` 循環切換並顯示對應圖示）。
+  - `orbit.js`：`paperSky()` 繪圖快取納入 `blackgold` 狀態確保切色立即重畫金星星空；`obDial()` 改用 `var(--dial-fg)` 讓內頁星盤在黑金下呈現霧金黑紋微雕。
+  - `demo-oblivaria.html`、`HANDOFF.md`：同步將 Demo 上方選單調整為靠左對齊並更新日誌。
+- **驗證**：全部 `.js` 通過 `node --check`；本機瀏覽器 `1280×712` 與手機 `390×844` 實測主站 `#earth`、`#earth/6`、`00 首頁` 黑金星盤、`01 全部題庫`、`#library`、靠左選單、三色切換與重新整理記憶持久化皆通過、無水平溢版與裁切，並補上黑金模式 Toast 配色。
+
 ### 2026-12-25｜Antigravity（Oblivaria Demo 新增霧面黑金色調與三色切換器）
 - **目的**：依使用者需求在獨立 Demo（`demo-oblivaria.html`）新增純霧面「黑金古典」色調供檢視成效，不改動正式主站。
 - **修改檔案**：
