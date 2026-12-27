@@ -47,7 +47,7 @@ function libTiers() {
     { id: 'A', roman: 'I', en: 'ATLAS', name: '地科筆記', unitLabel: `${pad(atlasChapters.length)} 篇`, desc: `${atlasChapters.length} 篇講義章節 · 點書背閱讀`, items: atlasChapters },
     { id: 'P', roman: 'II', en: 'PHYSICA', name: '物理', unitLabel: `${pad(shelfPages.P.length)} 頁`, desc: `${shelfPages.P.length} 頁手寫原筆記 · 點書背翻閱`, items: noteEntries('P', 'II') },
     { id: 'C', roman: 'III', en: 'CHEMIA', name: '化學', unitLabel: `${pad(shelfPages.C.length)} 頁`, desc: `${shelfPages.C.length} 頁手寫原筆記 · 點書背翻閱`, items: noteEntries('C', 'III') },
-    { id: 'B', roman: 'IV', en: 'BIOLOGIA', name: '生物', unitLabel: `${pad(shelfPages.B.length)} 頁`, desc: `${shelfPages.B.length} 頁手寫原筆記 · 點書背翻閱`, items: noteEntries('B', 'IV') },
+    { id: 'B', roman: 'IV', en: 'BIOLOGIA', name: '生物筆記', unitLabel: `${biology.units.length} 單元`, desc: `單元筆記與 ${shelfPages.B.length} 頁手寫原筆記`, items: [...biology.catalog(), ...noteEntries('B', 'IV')] },
     { id: 'E', roman: 'V', en: 'TERRA', name: '地科原頁', unitLabel: `${pad(shelfPages.E.length)} 頁`, desc: `${shelfPages.E.length} 頁手寫原筆記 · 點書背翻閱`, items: noteEntries('E', 'V') }
   ]
 }
@@ -343,10 +343,10 @@ function openCatalog(tierId = 'ALL') {
       <h3><span><em>${t.roman}</em>　${t.name}</span><small>${t.en} · ${t.unitLabel}</small></h3>
       <div class="catRows">
         ${t.items.map(it => {
-          const action = it.kind === 'atlas'
+          const action = it.kind === 'bio' ? `openCatalogItem('bio',${it.idx})` : it.kind === 'atlas'
             ? `openCatalogItem('atlas',${it.idx})`
             : `openCatalogItem('note',${it.p},'${it.s}')`
-          const right = it.kind === 'atlas' ? (it.ps || it.unit) : `第 ${pad(it.p)} 頁`
+          const right = it.kind === 'bio' ? it.sub : it.kind === 'atlas' ? (it.ps || it.unit) : `第 ${pad(it.p)} 頁`
           return `<button type="button" class="catRow" onclick="${action}">
             <span class="catCode">${it.code}</span>
             <span class="catTitle">${esc(it.title)}</span>
@@ -377,7 +377,9 @@ function openCatalog(tierId = 'ALL') {
 function openCatalogItem(kind, num, s = '') {
   const dlg = document.querySelector('#libCatalog')
   if (dlg && dlg.open) dlg.close()
-  if (kind === 'atlas') {
+  if (kind === 'bio') {
+    location.hash = num ? '#bio/unit/' + num : '#bio'
+  } else if (kind === 'atlas') {
     location.hash = '#earth/' + num
   } else {
     readBook(num, s)
@@ -531,6 +533,7 @@ function prepareLibrary() {
     <div class="libTools" role="group" aria-label="圖書館工具">
       <button class="libNav" title="導覽選單" aria-label="導覽選單" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><svg viewBox="0 0 20 20" stroke="currentColor"><path d="M2 5H18 M2 10H14 M2 15H18"/></svg></button>
       <button title="學測地科筆記" aria-label="學測地科筆記" onclick="location.hash='#earth'">${icon("target")} 學測地科筆記</button>
+      <button title="學測生物筆記" aria-label="學測生物筆記" onclick="location.hash='#bio'">${icon('book')} 學測生物筆記</button>
       <button title="書目總覽" aria-label="書目總覽" onclick="openCatalog('ALL')">${icon('book')} 書目總覽</button>
       <button title="全部縮圖" aria-label="全部縮圖" onclick="noteGrid();scrollTo(0,0)">${icon('grid')} 全部縮圖</button>
       <button id="continuePage" title="續讀" aria-label="續讀" onclick="resumeBook()" ${last ? '' : 'hidden'}>${icon('bookmark')} 續讀第 <span>${last?.p || 1}</span> 頁</button>
@@ -643,5 +646,3 @@ function enlarge() {
   $('#magnify').innerHTML = icon('search') + (big ? ' 縮小' : ' 放大')
   leaf.scrollTo(0, 0)
 }
-
-
