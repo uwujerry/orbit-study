@@ -26,6 +26,8 @@ const latest=q=>db.hist.findLast(h=>h.id===q.id),done=q=>!!latest(q),miss=q=>lat
 function go(v,s='',m=''){
  if(v!=='bio' && location.hash.startsWith('#bio'))history.replaceState(null,'',location.pathname+location.search)
  if(v!=='earth' && location.hash.startsWith('#earth') && v!=='notes' && v!=='ocean' && v!=='exam')history.replaceState(null,'',location.pathname+location.search)
+ if(v!=='exam112' && location.hash==='#exam112')history.replaceState(null,'',location.pathname+location.search)
+ if(v==='exam112' && location.hash!=='#exam112')history.pushState(null,'','#exam112')
  if(v!=='climate' && location.hash==='#climate')history.replaceState(null,'',location.pathname+location.search)
  if(v==='climate' && location.hash!=='#climate')history.pushState(null,'','#climate')
  if(v!=='hazards' && location.hash==='#hazards')history.replaceState(null,'',location.pathname+location.search)
@@ -37,7 +39,7 @@ function go(v,s='',m=''){
  if(view==='notes' && v!=='notes' && location.hash==='#library') history.replaceState(null,'',location.pathname+location.search)
  if(v==='notes' && location.hash!=='#library')history.pushState(null,'','#library')
  const returning=v==='home' && view!=='home'
- view=v;filter=s;mode=m;term='';topic='';head();({home,overview,chart,bio:biology.render,earth:atlas.render,climate:climate.dashboard,hazards:hazards.dashboard,ocean:ocean.dashboard,exam:exam113.dashboard,notes,review:bank,book:bank,quiz,summary})[v]();window.scrollTo(0,0)
+ view=v;filter=s;mode=m;term='';topic='';head();({home,overview,chart,bio:biology.render,earth:atlas.render,exam112:exam112.dashboard,climate:climate.dashboard,hazards:hazards.dashboard,ocean:ocean.dashboard,exam:exam113.dashboard,notes,review:bank,book:bank,quiz,summary})[v]();window.scrollTo(0,0)
  if(returning) $('.skyPage').classList.add('returning')
 }
 function shuffle(l){let a=l.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -88,7 +90,7 @@ function overview(){
 }
 function statusOf(q){return !done(q)?'未作答':miss(q)?'答錯':weak(q)?latest(q).conf:due(q)?'已到期':q.manual?'已核對':'答對'}
 function statusCls(q){return !done(q)?'':miss(q)?'bad':weak(q)||due(q)?'due':'ok'}
-const examJump=`<div class="obJumpStrip"><a href="#bio">生物筆記 ↗</a><a href="#earth">地科筆記 · 三層主題版 ↗</a><a href="#climate">12.23 氣候與天文錯題本</a><a href="#hazards">12.22 天然災害錯題本</a><button onclick="go('ocean')">12.21 海洋錯題本</button><button onclick="go('exam')">113 學測自然估分</button></div>`
+const examJump=`<div class="obJumpStrip"><a href="#bio">生物筆記 ↗</a><a href="#earth">地科筆記 · 三層主題版 ↗</a><a href="#exam112">112 自然錯題本</a><a href="#climate">12.23 氣候與天文錯題本</a><a href="#hazards">12.22 天然災害錯題本</a><button onclick="go('ocean')">12.21 海洋錯題本</button><button onclick="go('exam')">113 學測自然估分</button></div>`
 function heading(){
  const i=Object.keys(navs).indexOf(view)
  return `<div class="pageName"><small>${sections[i]} · ${pad(i)}</small><h1>${navs[view]}</h1></div><button class="backStar" aria-label="回到星盤" onclick="go('home')">${medallion()}</button>`
@@ -293,6 +295,6 @@ function summary(){
 
 addEventListener('hashchange',()=>{
  if(modal.open)modal.close()
- go(location.hash.startsWith('#bio')?'bio':location.hash.startsWith('#earth')?'earth':location.hash==='#climate'?'climate':location.hash==='#hazards'?'hazards':location.hash==='#ocean'?'ocean':location.hash==='#exam113'?'exam':location.hash==='#library'?'notes':'home')
+ go(location.hash.startsWith('#bio')?'bio':location.hash.startsWith('#earth')?'earth':location.hash==='#climate'?'climate':location.hash==='#hazards'?'hazards':location.hash==='#ocean'?'ocean':location.hash==='#exam112'?'exam112':location.hash==='#exam113'?'exam':location.hash==='#library'?'notes':'home')
 })
-go(location.hash.startsWith('#bio')?'bio':location.hash.startsWith('#earth')?'earth':location.hash==='#climate'?'climate':location.hash==='#hazards'?'hazards':location.hash==='#ocean'?'ocean':location.hash==='#exam113'?'exam':location.hash==='#library'?'notes':'home')
+go(location.hash.startsWith('#bio')?'bio':location.hash.startsWith('#earth')?'earth':location.hash==='#climate'?'climate':location.hash==='#hazards'?'hazards':location.hash==='#ocean'?'ocean':location.hash==='#exam112'?'exam112':location.hash==='#exam113'?'exam':location.hash==='#library'?'notes':'home')

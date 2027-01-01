@@ -69,7 +69,7 @@ function graphic(){
 function dashboard(){
  const active=items.filter(included),pending=active.filter(due)
  app.innerHTML=`<section class="exam sea">
- <div class="sHero"><div class="pageName"><small>EARTH SCIENCE　／　${custom?custom.date:hazard?"12.22":"12.21"}</small><h1>${title}</h1>
+ <div class="sHero"><div class="pageName"><small>${custom?.label||"EARTH SCIENCE"}　／　${custom?custom.date:hazard?"12.22":"12.21"}</small><h1>${title}</h1>
  <p>待複習 ${pending.length} 題　·　已練 ${active.filter(last).length}／${active.length} 題</p>
  <button class="btn" onclick="${name}.begin()" ${pending.length?'':'disabled'}>${pending.length?'重練待複習題目 ↗':'今天已完成'}</button></div><div class="sWaves">${custom?custom.art:graphic()}</div></div>
  ${custom?custom.notes(active,last):hazard?`<a class="seaRead" href="#earth/27">颱風筆記</a>　<a class="seaRead" href="#earth/28">地震與海嘯筆記</a>
@@ -80,14 +80,14 @@ function dashboard(){
  <div><h3>03　看懂箭頭，再看岸形</h3>你在 P.168 判對了波浪折射方向。換成海岬圖時，還要再判斷能量集中後，岸線往哪裡退。</div></div>
  <details class="eGrade"><summary>與 113 學測比較　·　兩題重做答對</summary><p>P.170 第 24 題選 B、第 25 題選 ABE，對應 113 學測第 29、33 題。兩題這次都答對，已從今天的練習排除。P.169 第 20 題、P.173 第 10 題為粗心題，也不列入重練。下次換新情境再檢查。</p><button class="link" onclick="go('exam')">回看 113 學測 ↗</button></details>
  `}
- <div class="row eIndex"><h2>分題練習</h2><small>${custom?"依講義改編，僅統計本站作答。":"依原題整理，部分敘述精簡。"}${custom?"":hazard?'僅記錄本站重練結果。':'交卷後可對照原筆跡。'}</small></div>
+ <div class="row eIndex"><h2>分題練習</h2><small>${custom?.label?"改編練習 · 僅記錄本站作答":custom?"依講義改編，僅統計本站作答。":"依原題整理，部分敘述精簡。"}${custom?"":hazard?'僅記錄本站重練結果。':'交卷後可對照原筆跡。'}</small></div>
  <div id="seaList"></div><p class="mut">在這台裝置的瀏覽器儲存。確定答對後，隔 1、3、7 天重練。移出的題目可隨時恢復。</p></section>`
  list()
 }
 function list(){
  let rows=getRows()
  $('#seaList').innerHTML=`<div class="eTools">${groupList.map(g=>`<button class="chip ${group===g?'on':''}" onclick="${name}.filter('${g}')" aria-pressed="${group===g}">${g}${g==='已移出'?' '+data.skip.length:''}</button>`).join('')}</div>
- ${rows.map((q,i)=>`<div class="sRow"><button class="eItem" onclick="${name}.start(${i})"><small>${page(q)}</small><span>${q.t}<small>${q.group}　·　${q.key.length===1?'單選':'選 '+q.key.length+' 項'}</small></span><small class="${last(q)?due(q)?'bad':'ok':''}">${!last(q)?'未練':due(q)?'再練':'已答對'}</small><span>↗</span></button>
+ ${rows.map((q,i)=>`<div class="sRow"><button class="eItem" onclick="${name}.start(${i})"><small>${page(q)}</small><span>${q.t}<small>${q.group}　·　${custom?.written?.(q)?'非選自評':q.key.length===1?'單選':'選 '+q.key.length+' 項'}</small></span><small class="${last(q)?due(q)?'bad':'ok':''}">${!last(q)?'未練':due(q)?'再練':'已答對'}</small><span>↗</span></button>
  <button class="sSkip" aria-label="${page(q)}${included(q)?'粗心移出':'恢復'}" onclick="${name}.skip('${q.id}')">${included(q)?'粗心，移出':'恢復'}</button></div>`).join('')||'<p>這裡目前沒有題目。</p>'}`
 }
 function skip(id){
@@ -102,13 +102,14 @@ function back(){dashboard();$('.eIndex').scrollIntoView({block:'start'})}
 function render(){
  const q=series[index],m=q.key.length,[top,end]=clips[q.id]||[]
  const wrong=[...q.a].filter(c=>!q.key.includes(c)).join(''),lack=[...q.key].filter(c=>!q.a.includes(c)).join('')
+ const written=custom?.written?.(q)
  const compact=q.opts[0]==='A'
  app.innerHTML=`<section class="quiz sea"><div class="row"><button class="link" onclick="${name}.back()">← ${title}</button><small>${index+1} ／ ${series.length}</small></div>
- <div class="panel"><div class="row"><b>${page(q)}</b><small>${m===1?'單選':'應選 '+m+' 項'}</small></div><div class="stem">${q.stem}</div>
+ <div class="panel"><div class="row"><b>${page(q)}</b><small>${written?'非選自評':m===1?'單選':'應選 '+m+' 項'}</small></div><div class="stem">${q.stem}</div>
  ${figure(q)}
- <div class="${compact?'ePick sLetters':''}">${q.opts.map((opt,i)=>{const c='ABCDEF'[i];return `<button class="${compact?'':'ans'} ${reveal&&q.key.includes(c)?'ok':reveal&&ans.includes(c)?'bad':''}" aria-pressed="${ans.includes(c)}" data-letter="${c}" onclick="${name}.pick('${c}')" ${reveal?'disabled':''}><span>${c}</span>${compact?'':`<span class="grow">${opt}</span>`}</button>`}).join('')}</div>
+ ${written?reveal?'':`<details class="eGrade"><summary>寫完後展開評分重點</summary><p>${q.why}</p><div>${q.opts.map((opt,i)=>`<button class="chip" data-letter="${'AB'[i]}" aria-pressed="false" onclick="${name}.pick('${'AB'[i]}')">${opt}</button>`).join('')}</div></details>`:`<div class="${compact?'ePick sLetters':''}">${q.opts.map((opt,i)=>{const c='ABCDEF'[i];return `<button class="${compact?'':'ans'} ${reveal&&q.key.includes(c)?'ok':reveal&&ans.includes(c)?'bad':''}" aria-pressed="${ans.includes(c)}" data-letter="${c}" onclick="${name}.pick('${c}')" ${reveal?'disabled':''}><span>${c}</span>${compact?'':`<span class="grow">${opt}</span>`}</button>`}).join('')}</div>`}
  ${!reveal?`<div class="sControls"><b>信心</b>${['確定','不確定','猜'].map(c=>`<button class="chip" data-cert="${c}" aria-pressed="false" onclick="${name}.conf('${c}')">${c}</button>`).join('')}<button class="btn" id="seaSend" onclick="${name}.submit()" disabled>送出答案</button></div><button class="link" onclick="${name}.peek()">只看訂正，不記錄</button>`:
- `<div class="feedback" id="seaFeedback"><div class="row"><b>${q.t}</b>${rec?`<b class="${rec.ok?'ok':'bad'}">本次 ${ans}　${rec.ok?'答對':'再練'}</b>`:''}</div>
+ `<div class="feedback" id="seaFeedback"><div class="row"><b>${q.t}</b>${rec?`<b class="${rec.ok?'ok':'bad'}">${written?'自評':'本次 '+ans}　${rec.ok?'答對':'再練'}</b>`:''}</div>
  ${custom?custom.review(q):hazard?hazardReview(q):`<p>${q.p===169?'原答未判定':'原答 '+q.a}　→　正解 <b class="ok">${q.key}</b>${m>1?`　<span class="bad">多選 ${wrong}</span>　<span class="ok">漏選 ${lack}</span>`:''}</p>
  <p>${q.why}</p>
  <details class="sInk"><summary>對照原題與手寫訂正</summary>${clip(q.p,0,top,files[q.p][1],end-top,page(q)+'原答')}</details>
