@@ -24,6 +24,10 @@ function head(){
 }
 const latest=q=>db.hist.findLast(h=>h.id===q.id),done=q=>!!latest(q),miss=q=>latest(q)?.ok===false,weak=q=>done(q)&&latest(q).conf!=='確定',star=q=>db.stars.includes(q.id),due=q=>latest(q)?.due!=null&&latest(q).due<=day(),practice=q=>miss(q)||weak(q)||due(q),cnt=(l,fn)=>l.filter(fn).length,sub=s=>Q.filter(q=>q.s===s),rate=l=>{const h=l.filter(x=>typeof x.ok==='boolean');return h.length?Math.round(100*cnt(h,x=>x.ok)/h.length)+'%':'—'},pct=l=>Math.round(cnt(l,done)*100/l.length),tag=q=>'<span class="tag '+q.s+'">'+subjects[q.s]+'</span>',track=p=>'<div class="track"><div style="width:'+p+'%"></div></div>',esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),text=q=>q.stem.split('<table')[0].replace(/<[^>]+>/g,'')
 function go(v,s='',m=''){
+ const linked=location.hash.match(/^#book\/([BCPE]\d+)$/)
+ const target=linked && qBy(linked[1])
+ if(linked) history.replaceState(null,'',location.pathname+location.search)
+ if(target){v='book';s=target.s}
  if(v!=='bio' && location.hash.startsWith('#bio'))history.replaceState(null,'',location.pathname+location.search)
  if(v!=='earth' && location.hash.startsWith('#earth') && v!=='notes' && v!=='ocean' && v!=='exam')history.replaceState(null,'',location.pathname+location.search)
  if(v!=='exam112' && location.hash==='#exam112')history.replaceState(null,'',location.pathname+location.search)
@@ -39,7 +43,7 @@ function go(v,s='',m=''){
  if(view==='notes' && v!=='notes' && location.hash==='#library') history.replaceState(null,'',location.pathname+location.search)
  if(v==='notes' && location.hash!=='#library')history.pushState(null,'','#library')
  const returning=v==='home' && view!=='home'
- view=v;filter=s;mode=m;term='';topic='';head();({home,overview,chart,bio:biology.render,earth:atlas.render,exam112:exam112.dashboard,climate:climate.dashboard,hazards:hazards.dashboard,ocean:ocean.dashboard,exam:exam113.dashboard,notes,review:bank,book:bank,quiz,summary})[v]();window.scrollTo(0,0)
+ view=v;filter=s;mode=m;term=target?target.id:'';topic='';head();({home,overview,chart,bio:biology.render,earth:atlas.render,exam112:exam112.dashboard,climate:climate.dashboard,hazards:hazards.dashboard,ocean:ocean.dashboard,exam:exam113.dashboard,notes,review:bank,book:bank,quiz,summary})[v]();window.scrollTo(0,0)
  if(returning) $('.skyPage').classList.add('returning')
 }
 function shuffle(l){let a=l.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -78,7 +82,7 @@ function overview(){
     <div class="obKvBody">
      <div class="obListBar"><span>${rec.length} 題精選</span><button class="obGhostLink" onclick="start(['${rec.map(q=>q.id).join("','")}'].map(qBy),'重點練習')">練習這 ${rec.length} 題 →</button></div>
      <div class="obList">${rec.map(q=>`<div class="obRow"><div class="obRowCode">${q.id}<em>·</em>${subjects[q.s]}</div><button class="obRowMain" onclick="single('${q.id}')"><span class="obRowTitle">${q.t}</span><p class="obRowExcerpt">${esc(text(q))}</p></button><div class="obRowAside"><span class="obStatus ${miss(q)?'bad':due(q)?'due':''}">${focus.length?statusOf(q):q.m===1?'單選':'選 '+q.m+' 項'}</span></div></div>`).join('')}</div>
-     <p class="hint spacer">收錄你筆記中的 81 題，含同題組題目。作答紀錄僅儲存在這個瀏覽器。</p>
+     <p class="hint spacer">收錄 ${Q.length} 題，含同題組題目。作答紀錄僅儲存在這個瀏覽器。</p>
     </div>
    </div>
   </div>
@@ -251,11 +255,11 @@ function quiz(){
    <div class="panel" style="padding-top:6px;">
     <div class="obQuizMeta">
      <div class="actions"><strong>${q.id}</strong><span>${q.m===1?'單選題':'多選 · 應選 '+q.m+' 項'}</span>${q.manual?'<small>自我核對 · 不計分</small>':''}</div>
-     <div class="actions"><button class="obGhostLink" onclick="note(${q.p})">原頁 ${q.p} · 第 ${q.q} 題 ↗</button>${bookmark(q)}</div>
+     <div class="actions">${q.url?`<a class="obGhostLink" href="${q.url}" target="_blank" rel="noopener">${q.source} ↗</a>`:`<button class="obGhostLink" onclick="note(${q.p})">原頁 ${q.p} · 第 ${q.q} 題 ↗</button>`}${bookmark(q)}</div>
     </div>
     <div class="stem">${q.stem}</div>${q.img?`<button class="pic" aria-label="放大題圖" onclick="photo('${q.img}','${q.id} 題圖')"><img src="${q.img}" alt="${q.t} 題圖"></button>`:''}
     ${q.opts.map((a,i)=>{let c=letters[i],on=x.ans.includes(c),right=q.key.includes(c);return `<button class="ans ${on?'chosen':''} ${h&&!q.manual?(right?'ok':on?'bad':''):''}" ${h?'disabled':''} aria-pressed="${on}" onclick="pick('${c}')"><span>${c}</span><span class="grow">${a}</span>${h&&!q.manual&&(right||on)?icon(right?'check':'close'):''}</button>`}).join('')}
-    ${h?`<div class="feedback" id="feedback"><div class="row"><b class="${q.manual?'saved':h.ok?'ok':'bad'}">${q.manual?'自我核對':h.ok?'答對了':'再看一下這題'}</b><span>作答 ${x.ans}　參考 ${q.key}</span></div><p><b>${q.t}</b>　${q.why}</p>${h.ok===false?`<small>哪一步卡住了？</small><div class="actions">${['觀念不熟','讀錯題意','列式錯誤','計算粗心','看錯圖表'].map(r=>`<button class="chip ${h.reason===r?'on':''}" onclick="reason('${r}')">${r}</button>`).join('')}</div>`:''}</div><div class="obQuizBar"><button class="obGhostLink" onclick="note(${q.p})">查看手寫訂正 ↗</button><button class="btn" onclick="nextQ()">${complete===total?'查看結果':'下一題 →'}</button></div>`:`<div class="obQuizBar"><div class="actions"><small>把握度</small>${['確定','不確定','猜'].map(c=>`<button class="outline ${x.conf===c?'on':''}" onclick="confidence('${c}')">${c}</button>`).join('')}</div><button class="btn" ${!x.conf||x.ans.length!==q.m?'disabled':''} onclick="submit()">${q.manual?'核對答案':'送出答案'}</button></div><div class="hint end">已選 ${x.ans.length} / ${q.m} 項　${x.conf?'':'選好答案及把握度後送出。'}原筆記含訂正。</div>`}
+    ${h?`<div class="feedback" id="feedback"><div class="row"><b class="${q.manual?'saved':h.ok?'ok':'bad'}">${q.manual?'自我核對':h.ok?'答對了':'再看一下這題'}</b><span>作答 ${x.ans}　參考 ${q.key}</span></div><p><b>${q.t}</b>　${q.why}</p>${h.ok===false?`<small>哪一步卡住了？</small><div class="actions">${['觀念不熟','讀錯題意','列式錯誤','計算粗心','看錯圖表'].map(r=>`<button class="chip ${h.reason===r?'on':''}" onclick="reason('${r}')">${r}</button>`).join('')}</div>`:''}</div><div class="obQuizBar">${q.url?`<a class="obGhostLink" href="${q.url}" target="_blank" rel="noopener">${q.source} ↗</a>`:`<button class="obGhostLink" onclick="note(${q.p})">查看手寫訂正 ↗</button>`}<button class="btn" onclick="nextQ()">${complete===total?'查看結果':'下一題 →'}</button></div>`:`<div class="obQuizBar"><div class="actions"><small>把握度</small>${['確定','不確定','猜'].map(c=>`<button class="outline ${x.conf===c?'on':''}" onclick="confidence('${c}')">${c}</button>`).join('')}</div><button class="btn" ${!x.conf||x.ans.length!==q.m?'disabled':''} onclick="submit()">${q.manual?'核對答案':'送出答案'}</button></div><div class="hint end">已選 ${x.ans.length} / ${q.m} 項　${x.conf?'':'選好答案及把握度後送出。'}${q.url?"指考閱讀練習第 "+q.q+" 題。":"原筆記含訂正。"}</div>`}
    </div>
   </div>
   <aside class="obRail" aria-label="作答進度星盤">

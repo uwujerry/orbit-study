@@ -90,7 +90,7 @@ const biology=(()=>{
  ['鹼基對與氫鍵','一段有 50 對鹼基的 DNA，有 100 個核苷酸。若其中 20 對是 G–C，其餘 30 對是 A–T，則氫鍵有 20 × 3 ＋ 30 × 2＝120 個。'],
  ['半保留是保留哪一半','兩股分離後各自作為模板，每個子代 DNA 有一舊股和一新股。重氮標記的 DNA 轉為輕氮供應後，第一代全是中間密度，第二代一半中間、一半輕。']
  ],'看到雙股核酸就能確定是 DNA 嗎？','不能只看股數。還要看五碳糖、T 或 U 等線索。部分 RNA 也可形成雙股。')
- add(5,'轉錄、轉譯與變異','100–109',[103,107,108],[8,9],'圈出模板股與方向，從 mRNA 的起始位置開始，每三個鹼基切一組。',[
+ add(5,'轉錄、轉譯與變異','100–109',[103,107,108],[8,9,29],'圈出模板股與方向，從 mRNA 的起始位置開始，每三個鹼基切一組。',[
  ['三種 RNA 各做一件事','mRNA 提供密碼子，tRNA 用反密碼子辨識並送來胺基酸，rRNA 和蛋白質構成核糖體，參與肽鍵形成。多肽是胺基酸以肽鍵連成的鏈。'],
  ['P.103 如何切密碼子','若模板為 3′–TAC AGG CGT TAC–5′，對應 mRNA 是 5′–AUG UCC GCA AUG–3′。共有四組，AUG 出現兩次，所以這段對應四個胺基酸、三種胺基酸。'],
  ['轉錄與複製的差別','同一個基因在一次轉錄中只讀一股，另一個基因可能使用相反股。DNA 複製時兩股各自當模板。轉譯讀 mRNA，遇到終止密碼子時不再接上胺基酸。'],
@@ -259,7 +259,7 @@ function init(){
   return `<div class="atTable"><table><thead><tr>${head.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  }
  function chapter(c){
-  const u=units[c.unit-1],qs=questions(c),notes=[...new Set(qs.map(q=>q.p))]
+  const u=units[c.unit-1],qs=questions(c),notes=[...new Set(qs.map(q=>q.p).filter(Boolean))]
   const seen=visited()
   seen.add(c.i);db.bioSeen=[...seen];db.bioLast=c.i;save()
   const prev=chapters[c.i-2],next=chapters[c.i]
